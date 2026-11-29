@@ -22,7 +22,7 @@
       display:flex; flex-direction:column; justify-content:space-between; gap:9mm;
     }
     h1,h2,h3,p,figure,ol,ul,dl,dt,dd { margin:0; }
-    p,li { color:var(--body); font-size:9mm; line-height:1.33; }
+    p,li { color:var(--body); font-size:9.9mm; line-height:1.33; }
     a { color:var(--violet); text-decoration:none; }
     img { display:block; max-width:100%; }
     .map {
@@ -32,52 +32,56 @@
     .map img { width:100%; height:100%; object-fit:cover; object-position:24% center; mix-blend-mode:multiply; opacity:.56; }
     .map figcaption {
       position:absolute; inset:auto 6mm 20mm; color:#3f2c58;
-      padding:3mm; background:#f4edf9; font-size:4.4mm; line-height:1.3;
+      padding:3mm; background:#f4edf9; font-size:4.84mm; line-height:1.3;
     }
-    .hero h1,.subtitle,.byline { font-size:8.64mm; }
+    .hero h1,.subtitle { font-size:8.64mm; }
+    .byline,.hero::after { font-size:9.504mm; line-height:1.28; }
+    .hero::after { content:""; display:block; height:1lh; margin-top:1.6mm; }
     .hero h1 { line-height:1.18; font-weight:500; margin:2.5mm 0 1mm; }
     .subtitle,.byline { color:var(--muted); line-height:1.28; }
-    .byline { margin-top:1.6mm; position:relative; top:.5em; }
+    .byline { position:absolute; bottom:calc(100% + 2mm + .5em); left:0; }
     .result { --main-result-lift:16mm; margin-top:calc(-1 * var(--main-result-lift)); }
     .result h2 { line-height:1.14; letter-spacing:-.01em; font-size:16mm; }
     .result-copy { display:block; text-wrap:balance; }
     .no-break { white-space:nowrap; }
-    .main-category,.secondary h3 { font-size:10mm; line-height:1.04; margin-bottom:2mm; }
+    .main-category,.secondary h3 { font-size:12mm; line-height:1.04; margin-bottom:2mm; }
+    .secondary h3 { margin-bottom:calc(2mm + .25em); }
     .main-category { display:block; margin-top:3mm; letter-spacing:normal; }
-    .main-category,.cloud-category { display:block; font-size:11mm; padding-top:.25em; }
+    .main-category,.cloud-category { display:block; padding-top:.25em; }
     .main-stat { display:block; font-size:105mm; line-height:.9; letter-spacing:-.045em; margin-bottom:4mm; }
-    .sample { position:relative; top:-.5lh; padding:6mm 0 3mm; border-block:.45mm solid var(--line); margin-bottom:.55mm; font-size:10.488mm; font-weight:600; letter-spacing:.04em; }
-    .secondary { display:grid; grid-template-columns:1fr 1fr; margin-top:calc(7mm + var(--main-result-lift)); }
-    .secondary > div { padding-right:6mm; }
-    .secondary > div + div { border-left:.45mm solid var(--line); padding:0 0 0 7mm; }
+    .sample { position:relative; top:calc(-.5lh - .2em); padding:calc(4.5mm + .15em) 0; border-block:.45mm solid var(--line); margin-bottom:.55mm; font-size:11.5368mm; font-weight:600; letter-spacing:.04em; }
+    .secondary,.content { display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,1fr); gap:12mm; }
+    .secondary { margin-top:calc(7mm + var(--main-result-lift)); }
     .secondary strong { display:block; font-size:29mm; letter-spacing:-.03em; margin-bottom:2mm; }
     .cloud strong { color:#a95600; }
     .local strong { color:#184ca8; }
     .scope { margin-top:4.5mm; font-style:italic; color:var(--muted); }
-    .content { display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,1fr); gap:12mm; margin-block:-6mm 6mm; }
+    .content,.footer { font-size:9.9mm; }
+    .content { position:relative; top:-.5em; margin-block:-6mm 6mm; }
     .content :is(p,li) { line-height:1.463; }
     .column { display:grid; gap:7mm; align-content:start; }
-    .column + .column { border-left:.45mm solid var(--line); padding-left:12mm; }
+    .secondary > .local,.column + .column { border-left:.45mm solid var(--line); padding-left:12mm; }
     .section-title { font-size:12mm; line-height:1.21; letter-spacing:-.022em; margin-bottom:5mm; }
-    #groups { font-size:14.4mm; }
     .textblock,.method { border-top:.45mm solid var(--line); padding-top:4.5mm; }
+    .content .column > section:first-child { padding-top:calc(4.5mm + .5em); }
     .column > .textblock + .textblock { border-top-color:transparent; }
     .method ol,.actions { padding-left:7mm; }
-    .method li+li { margin-top:3.5mm; }
+    .method li+li { margin-top:calc(3.5mm + .2em); }
     .actions li+li { margin-top:2mm; }
     .sector { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6mm; margin:3mm 0; }
     .stat { display:flex; align-items:baseline; gap:4mm; padding:2mm 0; }
-    .stat dt { font-size:8.28mm; font-weight:400; }
-    .stat--domain dt { font-size:9mm; }
-    .stat dd { font-size:12mm; font-weight:400; }
-    .footer { border-top:.65mm solid var(--line); padding-top:5mm; display:grid; grid-template-columns:minmax(0,1fr) fit-content(66%); gap:8mm; }
+    .stat dt { font-size:9.108mm; font-weight:400; }
+    .stat--domain dt { font-size:9.9mm; }
+    .stat dd { font-size:13.2mm; font-weight:400; }
+    .footer { position:relative; border-top:.65mm solid var(--line); padding-top:calc(5mm + .2em); display:grid; grid-template-columns:minmax(0,1fr) fit-content(66%); gap:8mm; }
     .qr-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6mm; }
-    .qr { text-align:center; font-size:11mm; }
+    .qr { text-align:center; font-size:9.075mm; }
     .qr img { width:45mm; height:45mm; margin:3mm auto 0; object-fit:contain; padding:1.5mm; background:#fff; }
-    .qr b { display:block; min-height:2.2em; color:var(--ink); line-height:1.1; }
+    .qr--dataset img { width:49.5mm; height:49.5mm; padding:1.65mm; }
+    .qr b { display:block; min-height:2.2em; color:var(--ink); font-weight:400; line-height:1.1; }
     .qr span { display:block; line-height:1.2; color:var(--muted); }
     .ack { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:8mm; align-content:start; justify-self:end; width:max-content; max-width:100%; }
-    .ack p { font-size:9mm; line-height:1.3; }
+    .ack p { font-size:9.9mm; line-height:1.3; }
     .ack-funding { grid-column:1 / -1; }
     .ack-logo { width:100%; max-width:var(--logo-width,78mm); height:45mm; object-fit:contain; object-position:center; place-self:center; margin-bottom:3mm; }
     .ack-logo--apnic { --logo-width:62.4mm; height:auto; }
@@ -110,11 +114,10 @@
         <div>
           <h1>Measuring Web Dependency Exposure under International Connectivity Disruption Scenarios</h1>
           <p class="subtitle">A Study of Websites Commonly Used in Taiwan</p>
-          <div class="byline"><span><strong>Irvin Chen</strong></span> · <span>Open Culture Foundation</span> · <span><a href="mailto:irvin@ocf.tw">irvin@ocf.tw</a></span></div>
         </div>
       </header>
       <section class="result" aria-labelledby="findings">
-        <p class="sample">21 July 2026 · Homepages of 2,162 websites</p>
+        <p class="sample">21 July 2026 · 2,162 websites</p>
         <h2 id="findings"><span class="main-stat">49.8%</span> <span class="result-copy">of websites depended on at least one resource from <span class="no-break">outside Taiwan</span> when loading their homepages.</span> <span class="main-category">Foreign-dependent</span></h2>
         <div class="secondary">
           <div class="cloud">
@@ -134,7 +137,7 @@
             <p>Taiwan relies primarily on submarine cables for international Internet connectivity. (We don't have Starlink.) But it's hard to know how much Taiwan depends on those connections to the global Internet. We want to know how resilient the websites people use daily are.</p>
           </section>
           <section class="textblock" aria-labelledby="groups">
-            <h2 class="section-title" id="groups">Foreign exposure by group</h2>
+            <h2 class="section-title" id="groups">Exposure by group</h2>
             <dl class="sector">
               <div class="stat stat--domain"><dt>.gov.tw</dt><dd>12%</dd></div>
               <div class="stat stat--domain"><dt>.edu.tw</dt><dd>20%</dd></div>
@@ -146,7 +149,7 @@
             <ul class="actions">
               <li>Compare dependency patterns across website service sectors.</li>
               <li>Measure multiple pages and core workflows, including sign-in and checkout.</li>
-              <li>Repeat the measurement in other Asian countries and compare dependency patterns across countries.</li>
+              <li>Repeat the measurement in other Asian countries and compare patterns across countries.</li>
             </ul>
           </section>
         </div>
@@ -162,9 +165,10 @@
         </div>
       </div>
       <footer class="footer">
+        <div class="byline"><span><strong>Irvin Chen</strong></span> · <span>Open Culture Foundation</span> · <span><a href="mailto:irvin@ocf.tw">irvin@ocf.tw</a></span></div>
         <section aria-label="Code, data, and results">
           <div class="qr-list">
-            <a class="qr" href="https://resilience.ocf.tw/web/"><b>Results &amp;<br>Dataset</b><img src="qrcode-resilience.ocf.tw.png" alt="Scan for the project website"></a>
+            <a class="qr qr--dataset" href="https://resilience.ocf.tw/web/"><b>Results &amp;<br>Dataset</b><img src="qrcode-resilience.ocf.tw.png" alt="Scan for the project website"></a>
             <a class="qr" href="https://resilience.ocf.tw/web/report/paper/web-resilience-public-paper.pdf"><b>Full paper</b><img src="qrcode-full-paper.png" alt="Scan for the full paper PDF"></a>
           </div>
         </section>
