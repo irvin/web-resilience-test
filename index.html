@@ -125,7 +125,7 @@
 <h3 id="作者">作者</h3>
 <p>陳心一 Irvin Chen<br>ORCID: <a href="https://orcid.org/0009-0002-1059-7130">https://orcid.org/0009-0002-1059-7130</a><br>開放文化基金會 Open Culture Foundation (<a href="https://ocf.tw">ocf.tw</a>)<br>MozTW, Mozilla 台灣社群 (<a href="https://moztw.org">moztw.org</a>)  </p>
 <h3 id="更新日期">更新日期</h3>
-<p>Published: 2026-03-23<br>Last Updated: 2026-08-07</p>
+<p>Published: 2026-03-23<br>Last Updated: 2026-11-28</p>
 <h3 id="誌謝">誌謝</h3>
 <p><img src="img/APNIC-Foundation-and-ISIF-Logo-CMYK-stacked-01-a.svg" alt="" style="height: 100px;" /><br>
 This work was supported by a grant from the <a href="https://apnic.foundation/">APNIC Foundation</a> (<a href="https://ror.org/01y4y6h16">ROR: 01y4y6h16</a>), via the <a href="https://apnic.foundation/home/isifasia/">Information Society Innovation Fund (ISIF Asia)</a>.</p>
@@ -136,8 +136,9 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 <h2 id="摘要">摘要</h2>
 <p>本研究探討當台灣發生大規模國際海底電纜中斷時，日常常用網路服務的可用情形。透過觀測網站首頁資源請求，追蹤頁面載入時依賴資源的來源位置，以評估網站在國際網路中斷時的可用性，作為風險評估指標。</p>
 <p>研究聚焦兩項核心議題：（一）台灣常用網站對境外資源的依賴程度；（二）台灣常用網站對跨國公有雲服務境內節點的依賴程度，發展量測方法框架，將抽象的「海纜斷光的斷網風險」，轉化為具體的服務依賴結構分析。</p>
-<p>經檢測 2,179 個台灣常用網站連線資料，結果顯示，39.3% 的網站為第一類「境外依賴型」，存在境外資源依賴暴露，在海纜斷光情境下，具有較高的直接失效風險。另有 49.6% 的網站為「雲端依賴型」，雖未觀測到境外資源請求，但依賴跨國公有雲或 CDN 在台節點，在境外連線中斷時的實際可用性，存在高度不確定。</p>
+<p>經檢測 2,162 個台灣常用網站的首頁連線資料，結果顯示 49.8% 的網站為「境外依賴型」，存在境外資源依賴暴露，在海纜斷光情境下，具有較高的直接失效風險。另有 39.1% 的網站為「雲端依賴型」，雖未觀測到境外資源請求，但依賴跨國公有雲或 CDN 在台節點，在境外連線中斷時的實際可用性，存在高度不確定。其餘 11.1% 的網站為「本地型」。</p>
 <p>本研究提出一套可擴充且可重現的量測方法，用於量化網站的可觀測境外依賴，並比較不同網站的依賴結構。結果可作為政策與產業韌性規劃的基礎，並用於持續追蹤韌性改善情形。</p>
+<p>Further reading: <a href="paper/web-resilience-public-paper.pdf">Full technical paper (PDF)</a></p>
 <h2 id="目錄">目錄</h2>
 <ul>
 <li><a href="#%E6%91%98%E8%A6%81">摘要</a></li>
@@ -191,7 +192,7 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 </ul>
 <h2 id="研究背景">研究背景</h2>
 <h3 id="台灣是網路高度普及的社會">台灣是網路高度普及的社會</h3>
-<p>台灣是高度數位化的社會，網際網路及其上層的資訊系統，是社會運作的關鍵基石。社會對於網路的數位依存仍持續成長，截至 2024 年，台灣寬頻固網家戶普及率上升至 74.5%<sup class="footnote-ref"><a id="fnref-ncc-usage" href="#fn-ncc-usage">1</a></sup>；行動寬頻普及率達 87.12%；整體上網率則從 2006 年的 67.2% 提升至 88.75%<sup class="footnote-ref"><a id="fnref-twnic-usage" href="#fn-twnic-usage">2</a></sup>。</p>
+<p>台灣是高度數位化的社會，網際網路及其上層的資訊系統，是社會運作的關鍵基石。社會對於網路的數位依存仍持續成長。2024 年，台灣寬頻固網家戶普及率達 74.5%<sup class="footnote-ref"><a id="fnref-ncc-usage" href="#fn-ncc-usage">1</a></sup>。2025 年，行動寬頻普及率達 87.12%，整體上網率則從 2006 年的 67.2% 提升至 88.75%<sup class="footnote-ref"><a id="fnref-twnic-usage" href="#fn-twnic-usage">2</a></sup>。</p>
 <p>從起床到就寢，人人無時無刻都盯著各種連結網路的螢幕，存取與交換各種資訊。網路深度嵌入日常生活與社會活動之中。通訊、商業交易、媒體傳播、物流系統，以及公共與政府服務，皆依賴網路上的數位資訊系統運作。</p>
 <p>這種極高的數位連通率，意味著任何具規模且持續一定時間的網路中斷，都可能對經濟與社會造成顯著衝擊。</p>
 <h3 id="日常網路服務如何依賴國際連線">日常網路服務如何依賴國際連線</h3>
@@ -284,7 +285,7 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 <p>本研究使用一般台灣常見的家用網路環境進行測試，包括以下屬性：</p>
 <ul>
 <li>一般家用中華電信光世代 500M/500M 網路</li>
-<li>測試位置：新北市中和區、台北市中正區</li>
+<li>測試位置：新北市中和區</li>
 <li>DNS：168.95.1.1</li>
 <li>相關環境資訊記錄在測試 log 中，方便後續比較或重現</li>
 </ul>
@@ -340,7 +341,7 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 </li>
 <li><p>重試機制與錯誤處理</p>
 <ul>
-<li>如發生 4xx 錯誤，則視為測試失敗，並紀下相關資訊</li>
+<li>首頁回傳 HTTP 4xx／5xx 時視為量測失敗，並記下相關資訊</li>
 <li>如果遭遇其他錯誤，則按照下列順序，個別改用不同瀏覽器模式及針對不同網址進行測試：  <ul>
 <li>headless 瀏覽器／非 headless 瀏覽器</li>
 <li>網址前方加入 <code>www.</code>／移除網址前方的 <code>www.</code></li>
@@ -367,22 +368,22 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 </li>
 <li><p>判定網域位置</p>
 <ul>
-<li>針對前述觀測標的的 hostname，呼叫 <a href="https://ipinfo.io/developers">IPinfo API</a>，取得其地理位置與 ASN 資料</li>
-<li>如果查詢的資料顯示 <code>country=TW</code>，則紀錄為境內連線</li>
+<li>針對前述觀測標的的 hostname，呼叫 <a href="https://ipinfo.io/developers">IPinfo API</a>，取得其地理位置與 ASN 資料；若查詢失敗，則停止判定該筆觀測</li>
+<li>Header 判定：檢查連線的 response header 是否有可判讀的位置代碼，包括 Cloudflare <code>cf-ray</code> 後綴、CloudFront <code>x-amz-cf-pop</code> 前綴，或 Fastly <code>x-served-by</code> 最後一個 edge 節點的位置代碼。若有，以該代碼為準：<code>TPE</code> 判為境內，其他明確位置判為境外，不再查 LACeS 或 RTT</li>
+<li>如果 header 無可判讀的位置代碼，且 IPinfo 查詢結果顯示 <code>country=TW</code>，則紀錄為境內連線</li>
 <li>比對 <code>cloud_providers_tw.json</code> 0.1.0 版（2026/1/5）的 ASN registry 清單，判定是否屬於國際公有雲。清單包含 30 家國際公有雲、CDN 與 hosting 供應商，不包含台灣本地供應商</li>
-<li>若查詢的結果顯示 <code>country</code> 非 <code>TW</code>，且 ASN 包含在以下六家提供台灣本地節點的供應商，則進入下一步的進階判定：<ul>
+<li>若 header 無法判定位置、IPinfo 查詢的結果 <code>country</code> 非 <code>TW</code>，且 ASN 包含在以下六家提供台灣本地節點的供應商，因可能連線自其 anycast 本地節點，故需進入下一步的進階判定：<ul>
 <li>Google（AS15169、AS396982、AS19527）、Cloudflare（AS13335、AS209242）、Amazon（AS16509、AS14618）、Fastly（AS54113）、Akamai（AS16625、AS20940、AS32787）或 Microsoft（AS8075）</li>
 </ul>
 </li>
-<li>Header 判定：檢查連線的 response header，是否包含 <code>cf-ray</code>、<code>x-amz-cf-pop</code>、<code>x-served-by</code>、<code>x-azure-ref</code>、<code>x-msedge-ref</code> 等雲端系統的已知位置標記。如內容含 <code>TPE</code> 即視為台灣節點</li>
-<li>Anycast 判定：若 header 無法判定，查詢 <a href="https://manycast.net/api/docs">LACeS Anycast Census API</a><sup class="footnote-ref"><a id="fnref-laces-2" href="#fn-laces">31</a></sup> 確認其是否為本地 Anycast 資源；若 <code>locations</code> 含台灣且 <code>confidence</code> 為 <code>confident</code>，則判斷為台灣境內資源</li>
+<li>Anycast 判定：查詢 <a href="https://manycast.net/api/docs">LACeS Anycast Census API</a><sup class="footnote-ref"><a id="fnref-laces-2" href="#fn-laces">31</a></sup> 確認其是否為本地 Anycast 資源；若 <code>locations</code> 含台灣且 <code>confidence</code> 為 <code>confident</code>，則判斷為台灣境內資源</li>
 <li>RTT 判定：若前述方法皆無法判定，則針對該資源進行 <code>ping</code> 5 次，取最小 RTT。在 <code>RTT &lt; 15 ms</code> 時判斷為台灣境內資源；否則維持境外分類</li>
 </ul>
 <p>註：本研究參酌早期測試過程的完整 request 資料，建立上述公有雲 ASN registry 清單 <a href="https://github.com/irvin/top-traffic-website-list-taiwan/blob/16dbb8bbdeb5e27397961556c7aa9ae54767742d/cloud_providers_tw.json">cloud_providers_tw.json</a>，除供本研究判定使用外，也同步開源供其他研究與專案參考。</p>
 </li>
 <li><p>分類資源，建立韌性指標數據</p>
 <ul>
-<li>根據上述資訊，將每筆不重複的「網站－hostname」觀測標的，分為以下四類之一：<code>domestic/cloud</code>、<code>domestic/direct</code>、<code>foreign/cloud</code>、<code>foreign/direct</code>。<ul>
+<li>根據上述資訊，將可分類的不重複「網站－hostname」觀測分為 <code>domestic/cloud</code>、<code>domestic/direct</code>、<code>foreign/cloud</code>、<code>foreign/direct</code> 四類之一。<ul>
 <li>「cloud」指 <code>ipinfo</code> 的 <code>org</code> 所含 ASN 包含於 <code>cloud_providers_tw.json</code> 的 <code>providers_intl</code> 與 <code>providers_intl_without_known_taiwan_region/pop</code> 列表中者。</li>
 </ul>
 </li>
@@ -394,7 +395,7 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 <li>如上述流程中發生錯誤，則將相關資訊紀錄至 <code>test-results/_error/&lt;site&gt;.error.json</code> 檔案。</li>
 <li>測試流程中，常見的錯誤類型包含：<ul>
 <li><code>Cloudflare Challenge</code>（目標網站採取 Cloudflare 的機器存取保護機制）</li>
-<li><code>HTTP 4xx Error</code></li>
+<li><code>HTTP 4xx/5xx Error</code></li>
 <li><code>Timeout</code></li>
 </ul>
 </li>
@@ -405,7 +406,7 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 <!-- 數據由 `generate_statistic.js` 從 `test-results/*.json` 計算，並分別輸出為 `test-results/rtt-summary.tsv`、`test-results/rtt-distribution.tsv` 與 `test-results/rtt-threshold-sensitivity.tsv`；逐筆 RTT fallback 紀錄則由 `export-rtt-csv.js` 輸出至 `rtt.csv`。-->
 
 <p>RTT 是位置判定的最後一層：當 IPinfo、供應商特定 response header 與 LACeS 皆無法確認目標雲端或 CDN 端點位置時，才進入 RTT 判定。測試工具將對該端點 <code>ping</code> 五次，取最小 RTT；在最小 RTT 小於 15 ms 時，重新將其判定為台灣境內的國際公有雲節點，否則則維持為境外分類。</p>
-<p>2,179 個完成測試的網站，共記錄 262,926 筆原始 HTTP request；經過上述過濾，並於各網站內依 hostname 去除重複後，產生 19,046 筆不重複的「網站－hostname」待分類觀測標的。其中，1,243 個網站共有 3,640 筆觀測標的進入 RTT fallback 判定，涵蓋 976 個不同 hostname；細節如下表。</p>
+<p>2,162 個完成測試的網站，共記錄 262,861 筆原始 HTTP 請求；經過上述過濾，並於各網站內依 hostname 去除重複後，產生 19,027 筆不重複的「網站－hostname」待分類觀測標的。其中（1,174 個網站）共有 3,293 筆觀測進入 RTT 備援判定，涵蓋 839 個不同 hostname；細節如下表。</p>
 <table>
 <thead>
 <tr>
@@ -416,41 +417,41 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 </thead>
 <tbody><tr>
 <td align="left">完成測試網站</td>
-<td align="right">2,179</td>
+<td align="right">2,162</td>
 <td></td>
 </tr>
 <tr>
 <td align="left">含 RTT 判定網站</td>
-<td align="right">1,243</td>
-<td>完成測試網站的 57.0%</td>
+<td align="right">1,174</td>
+<td>完成測試網站的 54.3%</td>
 </tr>
 <tr>
 <td align="left">待分類觀測標的</td>
-<td align="right">19,046</td>
+<td align="right">19,027</td>
 <td></td>
 </tr>
 <tr>
 <td align="left">進入 RTT 判定</td>
-<td align="right">3,640</td>
-<td>待分類標的中的 19.1%</td>
+<td align="right">3,293</td>
+<td>待分類觀測的 17.3%</td>
 </tr>
 <tr>
 <td align="left">成功取得 RTT</td>
-<td align="right">3,064</td>
-<td>進入 RTT 流程之 84.2%</td>
+<td align="right">2,719</td>
+<td>進入 RTT 觀測的 82.6%</td>
 </tr>
 <tr>
 <td align="left">最小 RTT &lt; 15 ms</td>
-<td align="right">2,394</td>
-<td>RTT 結果之 78.1%</td>
+<td align="right">2,389</td>
+<td>成功取得 RTT 的 87.9%</td>
 </tr>
 <tr>
 <td align="left">最小 RTT ≥ 15 ms</td>
-<td align="right">670</td>
-<td>RTT 結果之 21.9%</td>
+<td align="right">330</td>
+<td>成功取得 RTT 的 12.1%</td>
 </tr>
 </tbody></table>
-<p>成功取得的 3,064 筆 RTT 分布如下。圖中每一點為一筆成功量測；橫軸為觀測序號，縱軸為對數尺度。數值呈雙峰分布；10–30 ms 過渡區間內共有 130 筆（4.2%）資料。</p>
+<p>成功取得的 2,719 筆 RTT 分布如下。圖中每一點為一筆成功量測；橫軸為觀測序號，縱軸為對數尺度。10–30 ms 過渡區間內共有 130 筆（4.8%）資料。</p>
 <p>本研究依此分布，在稀疏區間採相對保守的 <code>&lt; 15 ms</code> 作為判定境內資源的門檻，以降低將境外資源誤判為境內的風險。</p>
 <table>
 <thead>
@@ -463,17 +464,17 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 <tbody><tr>
 <td>0–&lt;5 ms</td>
 <td align="right">206</td>
-<td align="right">6.7%</td>
+<td align="right">7.6%</td>
 </tr>
 <tr>
 <td>5–&lt;10 ms</td>
-<td align="right">2,090</td>
-<td align="right">68.2%</td>
+<td align="right">2,085</td>
+<td align="right">76.7%</td>
 </tr>
 <tr>
 <td>10–&lt;15 ms</td>
 <td align="right">98</td>
-<td align="right">3.2%</td>
+<td align="right">3.6%</td>
 </tr>
 <tr>
 <td>15–&lt;20 ms</td>
@@ -487,60 +488,60 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 </tr>
 <tr>
 <td>30–&lt;50 ms</td>
-<td align="right">270</td>
-<td align="right">8.8%</td>
+<td align="right">109</td>
+<td align="right">4.0%</td>
 </tr>
 <tr>
 <td>50–&lt;100 ms</td>
-<td align="right">247</td>
-<td align="right">8.1%</td>
+<td align="right">104</td>
+<td align="right">3.8%</td>
 </tr>
 <tr>
 <td>100–&lt;200 ms</td>
-<td align="right">100</td>
-<td align="right">3.3%</td>
+<td align="right">66</td>
+<td align="right">2.4%</td>
 </tr>
 <tr>
 <td>≥200 ms</td>
-<td align="right">21</td>
+<td align="right">19</td>
 <td align="right">0.7%</td>
 </tr>
 </tbody></table>
 <p><img src="./img/rtt-scatter-plot.zh-TW.svg" alt="RTT distribution"></p>
-<p>若完全不使用 RTT 校正（相當於採用 0 ms 門檻），所有進入 RTT fallback 的資源都維持境外判定，此時共有 1,370 個境外依賴型網站與 566 個雲端依賴型網站。採用 15 ms 門檻後，其中 514 個網站（23.6%）由境外依賴型改判為雲端依賴型，使兩類網站數分別變為 856 與 1,080。</p>
-<p>下表進一步檢驗 RTT 門檻選定的敏感度。以本研究採用的 15 ms 為基準，若改採 10 ms，僅有 27 個網站（1.2%）由雲端依賴型改判為境外依賴型；若改採 20 ms，僅有 5 個網站（0.2%）由境外依賴型改判為雲端依賴型，共影響 32 個網站。本地型網站數不受影響。此結果顯示，在 10、15、20 ms 三種門檻下，整體分類結果差異有限。</p>
+<p>若完全不使用 RTT 校正，進入 RTT 判定的資源均維持境外分類（相當於採用 0 ms 作為門檻），此時共有 1,502 個境外依賴型網站與 421 個雲端依賴型網站。採用 15 ms 門檻後，有 425 個網站（占全部 2,162 個網站的 19.7%）由境外依賴型改判為雲端依賴型。</p>
+<p>下表進一步檢驗 RTT 門檻的敏感度。以本研究採用的 15 ms 為基準，若改採 10 ms，僅有 22 個網站（1.0%）由雲端依賴型改判為境外依賴型；若改採 20 ms，僅有 5 個網站（0.2%）由境外依賴型改判為雲端依賴型。本地型網站數不受影響。此結果顯示，在 10、15、20 ms 三種門檻下，整體分類結果差異有限。</p>
 <table>
 <thead>
 <tr>
 <th>RTT 門檻</th>
-<th>境外依賴型</th>
-<th>雲端依賴型</th>
-<th>相較 15 ms 改判網站數</th>
+<th align="right">境外依賴型</th>
+<th align="right">雲端依賴型</th>
+<th align="right">相較 15 ms 改判網站數</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>未經過 RTT 校正</td>
-<td>1,370 (62.9%)</td>
-<td>566 (26.0%)</td>
-<td>—</td>
+<td align="right">1,502 (69.5%)</td>
+<td align="right">421 (19.5%)</td>
+<td align="right">—</td>
 </tr>
 <tr>
 <td>10 ms</td>
-<td>883 (40.5%)</td>
-<td>1,053 (48.3%)</td>
-<td>27 (1.2%)</td>
+<td align="right">1,099 (50.8%)</td>
+<td align="right">824 (38.1%)</td>
+<td align="right">22 (1.0%)</td>
 </tr>
 <tr>
 <td>15 ms</td>
-<td>856 (39.3%)</td>
-<td>1,080 (49.6%)</td>
-<td>—</td>
+<td align="right">1,077 (49.8%)</td>
+<td align="right">846 (39.1%)</td>
+<td align="right">—</td>
 </tr>
 <tr>
 <td>20 ms</td>
-<td>851 (39.1%)</td>
-<td>1,085 (49.8%)</td>
-<td>5 (0.2%)</td>
+<td align="right">1,072 (49.6%)</td>
+<td align="right">851 (39.4%)</td>
+<td align="right">5 (0.2%)</td>
 </tr>
 </tbody></table>
 <h3 id="批次測試流程">批次測試流程</h3>
@@ -550,19 +551,19 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 <p>本研究使用 <a href="https://github.com/irvin/web-resilience-test-profile">web-resilience-test-profile</a> 工具，將個別測試結果編譯成個別靜態頁面，並架設 <a href="https://resilience.ocf.tw/">https://resilience.ocf.tw/</a> 網站，供公眾自由查詢個別網站的韌性狀態。（例如 <a href="https://resilience.ocf.tw/web/ocf.tw/">海纜斷掉時，ocf.tw 會動嗎？</a>）。</p>
 <p>本工具從測試到編譯出結果頁面，在兩千個網站的數量級時，如以預設值（平行測試 4 個網站，平行編譯 8 個網站），需時約 30–60 分鐘。最新的測試結果目前公布於 <a href="https://github.com/irvin/web-resilience-test-result">web-resilience-test-result</a> 專案及 <a href="https://resilience.ocf.tw/">resilience.ocf.tw</a> 網站。</p>
 <h2 id="研究結果">研究結果</h2>
-<p>本研究共測試了 2,507 個不重複網站，其中 2,179 個網站完成測試。</p>
+<p>本研究共針對 2,507 個不重複網站進行測試，其中 2,162 個網站完成測試流程，錄得連線資料。</p>
 <ul>
-<li>資料彙整日期：2026 年 7 月 21 日</li>
+<li>量測日期：2026 年 7 月 21 日</li>
 <li>測試網站清單：<ul>
 <li><a href="https://github.com/irvin/top-traffic-website-list-taiwan/blob/1c3a020c82ae64f66810e67115660c10dd3603bc/merged_lists_tw.json">merged_lists_tw.json@1c3a020</a></li>
 <li><a href="https://github.com/irvin/web-resilience-test/blob/42505f5526a4ac00a2a459bad005ec2aa61cdbe5/manual_curated_list_tw.json">manual_curated_list_tw.json@42505f5</a></li>
 </ul>
 </li>
-<li>測試結果總表： <a href="https://github.com/irvin/web-resilience-test-result/blob/eb30e97278a5f5a2e9faf58e4ee248f90aedbbd2/statistic.tsv">statistic.tsv@eb30e97</a></li>
-<li>國際公有雲統計： <a href="https://github.com/irvin/web-resilience-test-result/blob/eb30e97278a5f5a2e9faf58e4ee248f90aedbbd2/asn_taiwan_ratio.tsv">asn_taiwan_ratio.tsv@eb30e97</a></li>
+<li>測試結果總表： <a href="https://github.com/irvin/web-resilience-test-result/blob/24b44a15d582f90ea9c0a6f8dc928eb61c78dc6c/statistic.tsv">statistic.tsv@24b44a1</a></li>
+<li>國際公有雲統計： <a href="https://github.com/irvin/web-resilience-test-result/blob/24b44a15d582f90ea9c0a6f8dc928eb61c78dc6c/asn_taiwan_ratio.tsv">asn_taiwan_ratio.tsv@24b44a1</a></li>
 </ul>
 <h3 id="整體結果">整體結果</h3>
-<p>在本研究的分類框架下，檢測結果中 39.3% 的網站為「境外依賴型」，呈現境外資源依賴暴露，顯示其在海纜斷光情境下，<strong>具有較高的直接失效風險</strong>；另有 49.6% 的網站為「雲端依賴型」，雖未觀測到境外資源依賴，但依賴跨國公有雲或 CDN 在台節點提供的資源，其實際可用性<strong>具有高度不確定性</strong>。僅有 11.2% 的網站屬於「本地型」，無呈現依賴暴露，維持正常運作的可能性較高。整體而言，共有 88.8% 的網站，屬於需進一步關注的高風險或高不確定性類型。</p>
+<p>在本研究的分類框架下，檢測結果中 49.8% 的網站為「境外依賴型」，呈現境外資源依賴暴露，顯示其在海纜斷光情境下，<strong>具有較高的直接失效風險</strong>；另有 39.1% 的網站為「雲端依賴型」，雖未觀測到境外資源依賴，但依賴跨國公有雲或 CDN 在台節點提供的資源，其實際可用性<strong>具有高度不確定性</strong>。其餘 11.1% 的網站屬於「本地型」，無呈現依賴暴露，維持正常運作的可能性較高。整體而言，共有 88.9% 的網站，屬於需進一步關注的高風險或高不確定性類型。</p>
 <p><img src="./img/overall-result.zh-TW.svg" alt=""></p>
 <h3 id="結果說明">結果說明</h3>
 <!--
@@ -571,7 +572,7 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 
 <p>境外依賴型：網站本身來自境外，或開啟時有擷取境外資源，暴露於國際連線退化或中斷的問題，存在高度失效風險。</p>
 <p>雲端依賴型：雖未直接連向境外資源，但其開啟時所擷取的資源，來自跨國公有雲在台灣的節點。這些節點在網路拓樸上雖位於台灣，但其控制介面、來源架構、身分驗證或快取持續能力，仍可能依賴境外系統。屬於「雖具在地落點但可用性不確定」的類型。</p>
-<p>本地型：可觀測的前端資源未呈現依賴暴露，表示其網站本身位於境內、並非位於國際公有雲上，且未呼叫境外或境內國際雲資源，故能維持正常運作的可能性較高。此分類並未考慮完整後端依賴，也無法直接斷定服務可持續運作。</p>
+<p>本地型：首頁資源未呈現依賴暴露。其網站本身位於境內、不在國際公有雲上，且未呼叫境外或境內國際雲資源，故能維持正常運作的可能性較高。此分類並未考慮完整後端依賴，也無法直接斷定服務可持續運作。</p>
 <table>
 <thead>
 <tr>
@@ -582,22 +583,22 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 </thead>
 <tbody><tr>
 <td>境外依賴型（存在境外資源依賴暴露）</td>
-<td align="right">856</td>
-<td align="right">39.3%</td>
+<td align="right">1,077</td>
+<td align="right">49.8%</td>
 </tr>
 <tr>
 <td>雲端依賴型（無境外資源依賴暴露，存在跨國雲本地節點依賴）</td>
-<td align="right">1,080</td>
-<td align="right">49.6%</td>
+<td align="right">846</td>
+<td align="right">39.1%</td>
 </tr>
 <tr>
 <td>本地型（無呈現依賴暴露）</td>
-<td align="right">243</td>
-<td align="right">11.2%</td>
+<td align="right">239</td>
+<td align="right">11.1%</td>
 </tr>
 <tr>
 <td>總計</td>
-<td align="right">2,179</td>
+<td align="right">2,162</td>
 <td align="right">100.0%</td>
 </tr>
 </tbody></table>
@@ -609,15 +610,15 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 
 <p>統計第二類「雲端依賴型」的所有網站，對於不同「國際公有雲在台灣節點」的資源請求，我們得到以下結果：</p>
 <ul>
-<li>Google Cloud Platform 境內節點：共 965 個網站依賴</li>
-<li>Cloudflare 境內節點：共 480 個網站依賴</li>
-<li>Amazon Web Services 境內節點：共 138 個網站依賴</li>
-<li>Akamai 境內節點：共 104 個網站依賴</li>
-<li>Microsoft Azure 境內節點：共 38 個網站依賴</li>
-<li>Fastly 境內節點：共 4 個網站依賴</li>
+<li>Google 境內節點：785 個網站</li>
+<li>Cloudflare 境內節點：251 個網站</li>
+<li>Amazon 境內節點：113 個網站</li>
+<li>Akamai 境內節點：79 個網站</li>
+<li>Microsoft 境內節點：32 個網站</li>
+<li>Fastly 境內節點：2 個網站</li>
 </ul>
 <p>（同一網站可能同時使用多家供應商，各列相加不等於網站總數。）</p>
-<p>無國際依賴的 1,323 個網站中，共有 965 個網站需取用 GCP 境內節點的資源，占比超過七成（72.9%）。</p>
+<p>未觀測到境外資源的 1,085 個網站中，有 785 個取用 Google 境內節點的資源，占比超過七成（72.4%）。</p>
 <p>據此可知，如果 GCP 等公有雲服務，在境外網路中斷時，境內節點無法維持正常運作，將會造成非常高的衝擊。換言之，這些公有雲服務的韌性，是網站能否在海纜障礙的情境下，維持正常運作的關鍵因素。</p>
 <h3 id="國際公有雲資源位置">國際公有雲資源位置</h3>
 <!--
@@ -632,37 +633,37 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 <th>名稱</th>
 <th align="right">網站數 (國內節點)</th>
 <th align="right">網站數 (國際節點)</th>
-<th align="right">請求數 (國內節點)</th>
-<th align="right">請求數 (國際節點)</th>
+<th align="right">觀測數 (國內節點)</th>
+<th align="right">觀測數 (國際節點)</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Google</td>
-<td align="right">1,685</td>
-<td align="right">56</td>
-<td align="right">7,393</td>
-<td align="right">63</td>
+<td align="right">1,684</td>
+<td align="right">87</td>
+<td align="right">7,401</td>
+<td align="right">122</td>
 </tr>
 <tr>
 <td>Cloudflare</td>
-<td align="right">1,016</td>
-<td align="right">17</td>
-<td align="right">3,051</td>
-<td align="right">21</td>
+<td align="right">791</td>
+<td align="right">543</td>
+<td align="right">1,882</td>
+<td align="right">1,217</td>
 </tr>
 <tr>
 <td>Amazon</td>
-<td align="right">512</td>
-<td align="right">309</td>
-<td align="right">1,382</td>
-<td align="right">522</td>
+<td align="right">511</td>
+<td align="right">335</td>
+<td align="right">1,381</td>
+<td align="right">596</td>
 </tr>
 <tr>
 <td>Akamai</td>
-<td align="right">338</td>
-<td align="right">11</td>
-<td align="right">446</td>
-<td align="right">13</td>
+<td align="right">340</td>
+<td align="right">48</td>
+<td align="right">451</td>
+<td align="right">67</td>
 </tr>
 <tr>
 <td>Fastly</td>
@@ -674,13 +675,13 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 <tr>
 <td>Microsoft</td>
 <td align="right">140</td>
-<td align="right">77</td>
+<td align="right">78</td>
 <td align="right">196</td>
-<td align="right">143</td>
+<td align="right">150</td>
 </tr>
 </tbody></table>
 <p>（單一網站可能同時取用同一供應商的境內與境外節點，因此兩欄會重疊，不可相加為供應商總服務網站數。）</p>
-<p>以 Google 雲端資源請求數計算，7,456 筆 Google 請求中有 7,393 筆判定為境內節點，比例約 99.2%；境外節點請求僅計 63 筆，約 0.8%。此結果顯示 CDN 等相關技術發展，對於資料在地化（Data Localization）的實際助益。另外也表示，這些在台節點保存之鏡相資源的持續可用時間，將是境外擁塞或斷線時，影響一般網站服務存續時間的關鍵要素。</p>
+<p>在 7,523 筆 Google 資源觀測中，7,401 筆判定為由境內節點提供，占 98.4%；另有 122 筆判定為由境外節點提供，占 1.6%。此結果顯示 CDN 等技術發展對於資料在地化（Data Localization）的實際助益。這些在台節點保存之鏡相資源的持續可用時間，將是境外擁塞或斷線時，影響一般網站服務存續的關鍵要素。</p>
 <p>對於境內資源比例較低的公有雲服務，可進一步評估其是否具備在國內建立完整鏡相備援、快取持續與應變運作機制的可行性。</p>
 <h3 id="資源位置雲平台依賴狀態統計">資源位置／雲平台依賴狀態統計</h3>
 <!--
@@ -698,7 +699,7 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 僅用到境外資源 = total_foreign > 0 且 total_domestic = 0 的網站數
 -->
 
-<p>本項比較中，「國際公有雲」包含本研究整理的跨國公有雲與 CDN 供應商，「其他／本地」則包含其餘所有供應商。網站只要至少有一筆觀測標的屬於該分組，即計入對應類別：</p>
+<p>本項比較中，「國際公有雲」包含本研究整理的跨國公有雲與 CDN 供應商，「其他／本地供應商」則包含其餘業者。網站只要至少有一筆觀測標的屬於該分組，即計入對應類別：</p>
 <table>
 <thead>
 <tr>
@@ -710,59 +711,59 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 </thead>
 <tbody><tr>
 <td>國際公有雲</td>
-<td>1,881 (86.3%)</td>
-<td>754 (34.6%)</td>
-<td>1,910 (87.7%)</td>
+<td>1,836 (84.9%)</td>
+<td>1,006 (46.5%)</td>
+<td>1,898 (87.8%)</td>
 </tr>
 <tr>
-<td>其他／本地</td>
-<td>1,623 (74.5%)</td>
-<td>245 (11.2%)</td>
-<td>1,709 (78.4%)</td>
+<td>其他／本地供應商</td>
+<td>1,619 (74.9%)</td>
+<td>244 (11.3%)</td>
+<td>1,704 (78.8%)</td>
 </tr>
 <tr>
-<td>合計總數</td>
-<td>2,140 (98.2%)</td>
-<td>856 (39.3%)</td>
-<td>2,179 (100.0%)</td>
+<td>任一資源</td>
+<td>2,097 (97.0%)</td>
+<td>1,077 (49.8%)</td>
+<td>2,162 (100.0%)</td>
 </tr>
 </tbody></table>
-<p>87.7% 的網站依賴國際公有雲資源，其中 86.3% 的網站依賴境內國際公有雲端點資源，34.6% 依賴境外國際公有雲端點資源。</p>
-<p>另外，在 856 個有境外資源依賴的網站中，多數仍同時取用境內資源，只有 39 個網站僅使用境外資源，僅占全部 2,179 個網站 1.8%。顯見 CDN 等相關技術發展，對於資料在地化（Data Localization）與提升網路韌性的實際助益。</p>
+<p>以全部網站為分母，87.8% 的網站依賴國際公有雲資源，84.9% 的網站有依賴境內國際公有雲端點資源，46.5% 有依賴境外國際公有雲端點資源。</p>
+<p>另外，在 1,077 個有境外資源依賴的網站中，多數（1,012 個）仍同時取用境內的資源；只有 65 個網站僅使用境外資源，僅占全部 2,162 個網站的 3.0%。顯見 CDN 等在地交付技術，可有效提高資料在地化（Data Localization），減少對境外連線的依賴，因而提升整體網路韌性。</p>
 <h3 id="資源來源分布">資源來源分布</h3>
 <!--
 資料出處：web-resilience-test/test-results/resource-distribution.tsv
 -->
 
-<p>在 IPinfo 提供供應商資訊的 18,969 筆不重複「網站－hostname」觀測標的中，依 ASN organization 資料正規化供應商名稱並進行統計排序後，可發現網站依賴資源高度集中於大型供應商。其中超過 5% 的來源有 Google、Cloudflare、Amazon、中華電信及 Facebook。Google 的觀測占比最高，達 39.7%，Cloudflare 占 16.4%，Amazon 占 10.4%。</p>
+<p>在 IPinfo 提供供應商資訊的 18,950 筆不重複「網站－hostname」觀測標的中，依 ASN organization 資料正規化供應商名稱並進行統計排序後，可發現網站依賴資源高度集中於大型供應商。其中超過 5% 的來源有 Google、Cloudflare、Amazon、中華電信及 Facebook。Google 的觀測占比最高，達 39.7%，Cloudflare 占 16.4%，Amazon 占 10.4%。</p>
 <p>分析個別網站檢測資料，來自 Google 的主要資源有 GTM 等；而 Cloudflare 則提供 <a href="https://www.cloudflare.com/zh-tw/cdnjs/">cdnjs</a> JavaScript CDN 與 WAF 等基礎架構與服務。這些常用基礎服務，共同構成當代網路服務韌性的關鍵環節。</p>
 <p><img src="./img/resource-distribution.zh-TW.svg" alt=""></p>
 <table>
 <thead>
 <tr>
-<th>單位</th>
-<th align="right">總數</th>
+<th>業者</th>
+<th align="right">觀測數</th>
 <th align="right">百分比</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Google</td>
-<td align="right">7,525</td>
+<td align="right">7,523</td>
 <td align="right">39.7%</td>
 </tr>
 <tr>
 <td>Cloudflare</td>
-<td align="right">3,109</td>
+<td align="right">3,099</td>
 <td align="right">16.4%</td>
 </tr>
 <tr>
 <td>Amazon</td>
-<td align="right">1,979</td>
+<td align="right">1,977</td>
 <td align="right">10.4%</td>
 </tr>
 <tr>
 <td>Data Communication (CHT)</td>
-<td align="right">1,645</td>
+<td align="right">1,644</td>
 <td align="right">8.7%</td>
 </tr>
 <tr>
@@ -832,7 +833,7 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 </tr>
 <tr>
 <td>Yuan-Jhen Info</td>
-<td align="right">44</td>
+<td align="right">42</td>
 <td align="right">0.2%</td>
 </tr>
 <tr>
@@ -863,8 +864,8 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 
 <p>分析政府網站與教育機構的韌性狀態，如果僅看對境外資源的依賴，我們發現：</p>
 <ul>
-<li>測試結果中含 235 個政府網站（包含 <code>gov.tw</code> 與 <code>*.gov.tw</code>），其中 16 個有境外連線，比例為 6.8%。</li>
-<li>測試結果中含 255 個教育網站（<code>*.edu.tw</code>），其中 34 個有境外連線，比例為 13.3%。</li>
+<li>測試結果中的 235 個政府網站（<code>gov.tw</code> 及 <code>*.gov.tw</code>），其中 27 個具境外依賴，比例為 11.5%。</li>
+<li>測試結果中的 255 個教育網站（<code>*.edu.tw</code>），其中 51 個有境外連線，比例為 20.0%。</li>
 </ul>
 <table>
 <thead>
@@ -878,20 +879,20 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 <tbody><tr>
 <td>政府網站</td>
 <td align="right">235</td>
-<td align="right">16</td>
-<td align="right">6.8%</td>
+<td align="right">27</td>
+<td align="right">11.5%</td>
 </tr>
 <tr>
 <td>教育網站</td>
 <td align="right">255</td>
-<td align="right">34</td>
-<td align="right">13.3%</td>
+<td align="right">51</td>
+<td align="right">20.0%</td>
 </tr>
 <tr>
 <td>全部</td>
-<td align="right">2,179</td>
-<td align="right">856</td>
-<td align="right">39.3%</td>
+<td align="right">2,162</td>
+<td align="right">1,077</td>
+<td align="right">49.8%</td>
 </tr>
 </tbody></table>
 <p>此結果顯示，政府與教育網站，相對整體狀況，對境外資源的依賴程度較低。公部門與學術網路環境，在本地可用性上，具較高基礎。但其完整服務韌性，仍需進一步檢驗後端依賴與使用流程。</p>
@@ -925,7 +926,7 @@ This work was supported by a grant from the <a href="https://apnic.foundation/">
 </li>
 <li><p>15 ms RTT 門檻是依經驗性設定之判定門檻，非實際端點位置的物理測試依據。路由變動、壅塞或鄰近境外節點，都可能影響個別量測判定準確性；但門檻敏感度分析顯示，其對整體分類結果的影響有限。</p>
 </li>
-<li><p>本研究所衡量之「境外依賴」與「雲端依賴」，均屬於瀏覽器前端（front-end）資源層之可觀測依賴暴露，並不等同於網站完整後端架構之實際依賴關係。就算前端觀測到的資源都位於境內，其後端資料庫存取、API、或任何其他後端服務，仍可能依賴境外資源或服務。故不能將測試結果中 11.2% 之「本地型」網站（前端資源皆位於境內且非國際公有雲上），認定為「在境外網路斷線時一定可用」。</p>
+<li><p>本研究所衡量之「境外依賴」與「雲端依賴」，均屬於瀏覽器前端（front-end）資源層之可觀測依賴暴露，並不等同於網站完整後端架構之實際依賴關係。就算前端觀測到的資源都位於境內，其後端資料庫存取、API、或任何其他後端服務，仍可能依賴境外資源或服務。故不能將測試結果中 11.1% 之「本地型」網站（已分類的首頁資源未觀測到對境外資源或跨國公有雲在台節點的依賴），認定為「在境外網路斷線時一定可用」。</p>
 </li>
 <li><p>網站資源與網頁置於跨國公有雲服務在台灣節點，並不代表該服務在海纜中斷、國際連線中斷時必可獨立運作。本研究觀測到其位於台灣端點，只表示部分前端資源可由境內取得。實際可用性仍可能受到以下因素影響：</p>
 <ul>
