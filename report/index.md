@@ -32,6 +32,8 @@ This work was supported by a grant from the [APNIC Foundation](https://apnic.fou
 
 本研究提出一套可擴充且可重現的量測方法，用於量化網站的可觀測境外依賴，並比較不同網站的依賴結構。結果可作為政策與產業韌性規劃的基礎，並用於持續追蹤韌性改善情形。
 
+**延伸閱讀：**[完整技術論文（英文 PDF）](paper/web-resilience-public-paper.pdf)
+
 ## 目錄<!-- omit in toc -->
 
 - [摘要](#摘要)

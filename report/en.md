@@ -32,6 +32,8 @@ We examined homepage connection data from 2,162 websites commonly used in Taiwan
 
 This study provides a scalable, reproducible measurement method for quantifying observable foreign dependencies and comparing dependency structures across websites. The results can inform policy and industry resilience planning and support continued tracking of resilience improvements.
 
+**Further reading:** [Full technical paper (PDF)](paper/web-resilience-public-paper.pdf)
+
 ## Table of contents<!-- omit in toc -->
 
 - [Abstract](#abstract)
