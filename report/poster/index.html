@@ -34,18 +34,16 @@
       position:absolute; inset:auto 6mm 20mm; color:#3f2c58;
       padding:3mm; background:#f4edf9; font-size:4.4mm; line-height:1.3;
     }
-    .hero { display:grid; grid-template-columns:minmax(0,1fr) 82.8mm; gap:8mm; align-items:center; }
-    .hero-logo { width:100%; height:auto; }
     .hero h1,.subtitle,.byline { font-size:8.64mm; }
     .hero h1 { line-height:1.18; font-weight:500; margin:2.5mm 0 1mm; }
     .subtitle,.byline { color:var(--muted); line-height:1.28; }
     .byline { margin-top:1.6mm; }
-    .result { --main-result-lift:16mm; margin-top:calc(-1 * var(--main-result-lift)); border-top:.45mm solid var(--line); padding-top:6mm; }
+    .result { --main-result-lift:16mm; margin-top:calc(-1 * var(--main-result-lift)); }
     .result h2 { line-height:1.05; letter-spacing:-.025em; font-size:16mm; }
     .main-category,.secondary h3 { font-size:10mm; line-height:1.04; margin-bottom:2mm; }
     .main-category { display:block; margin-top:3mm; letter-spacing:normal; }
     .main-stat { display:block; font-size:105mm; line-height:.9; letter-spacing:-.08em; margin-bottom:4mm; }
-    .sample { margin-bottom:4mm; font-size:10.488mm; font-weight:600; letter-spacing:.04em; }
+    .sample { position:relative; top:-.5lh; padding:6mm 0 3mm; border-block:.45mm solid var(--line); margin-bottom:.55mm; font-size:10.488mm; font-weight:600; letter-spacing:.04em; }
     .secondary { display:grid; grid-template-columns:1fr 1fr; margin-top:calc(7mm + var(--main-result-lift)); }
     .secondary > div { padding-right:6mm; }
     .secondary > div + div { border-left:.45mm solid var(--line); padding:0 0 0 7mm; }
@@ -53,10 +51,11 @@
     .cloud strong { color:#a95600; }
     .local strong { color:#184ca8; }
     .scope { margin-top:4.5mm; font-style:italic; color:var(--muted); }
-    .content { display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,1fr); gap:8mm; }
+    .content { display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,1fr); gap:12mm; }
+    .content :is(p,li) { line-height:1.463; }
     .column { display:grid; gap:7mm; align-content:start; }
-    .column + .column { border-left:.45mm solid var(--line); padding-left:8mm; }
-    .section-title { font-size:12mm; line-height:1.1; letter-spacing:-.022em; margin-bottom:3mm; }
+    .column + .column { border-left:.45mm solid var(--line); padding-left:12mm; }
+    .section-title { font-size:12mm; line-height:1.21; letter-spacing:-.022em; margin-bottom:5mm; }
     .textblock,.method { border-top:.45mm solid var(--line); padding-top:4.5mm; }
     .method ol,.actions { padding-left:7mm; }
     .method li+li,.actions li+li { margin-top:2mm; }
@@ -69,16 +68,15 @@
     .footer h2 { font-size:11mm; line-height:1.1; margin-bottom:3mm; }
     .qr-list { display:grid; grid-template-columns:repeat(2,max-content); gap:6mm; justify-content:start; }
     .qr { text-align:center; }
-    .qr img { width:38mm; height:38mm; margin:0 auto 1mm; object-fit:contain; padding:1.5mm; background:#fff; }
+    .qr img { width:45mm; height:45mm; margin:0 auto 3mm; object-fit:contain; padding:1.5mm; background:#fff; }
     .qr b { display:block; color:var(--ink); font-size:8mm; line-height:1.1; }
     .qr span { display:block; font-size:6.5mm; line-height:1.2; color:var(--muted); }
-    .ack { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:8mm; align-content:start; }
+    .ack { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:8mm; align-content:start; }
     .ack h2 { grid-column:1 / -1; }
-    .ack p { font-size:8.5mm; line-height:1.22; }
-    .ack p+p { margin-top:1.5mm; }
-    .logos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3mm; align-items:center; align-content:start; }
-    .logos img { width:100%; height:22mm; object-fit:contain; }
-    .logos .apnic { height:37mm; }
+    .ack p { font-size:9mm; line-height:1.3; }
+    .ack-funding { grid-column:1 / -1; margin-top:3mm; }
+    .ack-logo { width:100%; height:45mm; object-fit:contain; object-position:center; margin-bottom:3mm; }
+    .ack-logo--apnic { transform:scale(1.25); }
     .toolbar { position:sticky; z-index:2; top:0; display:flex; align-items:center; justify-content:center; gap:1rem; background:#202943; color:white; padding:.55rem 1rem; font-size:14px; }
     .toolbar button { border:0; border-radius:4px; background:#fff; color:#202943; font:inherit; padding:.38rem .65rem; cursor:pointer; }
     .toolbar { flex-wrap:wrap; }
@@ -108,7 +106,6 @@
           <p class="subtitle">A Study of Websites Commonly Used in Taiwan</p>
           <div class="byline"><span><strong>Irvin Chen</strong></span> · <span>Open Culture Foundation</span> · <span><a href="mailto:irvin@ocf.tw">irvin@ocf.tw</a></span></div>
         </div>
-        <img class="hero-logo" src="ocf-logo-purple.png" alt="Open Culture Foundation">
       </header>
       <section class="result" aria-labelledby="findings">
         <p class="sample">21 July 2026 · Homepages of 2,162 websites</p>
@@ -130,16 +127,6 @@
             <h2 class="section-title" id="question">Research question</h2>
             <p>Taiwan relies primarily on submarine cables for international Internet connectivity. (We don't have Starlink.) But it's hard to know how much Taiwan depends on those connections to the global Internet. We want to know how resilient the websites people use daily are.</p>
           </section>
-          <section class="method" aria-labelledby="method">
-            <h2 class="section-title" id="method">How we measured</h2>
-            <ol>
-              <li><div><strong>Load homepages.</strong> On July 21, 2026, we used Chromium on one residential Chunghwa Telecom fiber connection in New Taipei City. We analyzed 2,162 of 2,507 unique target sites.</div></li>
-              <li><div><strong>Capture and classify requests.</strong> We applied ad-blocking lists and deduplicated by hostname within each site. IPinfo provided location and network information; explicit CDN response-header locations took precedence.</div></li>
-              <li><div><strong>Check eligible cloud or CDN endpoints.</strong> If IPinfo placed an endpoint outside Taiwan and no header resolved its location, we checked LACeS for the listed providers' anycast edge nodes in Taiwan, then used a minimum RTT below 15 ms as evidence of local delivery.</div></li>
-            </ol>
-          </section>
-        </div>
-        <div class="column">
           <section class="textblock" aria-labelledby="groups">
             <h2 class="section-title" id="groups">Foreign exposure by group</h2>
             <dl class="sector">
@@ -147,7 +134,6 @@
               <div class="stat"><dt>.edu.tw <span>51/255</span></dt><dd>20%</dd></div>
               <div class="stat"><dt>All sites <span>1,077/2,162</span></dt><dd>50%</dd></div>
             </dl>
-            <p>Fewer .gov.tw and .edu.tw homepages requested foreign resources than in the full sample. Does this pattern extend to other service sectors?</p>
           </section>
           <section class="textblock" aria-labelledby="next">
             <h2 class="section-title" id="next">Next steps</h2>
@@ -156,6 +142,16 @@
               <li>Measure multiple pages and core workflows, including sign-in and checkout.</li>
               <li>Repeat the measurement in other Asian countries and compare dependency patterns across countries.</li>
             </ul>
+          </section>
+        </div>
+        <div class="column">
+          <section class="method" aria-labelledby="method">
+            <h2 class="section-title" id="method">How we measured</h2>
+            <ol>
+              <li><div><strong>Load homepages.</strong> On July 21, 2026, we used Chromium on one residential Chunghwa Telecom fiber connection in New Taipei City. We analyzed 2,162 of 2,507 unique target sites.</div></li>
+              <li><div><strong>Capture and classify requests.</strong> We applied ad-blocking lists and deduplicated by hostname within each site. IPinfo provided location and network information; explicit CDN response-header locations took precedence.</div></li>
+              <li><div><strong>Check eligible cloud or CDN endpoints.</strong> If IPinfo placed an endpoint outside Taiwan and no header resolved its location, we checked LACeS for the listed providers' anycast edge nodes in Taiwan, then used a minimum RTT below 15 ms as evidence of local delivery.</div></li>
+            </ol>
           </section>
         </div>
       </div>
@@ -169,14 +165,10 @@
         </section>
         <section class="ack" aria-labelledby="acknowledgements">
           <h2 id="acknowledgements">Acknowledgements</h2>
-          <div>
-            <p>This work was supported by a grant from the APNIC Foundation (ROR: 01y4y6h16), via the Information Society Innovation Fund (ISIF Asia).</p>
-            <p>A project from the g0v civic tech community’s resilience hackathon.</p>
-          </div>
-          <div class="logos">
-            <img class="apnic" src="apnic-foundation-isif-asia.svg" alt="APNIC Foundation and ISIF Asia">
-            <img class="g0v" src="g0v-m.png" alt="g0v">
-          </div>
+          <img class="ack-logo ack-logo--apnic" src="apnic-foundation-isif-asia.svg" alt="APNIC Foundation and ISIF Asia">
+          <img class="ack-logo" src="ocf-logo-purple.png" alt="Open Culture Foundation">
+          <img class="ack-logo" src="g0v-m.png" alt="g0v">
+          <p class="ack-funding">This work was supported by a grant from the APNIC Foundation, via the Information Society Innovation Fund (ISIF Asia).</p>
         </section>
       </footer>
     </main>
