@@ -19,6 +19,8 @@ const crypto = require('crypto');
 const { exec } = require('child_process');
 const { promisify } = require('util');
 const execAsync = promisify(exec);
+const { isHttpErrorStatus } = require('./http-status');
+const { responseHeaderLocation } = require('./response-header-location');
 
 // Create ipinfo client
 // const ipinfo = new IPinfoWrapper(process.env.IPINFO_TOKEN || undefined);
@@ -57,7 +59,7 @@ const TARGET_CLOUD_ASNS = [
     'AS8075'    // Microsoft Azure
 ];
 
-// Response headers to check (value containing TPE indicates Taiwan PoP)
+// Saved response evidence; only supported geographic formats determine location.
 const CLOUD_HEADERS = [
     'cf-ray',           // Cloudflare
     'x-amz-cf-pop',     // AWS CloudFront
@@ -815,8 +817,8 @@ async function collectHARAndCanonical(url, options = {}) {
         // HTTP status code
         const httpStatus = response ? response.status() : null;
 
-        // Reject 4xx responses
-        if (httpStatus && httpStatus >= 400 && httpStatus < 500) {
+        // Reject homepage client/server error responses, not subresource errors.
+        if (isHttpErrorStatus(httpStatus)) {
             const statusText = response.statusText();
             throw new Error(`HTTP ${httpStatus} ${statusText}`);
         }
@@ -1157,52 +1159,48 @@ function extractASN(org) {
 }
 
 /**
- * Whether response headers contain TPE (Taiwan PoP marker)
+ * Extract response-header evidence and parse an explicit location if supported.
  * @param {Object} headers - response headers
- * @returns {Object} { found, hasTPE, values }
+ * @returns {Object} { found, location, values }
  */
 function checkCloudProviderHeaders(headers) {
     if (!headers || typeof headers !== 'object') {
-        return { found: false, hasTPE: false, values: {} };
+        return { found: false, location: null, values: {} };
     }
 
     const values = {};
     let found = false;
-    let hasTPE = false;
 
+    const normalizedHeaders = Object.fromEntries(Object.entries(headers)
+        .map(([name, value]) => [name.toLowerCase(), value]));
     for (const headerName of CLOUD_HEADERS) {
-        const headerValue = headers[headerName] || headers[headerName.toLowerCase()];
+        const headerValue = normalizedHeaders[headerName];
         if (headerValue) {
             found = true;
             values[headerName] = headerValue;
-            // Case-insensitive TPE check
-            if (headerValue.toUpperCase().includes('TPE')) {
-                hasTPE = true;
-            }
         }
     }
 
-    return { found, hasTPE, values };
+    return { found, location: responseHeaderLocation(values), values };
 }
 
 /**
  * Resolve cloud headers for a domain from HAR (including non-TPE hits, for logging)
- * @returns {{ foundTPE: boolean, headerValues: Object }}
+ * @returns {{ foundTPE: boolean, location: Object|null, headerValues: Object }}
  */
 function resolveCloudHeadersForDomain(responseHeaders, domain, domainUrl) {
     if (!responseHeaders) {
-        return { foundTPE: false, headerValues: {} };
+        return { foundTPE: false, location: null, headerValues: {} };
     }
 
     let logHeaderValues = {};
+    let explicitHeaders = null;
 
     if (domainUrl) {
         const check = checkCloudProviderHeaders(responseHeaders.get(domainUrl));
         if (check.found) {
             logHeaderValues = check.values;
-            if (check.hasTPE) {
-                return { foundTPE: true, headerValues: check.values };
-            }
+            if (check.location) explicitHeaders = check.values;
         }
     }
 
@@ -1219,9 +1217,9 @@ function resolveCloudHeadersForDomain(responseHeaders, domain, domainUrl) {
             if (!check.found) {
                 continue;
             }
-            if (check.hasTPE) {
-                return { foundTPE: true, headerValues: check.values };
-            }
+            const location = check.location;
+            // A retained foreign response must not be hidden by another TPE response.
+            if (location && (!explicitHeaders || !location.is_local)) explicitHeaders = check.values;
             if (Object.keys(logHeaderValues).length === 0) {
                 logHeaderValues = check.values;
             }
@@ -1230,7 +1228,11 @@ function resolveCloudHeadersForDomain(responseHeaders, domain, domainUrl) {
         }
     }
 
-    return { foundTPE: false, headerValues: logHeaderValues };
+    if (explicitHeaders) {
+        const location = responseHeaderLocation(explicitHeaders);
+        return { foundTPE: location.is_local, location, headerValues: explicitHeaders };
+    }
+    return { foundTPE: false, location: null, headerValues: logHeaderValues };
 }
 
 function appendHeadersToCloudProvider(cloudProvider, headerValues) {
@@ -1301,7 +1303,22 @@ async function checkIPLocation(domain, customDNS = null, options = {}) {
         return apiResult;
     }
 
-    // country TW needs no further checks
+    // Explicit response evidence takes precedence over IPinfo and all fallbacks.
+    const { location: headerLocation, headerValues } = resolveCloudHeadersForDomain(
+        options.responseHeaders || null, domain, options.domainUrl || null
+    );
+    if (headerLocation) {
+        return {
+            ...apiResult,
+            cloud_provider: {
+                ...headerValues,
+                ...headerLocation,
+                ...(headerLocation.is_local ? { country: 'tw' } : {})
+            }
+        };
+    }
+
+    // country TW needs no further checks when no explicit header location exists
     if (apiResult.country === 'TW') {
         return {
             ...apiResult,
@@ -1319,27 +1336,7 @@ async function checkIPLocation(domain, customDNS = null, options = {}) {
         };
     }
 
-    const responseHeaders = options.responseHeaders || null;
-    const domainUrl = options.domainUrl || null;
-    const { foundTPE, headerValues } = resolveCloudHeadersForDomain(
-        responseHeaders,
-        domain,
-        domainUrl
-    );
-
-    // Check headers
-    if (foundTPE) {
-        return {
-            ...apiResult,
-            cloud_provider: {
-                country: 'tw',
-                ...headerValues,
-                detection_method: 'header'
-            }
-        };
-    }
-
-    // LACeS Anycast Census API (after headers, before RTT)
+    // No explicit header location: use LACeS, then RTT.
     const lacesResult = await checkAnycastWithLACeS(apiResult.ip, {
         useCache: options.useCache !== false,
         debug: options.debug
@@ -1355,7 +1352,7 @@ async function checkIPLocation(domain, customDNS = null, options = {}) {
         };
     }
 
-    // No TPE in headers; run RTT test
+    // Neither headers nor LACeS resolved the location; run RTT test.
     const rttResult = await performRTTTest(apiResult.ip);
     if (!rttResult.failed && rttResult.rtt !== null) {
         if (rttResult.rtt < RTT_THRESHOLD) {
@@ -1419,9 +1416,11 @@ function checkLocally(ipInfoResults, cloudProviderInfo) {
     for (const result of ipInfoResults) {
         if (result.error) continue;
 
-        // Prefer cloud_provider.country for domestic detection
+        // Explicit header evidence can confirm either local or foreign delivery.
         let isDomestic;
-        if (result.cloud_provider && result.cloud_provider.country === 'tw') {
+        if (typeof result.cloud_provider?.is_local === 'boolean') {
+            isDomestic = result.cloud_provider.is_local;
+        } else if (result.cloud_provider && result.cloud_provider.country === 'tw') {
             // Taiwan confirmed via header, LACeS, or RTT
             isDomestic = true;
         } else if (result.country === 'TW') {

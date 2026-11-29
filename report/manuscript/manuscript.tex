@@ -1,0 +1,401 @@
+% This file is the canonical manuscript. Format wrappers define either
+% \UseACMFormat or \UseIEEEFormat before including it.
+\ifdefined\UseACMFormat
+  \documentclass[sigconf,10pt]{acmart}
+  \renewcommand\footnotetextcopyrightpermission[1]{}
+  \setcopyright{none}
+  \settopmatter{printacmref=false, printccs=false, printfolios=true}
+  \acmDOI{}
+  \acmISBN{}
+  \acmConference[AINTEC 2026]{The 21st Asian Internet Engineering Conference}{December 1--3, 2026}{Taipei, Taiwan}
+  \acmYear{2026}
+  \copyrightyear{2026}
+\else\ifdefined\UseIEEEFormat
+  \documentclass[conference]{IEEEtran}
+  \IEEEoverridecommandlockouts
+  \usepackage{cite}
+  \usepackage{amsmath,amssymb,amsfonts}
+  \usepackage{algorithmic}
+  \usepackage{textcomp}
+  \usepackage{xcolor}
+  \usepackage{balance}
+  \addtolength{\topmargin}{0.05in}
+  \addtolength{\textheight}{-0.05in}
+  \providecommand{\Description}[1]{}
+\else
+  \errmessage{Define UseACMFormat or UseIEEEFormat in the format wrapper}
+\fi\fi
+
+\usepackage{graphicx}
+\usepackage{url}
+\ifdefined\PaperPublicVersion
+  \usepackage[hidelinks]{hyperref}
+  \usepackage{ragged2e}
+  \usepackage{etoolbox}
+  % IEEEtran resets alignment inside multiline figure captions.
+  \makeatletter
+  \patchcmd{\@makecaption}
+    {\normalfont\footnotesize\noindent}
+    {\normalfont\footnotesize\RaggedRight\noindent}
+    {}{\PackageWarning{public-paper}{Could not left-align multiline figure captions}}
+  \makeatother
+\fi
+\providecommand{\nolinkurl}[1]{\texttt{#1}}
+\graphicspath{{../manuscript/figures/}}
+
+\newcommand{\PaperTitle}{Measuring Observable Web Dependency Exposure under International Connectivity Disruption: A Request-Level Analysis of Websites Used in Taiwan}
+\newcommand{\PaperShortTitle}{Web Dependency Exposure in Taiwan}
+\ifdefined\PaperPublicVersion
+  \hypersetup{pdftitle={\PaperTitle}, pdfauthor={Irvin Chen},
+    pdfsubject={Public research manuscript, version \PaperPublicVersion}}
+\fi
+\newcommand{\PaperKeywords}{observable web dependency, Internet measurement, submarine cables, content delivery networks, cloud infrastructure, network resilience}
+\newcommand{\PaperAbstract}{%
+Taiwan is a highly connected island economy whose international Internet connectivity depends heavily on submarine cables. However, understanding how cable disruptions may affect commonly used web services requires more than infrastructure-level indicators. This paper examines observable web-service dependency exposure under severe degradation or loss of international connectivity associated with submarine cable disruptions, from a user-centric perspective. We propose a request-level measurement framework that analyzes resource requests generated during homepage loading.
+
+We processed 2,509 target entries covering websites commonly used in Taiwan, including both domestic and global services, and successfully measured 2,162 unique sites. Of these, 1,077 sites (49.8\%) were classified as foreign-dependent, indicating direct exposure under degraded international connectivity scenarios. Another 846 sites (39.1\%) had no observed foreign resource but relied on local endpoints of multinational cloud and CDN providers, whose operational continuity under severe international connectivity disruption remains uncertain. Only 239 sites (11.1\%) were locally contained at the observed frontend layer. Together, 88.9\% exhibited either direct foreign or cloud-local dependency exposure.
+
+These findings reveal that modern web services exhibit significant hidden dependencies on global infrastructure, even when resources appear locally served. They highlight the importance of examining application-layer dependencies alongside infrastructure-level indicators when assessing the potential impact of submarine cable disruptions. This work contributes a scalable and reproducible methodology for quantifying observable web dependency, comparing dependency patterns, tracking changes in dependency exposure over time, and examining how large-scale connectivity disruption may affect modern web ecosystems.}
+
+\begin{document}
+
+\ifdefined\UseACMFormat
+  \title[\PaperShortTitle]{\PaperTitle}
+  \author{Irvin Chen}
+  \orcid{0009-0002-1059-7130}
+  \affiliation{%
+    \institution{Open Culture Foundation}
+    \city{Taipei}
+    \country{Taiwan}
+  }
+  \email{irvin@ocf.tw}
+  \renewcommand{\shortauthors}{Chen}
+  \begin{abstract}
+  \PaperAbstract
+  \end{abstract}
+  \keywords{\PaperKeywords}
+  \maketitle
+\else
+  \title{\PaperTitle}
+  \author{\IEEEauthorblockN{Irvin Chen}
+    \IEEEauthorblockA{Open Culture Foundation\\Taipei, Taiwan\\\texttt{irvin@ocf.tw}\\ORCID: 0009-0002-1059-7130%
+      \ifdefined\PaperPublicVersion\\Public manuscript, version \PaperPublicVersion\fi}}
+  \maketitle
+  \ifdefined\PaperPublicVersion
+    \pagestyle{plain}
+    \thispagestyle{plain}
+    \raggedbottom
+    \setlength{\RaggedRightParindent}{\parindent}
+    \RaggedRight
+  \fi
+  \begin{abstract}
+  \PaperAbstract
+  \end{abstract}
+  \begin{IEEEkeywords}
+  \PaperKeywords
+  \end{IEEEkeywords}
+\fi
+
+\section{Introduction}
+International submarine cables are critical infrastructure for global Internet connectivity, particularly for highly digitized island economies whose external traffic depends heavily on a limited number of cable systems. Taiwan is such a case: its overall Internet usage reached 88.75\% in 2025 \cite{twnic2025usage}, yet the island's global Internet connectivity relies primarily on only 16 international submarine cable systems \cite{moda-subseacable}.
+
+In such a highly digitalized setting, large-scale submarine cable disruptions raise concerns about whether the web services people rely on can remain reachable and operational amid international connectivity degradation.
+
+Existing studies of submarine cable resilience primarily focus on infrastructure redundancy, routing diversity, repair capacity, and network-level resilience metrics \cite{wu2007routing,pei2004routing,murphy2025cables,isociri}. Prior research on web dependency has also shown that modern websites commonly rely on third-party infrastructure and public cloud ecosystems \cite{kashaf2020dependencies,kumar2021centralization,kashaf2023africa}. However, relatively little work directly evaluates observable application-layer dependency exposure under large-scale international connectivity disruption scenarios from a user and country-level perspective.
+
+This paper investigates the problem through request-level measurement of websites commonly used in Taiwan. We analyze the resource requests generated during webpage loading to identify observable dependency exposure on foreign resources and multinational cloud and CDN infrastructure. Although these endpoints may be located on the island, their local delivery may still depend on foreign origins or provider systems, leaving availability uncertain in the event of international connectivity disruption.
+
+This paper makes three contributions:
+\begin{itemize}
+\item We propose a scalable and reproducible request-level measurement framework for analyzing web dependency exposure in island economies under international connectivity degradation scenarios.
+\item We apply the framework to 2,162 websites commonly used in Taiwan and classify observed dependencies into foreign-dependent, cloud-dependent, and locally-contained categories.
+\item We quantify dependency exposure across the measured dataset and show that 88.9\% of websites exhibit either direct foreign dependency exposure or reliance on local endpoints of multinational cloud and CDN providers.
+\end{itemize}
+
+\section{Background and Related Work}
+\subsection{Submarine Cable and Internet Resilience}
+Internet resilience has been studied across physical, logical, and application layers. Prior work on routing resilience shows that physical connectivity alone does not guarantee reachability, because routing policies, failures, and path selection can affect whether traffic is delivered successfully \cite{wu2007routing,pei2004routing}. Policy-oriented studies of submarine cable resilience emphasize redundancy, repair capacity, geographic diversity, and international cooperation \cite{murphy2025cables,mok2024taiwan}. Country-level indices, such as the Internet Resilience Index, aggregate indicators of infrastructure, performance, security, and markets to describe national Internet ecosystems \cite{isociri}.
+
+These approaches help establish that submarine cable disruption is a serious systemic risk, but they provide limited visibility into how serious the impact may be for user-facing services, which services are exposed, and how progress in mitigation can be measured over time. Answering these questions requires moving beyond network-level readiness to examine application-layer dependency structures that are visible from the user side.
+
+\subsection{Third-Party and Cloud Dependencies}
+Modern web services commonly load observable third-party resources, including CDN-hosted assets, analytics scripts, web fonts, JavaScript libraries, authentication-related endpoints, and APIs. Many of these resources may be served from public cloud platforms. Prior studies have shown that third-party dependencies are widespread and can create concentration risks and indirect failure propagation \cite{kashaf2020dependencies,kumar2021centralization,kashaf2023africa}. Web dependency analysis has also been used to identify resource dependencies and their effect on rendering \cite{alhamwy2024dependency}.
+
+Our work builds on this line of research but frames the measurement around a specific disruption scenario: large-scale international connectivity degradation or disruption. We therefore distinguish between foreign resource exposure and domestic endpoints operated by multinational cloud and CDN providers. The latter may appear local at the network edge, but their continuity under disconnection can depend on cache state, origin placement, provider control planes, and authentication mechanisms.
+
+\section{Problem Definition}
+We consider a scenario in which Taiwan's international Internet connectivity is severely degraded, unstable, or partially interrupted due to large-scale submarine cable disruptions. The central question is how prevalent observable foreign and cloud dependencies are among websites commonly used in Taiwan, how concentrated cloud-local dependencies are among provider ecosystems, and what these dependencies imply for initial service access.
+
+We use a programmatic browser to observe the distribution of resource requests generated while loading each homepage. A homepage is the first user-visible point of interaction with a service and includes some of the frontend resources required for basic rendering and interaction. We treat this observation as a scalable proxy indicator for comparing observable dependency exposure across a large number of websites. However, it does not capture the complete backend architecture, cloud control-plane dependencies, or full user workflows. Although these results cannot confirm whether a service would remain available during a disruption, they provide a preliminary indicator of its potential availability.
+
+We focus on three research questions:
+\begin{itemize}
+\item \textbf{RQ1:} What fraction of commonly used websites expose foreign resource dependencies on the homepage?
+\item \textbf{RQ2:} What patterns of reliance on local endpoints of multinational cloud and CDN providers are observed among websites commonly used in Taiwan?
+\item \textbf{RQ3:} Do government and education websites exhibit different foreign-dependency rates from the overall dataset?
+\end{itemize}
+
+We first classify individual retained homepage resource hostnames by endpoint location and provider. A \emph{foreign resource} has an endpoint classified as outside Taiwan; its delivery may be affected by severe degradation or loss of international connectivity. A \emph{cloud-local resource} has an endpoint classified as local whose ASN matches a multinational cloud or CDN provider in our curated registry. This indicates local delivery in the measurement, but continued service operation during international disconnection may depend on provider or service systems outside Taiwan.
+
+We then aggregate these resource-level classifications to place each website in one of three categories:
+\begin{itemize}
+    \item \textbf{Foreign-dependent:} at least one foreign resource is observed.
+    \item \textbf{Cloud-dependent:} no foreign resource is observed, but at least one cloud-local resource is observed.
+    \item \textbf{Locally-contained:} neither foreign nor cloud-local resources are observed among retained homepage resources.
+\end{itemize}
+
+These categories describe observable dependency exposure, not complete service availability. A locally-contained homepage may still depend on foreign backend systems, such as databases, internal APIs, or authentication services, and a cloud-dependent website may remain available if the necessary resources are cached and remain locally operational.
+
+\section{Methodology}
+\subsection{Dataset}
+We constructed a list of websites commonly used in Taiwan from ranking snapshots collected on July 20, 2026. The inputs comprised 2,510 Tranco entries ending in \texttt{.tw} \cite{lepochat2019tranco}, the Taiwan top 100 from Cloudflare Radar \cite{cloudflareRadar}, the Taiwan top 100 from AhrefsTop \cite{ahrefsTop}, the Taiwan top 50 from SimilarWeb \cite{similarwebTaiwan}, and the Taiwan top 100 from Semrush \cite{semrushTaiwan}. We lowercased hostnames, removed a leading \texttt{www.}, preserved other subdomains, and merged duplicate hostnames while retaining their source-specific ranks. This produced 2,467 automatically ranked sites. A manually curated list added 42 community and digital-resilience cases; two overlapped with the ranked list, yielding 2,509 target entries and 2,507 unique target sites. We retained 2,162 sites for analysis (86.2\% of unique targets). The measurements were collected on July 21, 2026.
+
+The dataset is intentionally defined as websites used in Taiwan, rather than only websites operated in Taiwan. This includes domestic websites as well as international services commonly accessed by local users. The measurement target is the web homepage; mobile applications are outside the scope of this paper.
+
+\subsection{Measurement Environment}
+Measurements were conducted from a single residential site in Zhonghe District, New Taipei City, using Chunghwa Telecom 500/500 Mbps fixed broadband and the recursive DNS resolver 168.95.1.1.
+
+\subsection{Measurement Pipeline}
+We loaded each homepage in a programmable Chromium browser and collected its network requests. Requests with \texttt{blob:} or unparsable URLs were discarded. The campaign used LowTechFilter hosts ABP version 2026.0720.1 \cite{lowTechFilter} and an AdGuard DNS Filter snapshot last modified on July 20, 2026 \cite{adguardDnsFilter}; the parser extracted 158,521 distinct domain rules across the two lists. Matching domains were excluded, except that the target hostname and hostnames in a parent or child relationship with it were always retained to avoid filtering the website's own resources. We also excluded \nolinkurl{fonts.gstatic.com}, the sole manually excluded hostname, because failures of web-font delivery are less likely to affect core website functionality than failures of scripts, APIs, or content resources. After filtering, requests were deduplicated by hostname within each website. The resulting unit of observation was a unique website-hostname pair, so multiple requests from the same website to the same hostname were counted once. Each observation was then resolved for location and provider classification.
+
+\subsection{Location and Provider Classification}
+For each observed hostname, we used IPinfo to obtain geolocation and autonomous system information for the first IPv4 address returned by the separate DNS lookup \cite{ipinfo}. Whenever response headers provided an explicit location indicator, we used that evidence to finalize the location classification without invoking LACeS or RTT. We parsed Cloudflare's \nolinkurl{cf-ray} suffix, CloudFront's \nolinkurl{x-amz-cf-pop} prefix, and the last cache entry in Fastly's \nolinkurl{x-served-by}, representing the user-facing edge rather than the shield. A \texttt{TPE} code indicated local delivery; another three-letter location code indicated foreign delivery. Cloudflare's indicator took precedence over upstream CDN headers when both were present. If responses for the same hostname included both local and foreign indicators, the foreign observation took precedence. Opaque reference strings without a supported location format were not treated as explicit geographic evidence.
+
+Without an explicit header location, an address whose IPinfo location was Taiwan was classified as local. To identify multinational cloud and CDN resources, we matched reported ASNs against a 30-provider registry (version 0.1.0, updated January 5, 2026). Taiwan-only providers were excluded. The registry identifies six providers with Taiwan edge nodes.
+
+For endpoints belonging to these providers that IPinfo located outside Taiwan and whose headers did not resolve the location, we queried the LACeS Anycast Census API \cite{hendriks2025laces}; an endpoint was reclassified as local when LACeS returned a Taiwan location with \texttt{confident} confidence. Otherwise, we sent five ICMP echo requests and reclassified the endpoint as local only when its minimum RTT was below 15\,ms. All remaining endpoints were classified as foreign. For this edition, we reapplied the explicit-header rule to saved observations before aggregation, correcting cases where LACeS or RTT had overridden a non-\texttt{TPE} location indicator; the original records were retained.
+
+Classifiable observations were assigned to one of four classes: domestic-cloud, domestic-direct, foreign-cloud, or foreign-direct. In these class labels, cloud includes multinational cloud and CDN providers identified through ASN matching against our curated registry. Unresolved observations were excluded from the aggregation. A website was then classified by aggregating the remaining homepage observations: websites with any foreign-cloud or foreign-direct resources were classified as foreign-dependent; websites without foreign resources but with at least one domestic-cloud resource were classified as cloud-dependent; and websites with neither foreign resources nor domestic-cloud resources were classified as locally-contained.
+
+\subsection{RTT Fallback Coverage and Sensitivity}
+RTT is the final stage of the location-classification cascade and is applied only when IPinfo, provider-specific response headers, and LACeS cannot establish the location of a target cloud or CDN endpoint. Across the 2,162 successfully measured websites, the browser recorded 262,861 raw HTTP requests. Filtering and within-site hostname deduplication produced 19,027 observations for classification. After applying the explicit-header rule, 3,293 observations from 839 distinct hostnames across 1,174 websites retained the RTT fallback classification. Numeric RTT values were available for 2,719 observations; 2,389 were below 15 ms and 330 were at least 15 ms. Table~\ref{tab:rtt-coverage} summarizes this coverage. The percentages use the following denominators: 2,162 websites for websites with RTT fallback, 19,027 observations for entry into RTT fallback, 3,293 fallback observations for successful measurements, and 2,719 successful measurements for the two threshold outcomes.
+
+\begin{table}[t]
+\caption{Coverage of the RTT fallback stage.}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\hline
+\textbf{Metric} & \textbf{Count} & \textbf{Share} \\
+\hline
+Measured websites & 2,162 & -- \\
+Websites with RTT fallback & 1,174 & 54.3\% \\
+Classification observations & 19,027 & -- \\
+Fallback observations & 3,293 & 17.3\% \\
+RTT replies & 2,719 & 82.6\% \\
+$<$15\,ms & 2,389 & 87.9\% \\
+$\geq$15\,ms & 330 & 12.1\% \\
+\hline
+\end{tabular}
+\label{tab:rtt-coverage}
+\end{table}
+
+Of the successful measurements (Fig.~\ref{fig:rtt-distribution}), only 130 observations, or 4.8\%, fall in the 10--30 ms transition range. We therefore place the 15 ms cutoff within this sparse interval and classify an endpoint as local only when its minimum RTT is less than 15 ms. This conservative choice keeps an ambiguous endpoint classified as foreign.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{rtt-distribution.pdf}
+\Description{Scatter plot of 2,719 successful minimum RTT measurements. Most observations cluster below 10 ms, with a smaller higher-latency group and relatively few observations between 10 and 30 ms.}
+\caption{Distribution of 2,719 successful minimum-RTT measurements.}
+\label{fig:rtt-distribution}
+\end{figure}
+
+We also recomputed website classifications at 10 ms and 20 ms. Relative to the 15 ms baseline, a 10 ms threshold moves 22 websites (1.0\%) from cloud-dependent to foreign-dependent. A 20 ms threshold moves five websites (0.2\%) in the opposite direction. The locally-contained count is unchanged because RTT is used only to locate resources already identified as belonging to the selected multinational cloud or CDN providers. Table~\ref{tab:rtt-sensitivity} shows that the main findings are stable across these alternatives.
+
+\begin{table}[t]
+\caption{Website classification sensitivity to the RTT threshold.}
+\centering
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrr}
+\hline
+\textbf{RTT} & \textbf{Foreign} & \textbf{Cloud} & \textbf{Local} & \textbf{Changed} \\
+\hline
+10\,ms & 1,099 & 824 & 239 & 22 (1.0\%) \\
+15\,ms & 1,077 & 846 & 239 & -- \\
+20\,ms & 1,072 & 851 & 239 & 5 (0.2\%) \\
+\hline
+\end{tabular}
+\label{tab:rtt-sensitivity}
+\end{table}
+
+\subsection{Limitations of the Method}
+The measurement captures observable frontend resource dependencies, not the complete internal architecture of a service. It does not evaluate application workflows such as login, search, checkout, or content submission. It also does not inject failures or emulate a full international disconnection. Therefore, the results should be interpreted as indicators of observable dependency exposure during homepage loading, not as a direct measure of complete service availability or actual outage behavior.
+
+A website is classified as foreign-dependent if at least one retained resource hostname is classified as foreign. Although the ad-blocking hostname lists filter likely non-essential requests, the lists may be incomplete. Thus, a site classified as foreign-dependent may still load during a connectivity disruption.
+
+The 15 ms RTT cutoff remains a fallback heuristic rather than physical proof of location; routing changes, congestion, and nearby foreign nodes can affect an individual result even though the threshold sensitivity analysis shows limited aggregate impact.
+
+The dataset is based on websites commonly used in Taiwan. It is not systematically classified by service sector or weighted by societal criticality. The government and education subsets provide domain-based comparisons, but they are not a substitute for a formal framework for classifying service criticality. Consequently, website counts measure the prevalence of exposure, not the severity of societal impact. This scope allows the method to scale across thousands of websites while providing a consistent initial view of dependency structure.
+
+\section{Results}
+\subsection{Overall Dependency Categories}
+Fig.~\ref{fig:overall-dependency} shows the overall classification of 2,162 successfully measured websites. We find that 1,077 websites, or 49.8\%, are foreign-dependent. These websites have at least one retained homepage resource hostname whose endpoint was classified as foreign, indicating direct exposure of part of the homepage's resource delivery to international connectivity disruption.
+
+\begin{figure}[b]
+\centering
+\includegraphics[width=\linewidth]{overall-result.en.pdf}
+\Description{Pie chart showing 49.8 percent foreign-dependent websites, 39.1 percent cloud-dependent websites, and 11.1 percent locally-contained websites among 2,162 measured sites.}
+\caption{Overall dependency classification of 2,162 successfully measured websites. Data snapshot: July 21, 2026.}
+\label{fig:overall-dependency}
+\end{figure}
+
+Another 846 websites, or 39.1\%, are cloud-dependent. They do not show direct foreign resource exposure in our measurement, but they rely on local endpoints of multinational cloud and CDN providers. Their continued operation under prolonged degradation of international connectivity remains uncertain and depends on provider-specific implementation details such as cache persistence, origin placement, and control-plane reachability. Only 239 websites, or 11.1\%, are locally-contained at the observed frontend resource layer.
+
+Foreign-dependent and cloud-dependent websites together account for 88.9\% of the measured dataset.
+
+\subsection{Cloud and CDN Provider Concentration}
+Local cloud and CDN endpoints are common among the 1,085 websites without observed foreign resources. Table~\ref{tab:cloudlocal} reports, for each provider, the number and percentage of websites using at least one local endpoint. Since a website may request resources from multiple providers' local endpoints, the percentages are not mutually exclusive. Google is the most common, appearing on 785 websites. Cloudflare appears on 251 websites, followed by Amazon, Akamai, Microsoft, and Fastly.
+
+Provider summaries share ASN and IPinfo organization-name grouping rules, without changing saved resource classifications. Table~\ref{tab:cloudlocal} counts websites using local cloud resources; Tables~\ref{tab:provider-location} and~\ref{tab:resource-distribution} summarize all observations associated with each provider group.
+
+\begin{table}[t]
+\caption{Use of local cloud or CDN endpoints among 1,085 websites without observed foreign resources. Providers are non-exclusive.}
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+\textbf{Provider} & \textbf{Websites} & \textbf{Usage Rate} \\
+\hline
+Google & 785 & 72.4\% \\
+Cloudflare & 251 & 23.1\% \\
+Amazon & 113 & 10.4\% \\
+Akamai & 79 & 7.3\% \\
+Microsoft & 32 & 2.9\% \\
+Fastly & 2 & 0.2\% \\
+\hline
+\end{tabular}
+\label{tab:cloudlocal}
+\end{center}
+\end{table}
+
+The location mix also varies substantially by provider. Table~\ref{tab:provider-location} reports the domestic and foreign observations associated with each of the six providers that operate edge nodes in Taiwan. Google has 7,401 domestic and 122 foreign observations, whereas Fastly has six domestic and 369 foreign observations.
+
+\begin{table}[t]
+\caption{Provider observations by endpoint location.}
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+\textbf{Provider} & \textbf{Domestic} & \textbf{Foreign} \\
+\hline
+Google & 7,401 & 122 \\
+Cloudflare & 1,882 & 1,217 \\
+Amazon & 1,381 & 596 \\
+Akamai & 451 & 67 \\
+Fastly & 6 & 369 \\
+Microsoft & 196 & 150 \\
+\hline
+\end{tabular}
+\label{tab:provider-location}
+\end{center}
+\end{table}
+
+This concentration matters because edge localization does not ensure resilience if international connectivity is degraded or lost. Cached static resources may remain available temporarily, while dynamic content, cache misses, identity services, or management-plane dependencies may fail. The continued operation of a small set of major public cloud and CDN providers therefore becomes a key factor in the resilience of many websites.
+
+\subsection{Global Cloud and Other Providers}
+For this comparison, \emph{global cloud} includes the selected multinational cloud and CDN providers, while \emph{other providers} comprises the remainder. Across the 2,162 websites successfully measured, 87.8\% rely on at least one global-cloud resource. More specifically, 84.9\% rely on domestic global-cloud endpoints and 46.5\% rely on foreign global-cloud endpoints. Table~\ref{tab:breakdown} summarizes this breakdown by resource location and provider group.
+
+\begin{table*}[t]
+\caption{Websites using at least one observed resource, by endpoint location and provider group. Categories are non-exclusive.}
+\begin{center}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{lccc}
+\hline
+\textbf{Type} & \textbf{Domestic} & \textbf{Foreign} & \textbf{Any} \\
+\hline
+Global cloud & 1,836 (84.9\%) & 1,006 (46.5\%) & 1,898 (87.8\%) \\
+Other providers & 1,619 (74.9\%) & 244 (11.3\%) & 1,704 (78.8\%) \\
+Any resource & 2,097 (97.0\%) & 1,077 (49.8\%) & 2,162 (100.0\%) \\
+\hline
+\end{tabular}
+\label{tab:breakdown}
+\end{center}
+\end{table*}
+
+Only 65 websites, or 3.0\% of all measured websites, used exclusively foreign resources among the classified observations.
+
+\subsection{Resource Source Distribution}
+Among the 18,950 observations with provider information from IPinfo, Google accounts for 39.7\%, followed by Cloudflare at 16.4\%, Amazon at 10.4\%, Chunghwa Telecom, a major domestic telecommunications provider, at 8.7\%, and Facebook at 7.7\%. This concentration indicates that a relatively small number of providers influence the application-layer resilience of a large fraction of the measured web. Table~\ref{tab:resource-distribution} summarizes the top providers by observation share.
+
+\begin{table}[b]
+\caption{Top providers among 18,950 observations with provider data.}
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+\textbf{Provider} & \textbf{Observations} & \textbf{Percentage} \\
+\hline
+Google & 7,523 & 39.7\% \\
+Cloudflare & 3,099 & 16.4\% \\
+Amazon & 1,977 & 10.4\% \\
+Chunghwa Telecom & 1,644 & 8.7\% \\
+Facebook & 1,460 & 7.7\% \\
+Akamai & 518 & 2.7\% \\
+Fastly & 375 & 2.0\% \\
+\hline
+\end{tabular}
+\label{tab:resource-distribution}
+\end{center}
+\end{table}
+
+\subsection{Government and Education Websites}
+
+\begin{table}[t]
+\caption{Foreign dependency exposure by website group.}
+\begin{center}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\hline
+\textbf{Group} & \textbf{Tested} & \textbf{Foreign} & \textbf{\%} \\
+\hline
+Government & 235 & 27 & 11.5\% \\
+Education & 255 & 51 & 20.0\% \\
+All websites & 2,162 & 1,077 & 49.8\% \\
+\hline
+\end{tabular}
+\label{tab:gov-edu}
+\end{center}
+\end{table}
+
+Government and education websites show lower direct foreign dependency exposure than the overall dataset. We identify these groups by domain suffix: 235 websites under .gov.tw and 255 websites under .edu.tw were included in the measured dataset.
+
+Twenty-seven government websites (11.5\%) and 51 education websites (20.0\%) exhibited foreign resource dependency. Both shares are far below the overall foreign-dependent share of 49.8\%. This difference may reflect greater use of domestic hosting or institutional networks. Table~\ref{tab:gov-edu} summarizes this breakdown by group.
+
+\section{Discussion}
+\subsection{From Connectivity to Service Dependency}
+The measurements complement infrastructure-level indicators such as cable counts, bandwidth capacity, routing diversity, and physical topology by revealing the resource dependencies encountered when users load websites. These dependencies connect network disruption scenarios to the services people use: infrastructure indicators describe connectivity, while application-layer measurements identify foreign resources and cloud-local delivery that warrant service-continuity assessment.
+
+Direct foreign-resource exposure is observed for 49.8\% of measured websites. Another 39.1\% have no observed foreign resource but use local endpoints of selected multinational cloud and CDN providers. Thus, 88.9\% fall into one of these two observable exposure categories. Considering only direct foreign resources would leave the cloud-local dependencies of about two-fifths of the measured websites outside the assessment. Separating this group makes its reliance on multinational providers visible while leaving continuity during disconnection as an open operational question.
+
+The observed dependency patterns extend beyond fully foreign-hosted services to include foreign resources and local endpoints of multinational cloud and CDN providers. As a result, resilience assessment should not focus solely on whether a service appears locally hosted. Instead, it should examine whether critical service functions can continue operating under severe degradation of international connectivity.
+
+\subsection{Cloud Edge Localization as Opportunity and Risk}
+The high prevalence of domestic cloud endpoints presents both an opportunity and a risk. On the one hand, it shows that modern CDN and cloud infrastructure already localize a large share of resources, which could improve performance and provide a basis for continuity during partial disruptions. On the other hand, edge localization can mask deeper dependencies on foreign resources and make service continuity harder to assess from the outside. In such cases, availability may depend on provider-specific capacity, operational policies, and resilience mechanisms that are not externally visible or verifiable.
+
+Architecturally, local delivery must be distinguished from the dependencies needed to sustain it. A localized data plane may continue serving cached assets using existing configuration even when a provider's control plane is unreachable. However, cache misses, revalidation, and dynamic requests may require access to foreign origins or application backends. Expiring sessions may require reachable identity services, while configuration changes or certificate renewal may depend on provider management systems. If the required systems are outside Taiwan and become unreachable, these operations may be impaired even while some cached content remains available. The outcome depends on provider architecture, service configuration, and the duration of disconnection; these are possible mechanisms, not failure modes measured in this study. A locally reachable endpoint is therefore evidence of local delivery, not proof that the service can operate autonomously.
+
+Governments and highly digitized island economies should therefore include cloud dependencies in resilience planning. One question is how long cached resources remain available when international connectivity is lost. Another is whether local points of presence can operate autonomously. Assessments should also examine certificate and identity systems during disconnection and the prioritization of critical services under constrained capacity.
+
+\subsection{Implications for Policy and Operations}
+The findings suggest that critical digital infrastructure evaluation should include application-layer dependency analysis alongside physical connectivity metrics. Operators of critical services should minimize avoidable foreign dependencies and establish tested local fallback mechanisms. Governments should also agree with major cloud and CDN providers on continuity requirements and consider conducting periodic network-disruption exercises.
+
+For service operators, practical improvements include hosting critical frontend assets locally or providing local fallbacks, reducing unnecessary third-party dependencies, and separating essential web libraries from analytics or advertising resources. For high-impact services, homepage availability is not sufficient; essential user workflows should also be tested under constrained or unavailable international connectivity and designed to operate in degraded network environments.
+
+\section{Conclusion}
+This paper presents a request-level measurement of observable web dependency exposure under international connectivity disruption scenarios, using websites commonly used in Taiwan as a case study. Of the 2,162 measured sites, 49.8\% had at least one retained homepage resource hostname classified as foreign, 39.1\% used local endpoints of selected multinational cloud or CDN providers without observed foreign resources, and 11.1\% showed neither form of exposure at the observed frontend layer. These findings highlight why submarine cable disruption is also a service-dependency problem: assessing potential service impact requires examining both foreign resource delivery and the continuity of locally served cloud resources, rather than only the location of a website's main host.
+
+\begin{samepage}
+By making these dependencies observable at the request level, this work provides a practical basis for measuring service exposure, comparing dependency patterns across website categories, and tracking changes in dependency exposure over time. Future work will classify websites by service sector, such as government, finance, communications, and e-commerce, to support comparisons across different social and economic functions. It will also extend measurements to additional pages and complete interactive workflows, such as login, search, and checkout, and apply the method in other countries to compare dependency patterns.\par
+\end{samepage}
+
+\begin{samepage}
+\section*{Research Artifacts}
+The measurement code, datasets, and public results are available at \url{https://resilience.ocf.tw/web/}. The baseline code snapshot is commit \texttt{c8230a0} \cite{measurementCodeSnapshot}; the July 21, 2026 raw measurement data are preserved at commit \texttt{59b31a9} \cite{measurementDataSnapshot}, and the ranking inputs and provider registry at commit \texttt{278222f} \cite{measurementInputsSnapshot}. This edition reapplies explicit response-header locations before analysis, while retaining the original raw records for traceability.\par
+\end{samepage}
+
+\ifdefined\UseACMFormat
+  \bibliographystyle{ACM-Reference-Format}
+\else
+  \ifdefined\PaperPublicVersion\else\balance\fi
+  \bibliographystyle{IEEEtran}
+\fi
+\bibliography{../manuscript/references}
+
+\end{document}
