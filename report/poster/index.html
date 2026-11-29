@@ -29,7 +29,7 @@
       position:absolute; z-index:-1; inset:0 0 0 auto; width:108mm;
       overflow:hidden; background:#e8dbfa; border-left:.4mm solid #ded0ef;
     }
-    .map img { width:100%; height:100%; object-fit:cover; object-position:23% center; mix-blend-mode:multiply; opacity:.56; }
+    .map img { width:100%; height:100%; object-fit:cover; object-position:24% center; mix-blend-mode:multiply; opacity:.56; }
     .map figcaption {
       position:absolute; inset:auto 6mm 20mm; color:#3f2c58;
       padding:3mm; background:#f4edf9; font-size:4.4mm; line-height:1.3;
@@ -37,46 +37,51 @@
     .hero h1,.subtitle,.byline { font-size:8.64mm; }
     .hero h1 { line-height:1.18; font-weight:500; margin:2.5mm 0 1mm; }
     .subtitle,.byline { color:var(--muted); line-height:1.28; }
-    .byline { margin-top:1.6mm; }
+    .byline { margin-top:1.6mm; position:relative; top:.5em; }
     .result { --main-result-lift:16mm; margin-top:calc(-1 * var(--main-result-lift)); }
-    .result h2 { line-height:1.05; letter-spacing:-.025em; font-size:16mm; }
+    .result h2 { line-height:1.14; letter-spacing:-.01em; font-size:16mm; }
+    .result-copy { display:block; text-wrap:balance; }
+    .no-break { white-space:nowrap; }
     .main-category,.secondary h3 { font-size:10mm; line-height:1.04; margin-bottom:2mm; }
     .main-category { display:block; margin-top:3mm; letter-spacing:normal; }
-    .main-stat { display:block; font-size:105mm; line-height:.9; letter-spacing:-.08em; margin-bottom:4mm; }
+    .main-category,.cloud-category { display:block; font-size:11mm; padding-top:.25em; }
+    .main-stat { display:block; font-size:105mm; line-height:.9; letter-spacing:-.045em; margin-bottom:4mm; }
     .sample { position:relative; top:-.5lh; padding:6mm 0 3mm; border-block:.45mm solid var(--line); margin-bottom:.55mm; font-size:10.488mm; font-weight:600; letter-spacing:.04em; }
     .secondary { display:grid; grid-template-columns:1fr 1fr; margin-top:calc(7mm + var(--main-result-lift)); }
     .secondary > div { padding-right:6mm; }
     .secondary > div + div { border-left:.45mm solid var(--line); padding:0 0 0 7mm; }
-    .secondary strong { display:block; font-size:29mm; letter-spacing:-.06em; margin-bottom:2mm; }
+    .secondary strong { display:block; font-size:29mm; letter-spacing:-.03em; margin-bottom:2mm; }
     .cloud strong { color:#a95600; }
     .local strong { color:#184ca8; }
     .scope { margin-top:4.5mm; font-style:italic; color:var(--muted); }
-    .content { display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,1fr); gap:12mm; }
+    .content { display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,1fr); gap:12mm; margin-block:-6mm 6mm; }
     .content :is(p,li) { line-height:1.463; }
     .column { display:grid; gap:7mm; align-content:start; }
     .column + .column { border-left:.45mm solid var(--line); padding-left:12mm; }
     .section-title { font-size:12mm; line-height:1.21; letter-spacing:-.022em; margin-bottom:5mm; }
+    #groups { font-size:14.4mm; }
     .textblock,.method { border-top:.45mm solid var(--line); padding-top:4.5mm; }
+    .column > .textblock + .textblock { border-top-color:transparent; }
     .method ol,.actions { padding-left:7mm; }
-    .method li+li,.actions li+li { margin-top:2mm; }
-    .sector { margin:3mm 0; }
-    .stat { display:flex; justify-content:space-between; align-items:baseline; gap:2mm; border-bottom:.45mm solid var(--line); padding:2mm 0; }
-    .stat dt { font-size:6.9mm; font-weight:700; }
-    .stat dt span { font-size:5.3mm; font-weight:400; color:var(--muted); }
-    .stat dd { font-size:10mm; font-weight:800; }
-    .footer { border-top:.65mm solid var(--line); padding-top:5mm; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:8mm; }
-    .footer h2 { font-size:11mm; line-height:1.1; margin-bottom:3mm; }
-    .qr-list { display:grid; grid-template-columns:repeat(2,max-content); gap:6mm; justify-content:start; }
-    .qr { text-align:center; }
-    .qr img { width:45mm; height:45mm; margin:0 auto 3mm; object-fit:contain; padding:1.5mm; background:#fff; }
-    .qr b { display:block; color:var(--ink); font-size:8mm; line-height:1.1; }
-    .qr span { display:block; font-size:6.5mm; line-height:1.2; color:var(--muted); }
-    .ack { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:8mm; align-content:start; }
-    .ack h2 { grid-column:1 / -1; }
+    .method li+li { margin-top:3.5mm; }
+    .actions li+li { margin-top:2mm; }
+    .sector { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6mm; margin:3mm 0; }
+    .stat { display:flex; align-items:baseline; gap:4mm; padding:2mm 0; }
+    .stat dt { font-size:8.28mm; font-weight:700; }
+    .stat dd { font-size:12mm; font-weight:800; }
+    .footer { border-top:.65mm solid var(--line); padding-top:5mm; display:grid; grid-template-columns:minmax(0,1fr) fit-content(66%); gap:8mm; }
+    .qr-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6mm; }
+    .qr { text-align:center; font-size:11mm; }
+    .qr img { width:45mm; height:45mm; margin:3mm auto 0; object-fit:contain; padding:1.5mm; background:#fff; }
+    .qr b { display:block; min-height:2.2em; color:var(--ink); line-height:1.1; }
+    .qr span { display:block; line-height:1.2; color:var(--muted); }
+    .ack { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:8mm; align-content:start; justify-self:end; width:max-content; max-width:100%; }
     .ack p { font-size:9mm; line-height:1.3; }
-    .ack-funding { grid-column:1 / -1; margin-top:3mm; }
-    .ack-logo { width:100%; height:45mm; object-fit:contain; object-position:center; margin-bottom:3mm; }
-    .ack-logo--apnic { transform:scale(1.25); }
+    .ack-funding { grid-column:1 / -1; }
+    .ack-logo { width:100%; max-width:var(--logo-width,78mm); height:45mm; object-fit:contain; object-position:center; place-self:center; margin-bottom:3mm; }
+    .ack-logo--apnic { --logo-width:62.4mm; height:auto; }
+    .ack-logo--ocf { --logo-width:70.2mm; }
+    .ack-logo--g0v { --logo-width:66.519mm; }
     .toolbar { position:sticky; z-index:2; top:0; display:flex; align-items:center; justify-content:center; gap:1rem; background:#202943; color:white; padding:.55rem 1rem; font-size:14px; }
     .toolbar button { border:0; border-radius:4px; background:#fff; color:#202943; font:inherit; padding:.38rem .65rem; cursor:pointer; }
     .toolbar { flex-wrap:wrap; }
@@ -109,10 +114,10 @@
       </header>
       <section class="result" aria-labelledby="findings">
         <p class="sample">21 July 2026 · Homepages of 2,162 websites</p>
-        <h2 id="findings"><span class="main-stat">49.8%</span> of websites depended on at least one resource from outside Taiwan when loading their homepages. <span class="main-category">Foreign-dependent</span></h2>
+        <h2 id="findings"><span class="main-stat">49.8%</span> <span class="result-copy">of websites depended on at least one resource from <span class="no-break">outside Taiwan</span> when loading their homepages.</span> <span class="main-category">Foreign-dependent</span></h2>
         <div class="secondary">
           <div class="cloud">
-            <h3><strong>39.1%</strong> Cloud-dependent</h3>
+            <h3><strong>39.1%</strong> <span class="cloud-category">Cloud-dependent</span></h3>
             <p>Observed no foreign resources, but used resources from local endpoints of multinational cloud providers.</p>
           </div>
           <div class="local">
@@ -130,9 +135,9 @@
           <section class="textblock" aria-labelledby="groups">
             <h2 class="section-title" id="groups">Foreign exposure by group</h2>
             <dl class="sector">
-              <div class="stat"><dt>.gov.tw <span>27/235</span></dt><dd>12%</dd></div>
-              <div class="stat"><dt>.edu.tw <span>51/255</span></dt><dd>20%</dd></div>
-              <div class="stat"><dt>All sites <span>1,077/2,162</span></dt><dd>50%</dd></div>
+              <div class="stat"><dt>.gov.tw</dt><dd>12%</dd></div>
+              <div class="stat"><dt>.edu.tw</dt><dd>20%</dd></div>
+              <div class="stat"><dt>All sites</dt><dd>50%</dd></div>
             </dl>
           </section>
           <section class="textblock" aria-labelledby="next">
@@ -156,19 +161,17 @@
         </div>
       </div>
       <footer class="footer">
-        <section aria-labelledby="resources">
-          <h2 id="resources">Code, data, and results</h2>
+        <section aria-label="Code, data, and results">
           <div class="qr-list">
-            <a class="qr" href="https://resilience.ocf.tw/web/"><img src="qrcode-resilience.ocf.tw.png" alt="Scan for the project website"><div><b>Project website</b><span>Results &amp; raw data</span></div></a>
-            <a class="qr" href="https://resilience.ocf.tw/web/report/paper/web-resilience-public-paper.pdf"><img src="qrcode-full-paper.png" alt="Scan for the full paper PDF"><div><b>Full paper</b><span>Open the PDF</span></div></a>
+            <a class="qr" href="https://resilience.ocf.tw/web/"><b>Results &amp;<br>Dataset</b><img src="qrcode-resilience.ocf.tw.png" alt="Scan for the project website"></a>
+            <a class="qr" href="https://resilience.ocf.tw/web/report/paper/web-resilience-public-paper.pdf"><b>Full paper</b><img src="qrcode-full-paper.png" alt="Scan for the full paper PDF"></a>
           </div>
         </section>
-        <section class="ack" aria-labelledby="acknowledgements">
-          <h2 id="acknowledgements">Acknowledgements</h2>
-          <img class="ack-logo ack-logo--apnic" src="apnic-foundation-isif-asia.svg" alt="APNIC Foundation and ISIF Asia">
-          <img class="ack-logo" src="ocf-logo-purple.png" alt="Open Culture Foundation">
-          <img class="ack-logo" src="g0v-m.png" alt="g0v">
-          <p class="ack-funding">This work was supported by a grant from the APNIC Foundation, via the Information Society Innovation Fund (ISIF Asia).</p>
+        <section class="ack" aria-label="Acknowledgements">
+          <img class="ack-logo ack-logo--apnic" src="apnic-foundation-isif-asia.png" alt="APNIC Foundation and ISIF Asia">
+          <img class="ack-logo ack-logo--ocf" src="ocf-logo-purple.png" alt="Open Culture Foundation">
+          <img class="ack-logo ack-logo--g0v" src="g0v-only.png" alt="g0v">
+          <p class="ack-funding">This work was supported by a grant from the APNIC Foundation,<br>via the ISIF Asia Fund.</p>
         </section>
       </footer>
     </main>
