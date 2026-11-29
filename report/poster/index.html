@@ -67,8 +67,9 @@
     .actions li+li { margin-top:2mm; }
     .sector { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6mm; margin:3mm 0; }
     .stat { display:flex; align-items:baseline; gap:4mm; padding:2mm 0; }
-    .stat dt { font-size:8.28mm; font-weight:700; }
-    .stat dd { font-size:12mm; font-weight:800; }
+    .stat dt { font-size:8.28mm; font-weight:400; }
+    .stat--domain dt { font-size:9mm; }
+    .stat dd { font-size:12mm; font-weight:400; }
     .footer { border-top:.65mm solid var(--line); padding-top:5mm; display:grid; grid-template-columns:minmax(0,1fr) fit-content(66%); gap:8mm; }
     .qr-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6mm; }
     .qr { text-align:center; font-size:11mm; }
@@ -80,8 +81,8 @@
     .ack-funding { grid-column:1 / -1; }
     .ack-logo { width:100%; max-width:var(--logo-width,78mm); height:45mm; object-fit:contain; object-position:center; place-self:center; margin-bottom:3mm; }
     .ack-logo--apnic { --logo-width:62.4mm; height:auto; }
-    .ack-logo--ocf { --logo-width:70.2mm; }
-    .ack-logo--g0v { --logo-width:66.519mm; }
+    .ack-logo--ocf { --logo-width:69.498mm; }
+    .ack-logo--g0v { --logo-width:64.52343mm; }
     .toolbar { position:sticky; z-index:2; top:0; display:flex; align-items:center; justify-content:center; gap:1rem; background:#202943; color:white; padding:.55rem 1rem; font-size:14px; }
     .toolbar button { border:0; border-radius:4px; background:#fff; color:#202943; font:inherit; padding:.38rem .65rem; cursor:pointer; }
     .toolbar { flex-wrap:wrap; }
@@ -135,8 +136,8 @@
           <section class="textblock" aria-labelledby="groups">
             <h2 class="section-title" id="groups">Foreign exposure by group</h2>
             <dl class="sector">
-              <div class="stat"><dt>.gov.tw</dt><dd>12%</dd></div>
-              <div class="stat"><dt>.edu.tw</dt><dd>20%</dd></div>
+              <div class="stat stat--domain"><dt>.gov.tw</dt><dd>12%</dd></div>
+              <div class="stat stat--domain"><dt>.edu.tw</dt><dd>20%</dd></div>
               <div class="stat"><dt>All sites</dt><dd>50%</dd></div>
             </dl>
           </section>
