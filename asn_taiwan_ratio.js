@@ -1,17 +1,20 @@
 const fs = require('fs');
 const path = require('path');
+const { isHttpErrorStatus } = require('./http-status');
+const { correctSavedHeaderLocations } = require('./response-header-location');
+const { TARGET_PROVIDER_ASNS, providerNameFromOrg } = require('./provider-statistics');
 
-// Target ASNs (international public cloud only)
-const TARGET_ASNS = {
-  'AS15169': 'Google LLC',
-  'AS396982': 'Google LLC',
-  'AS13335': 'Cloudflare, Inc.',
-  'AS16509': 'Amazon.com, Inc.',
-  'AS54113': 'Fastly, Inc.',
-  'AS16625': 'Akamai Technologies, Inc.',
-  'AS20940': 'Akamai Technologies, Inc.',
-  'AS8075': 'Microsoft Corporation',
+const PROVIDER_COMPANIES = {
+  Google: 'Google LLC',
+  Cloudflare: 'Cloudflare, Inc.',
+  Amazon: 'Amazon.com, Inc.',
+  Fastly: 'Fastly, Inc.',
+  Akamai: 'Akamai Technologies, Inc.',
+  Microsoft: 'Microsoft Corporation',
 };
+const TARGET_ASNS = Object.fromEntries(
+  Object.entries(TARGET_PROVIDER_ASNS).map(([asn, provider]) => [asn, PROVIDER_COMPANIES[provider]]),
+);
 
 // International public cloud (excludes Taiwan local ISPs)
 const PUBLIC_CLOUD_COMPANIES = new Set([
@@ -66,7 +69,13 @@ function isTargetDomain(hostname, suffix) {
 
 async function main() {
   const DIR = path.resolve(__dirname, 'test-results');
-  const OUTPUT = path.join(DIR, 'asn_taiwan_ratio.tsv');
+  const outputDirIndex = process.argv.indexOf('--output-dir');
+  if (outputDirIndex !== -1 && !process.argv[outputDirIndex + 1]) {
+    throw new Error('--output-dir requires a directory');
+  }
+  const outputDirectory = outputDirIndex === -1 ? DIR : path.resolve(process.argv[outputDirIndex + 1]);
+  await fs.promises.mkdir(outputDirectory, { recursive: true });
+  const OUTPUT = path.join(outputDirectory, 'asn_taiwan_ratio.tsv');
 
   const stats = {};
   Object.keys(TARGET_ASNS).forEach(asn => {
@@ -117,6 +126,9 @@ async function main() {
       continue;
     }
 
+    if (isHttpErrorStatus(data.httpStatus)) continue;
+    data = correctSavedHeaderLocations(data).data;
+
     const websiteDomain = extractWebsiteDomain(file, data);
     // Classify site type from original test URL, not canonical redirect target
     const sourceHostname =
@@ -165,11 +177,19 @@ async function main() {
       }
 
       const asn = extractASN(detail.ipinfo.org);
-      if (!asn || !TARGET_ASNS[asn]) {
+      const companyName = PROVIDER_COMPANIES[providerNameFromOrg(detail.ipinfo.org)];
+      if (!asn || !companyName) {
         continue;
       }
 
-      const companyName = TARGET_ASNS[asn];
+      // Include additional ASNs reported under the same organization group,
+      // consistently with generate_statistic.js provider distribution totals.
+      if (!stats[asn]) {
+        stats[asn] = {
+          name: companyName, total: 0, taiwan: 0, nonTaiwan: 0,
+          websites: new Set(), taiwanWebsites: new Set(), nonTaiwanWebsites: new Set(),
+        };
+      }
       const isDomestic = detail.category?.startsWith('domestic/');
 
       stats[asn].total++;

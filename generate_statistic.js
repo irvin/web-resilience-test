@@ -2,6 +2,10 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { chromium } = require('playwright');
+const { isHttpErrorStatus } = require('./http-status');
+const { websiteCategory } = require('./cf-ray-location');
+const { correctSavedHeaderLocations } = require('./response-header-location');
+const { providerNameFromOrg } = require('./provider-statistics');
 const {
   collectRttStatistics,
   renderRttDistributionTsv,
@@ -11,22 +15,29 @@ const {
 
 // Resolve test-results relative to this script
 const DIR = path.resolve(__dirname, 'test-results');
-const OUTPUT = path.join(DIR, 'statistic.tsv');
-const REPORT_IMG_DIR = path.resolve(__dirname, 'test-results', 'img');
-const RESOURCE_DISTRIBUTION_TSV = path.join(DIR, 'resource-distribution.tsv');
-const OVERALL_RESULT_TSV = path.join(DIR, 'overall-result.tsv');
-const DEPENDENCY_BREAKDOWN_TSV = path.join(DIR, 'dependency-breakdown.tsv');
-const RTT_SUMMARY_TSV = path.join(DIR, 'rtt-summary.tsv');
-const RTT_DISTRIBUTION_TSV = path.join(DIR, 'rtt-distribution.tsv');
-const RTT_SENSITIVITY_TSV = path.join(DIR, 'rtt-threshold-sensitivity.tsv');
-const GRAPH_DIR = path.resolve(__dirname, 'graphs');
-const PUBLISHED_REPORT_IMG_DIR = path.resolve(__dirname, 'report', 'img');
-const MANUSCRIPT_FIGURES_DIR = path.resolve(
-  __dirname,
-  'report',
-  'manuscript',
-  'figures',
-);
+const outputDirIndex = process.argv.indexOf('--output-dir');
+if (outputDirIndex !== -1 && !process.argv[outputDirIndex + 1]) {
+  throw new Error('--output-dir requires a directory');
+}
+const OUTPUT_DIR = outputDirIndex === -1
+  ? DIR
+  : path.resolve(process.argv[outputDirIndex + 1]);
+const OUTPUT = path.join(OUTPUT_DIR, 'statistic.tsv');
+const REPORT_IMG_DIR = path.join(OUTPUT_DIR, 'img');
+const RESOURCE_DISTRIBUTION_TSV = path.join(OUTPUT_DIR, 'resource-distribution.tsv');
+const OVERALL_RESULT_TSV = path.join(OUTPUT_DIR, 'overall-result.tsv');
+const DEPENDENCY_BREAKDOWN_TSV = path.join(OUTPUT_DIR, 'dependency-breakdown.tsv');
+const RTT_SUMMARY_TSV = path.join(OUTPUT_DIR, 'rtt-summary.tsv');
+const RTT_DISTRIBUTION_TSV = path.join(OUTPUT_DIR, 'rtt-distribution.tsv');
+const RTT_SENSITIVITY_TSV = path.join(OUTPUT_DIR, 'rtt-threshold-sensitivity.tsv');
+// Isolated analysis must not update report/manuscript charts outside its output.
+const GRAPH_DIR = outputDirIndex === -1
+  ? path.resolve(__dirname, 'graphs') : path.join(OUTPUT_DIR, 'graphs');
+const PUBLISHED_REPORT_IMG_DIR = outputDirIndex === -1
+  ? path.resolve(__dirname, 'report', 'img') : path.join(OUTPUT_DIR, 'report-img');
+const MANUSCRIPT_FIGURES_DIR = outputDirIndex === -1
+  ? path.resolve(__dirname, 'report', 'manuscript', 'figures')
+  : path.join(OUTPUT_DIR, 'manuscript-figures');
 const MERGED_LISTS_PATH = path.resolve(
   __dirname,
   'top-traffic-list-taiwan',
@@ -435,62 +446,6 @@ function renderRttScatterPlotSvg(stats, snapshotDate, options = {}) {
   ].join('');
 }
 
-const PROVIDER_RULES = [
-  { provider: 'Google', patterns: [/google/i] },
-  { provider: 'Cloudflare', patterns: [/cloudflare/i] },
-  { provider: 'Amazon', patterns: [/amazon/i, /\baws\b/i] },
-  {
-    provider: 'Data Communication (CHT)',
-    patterns: [/data communication business group/i],
-  },
-  { provider: 'Facebook', patterns: [/facebook/i, /\bmeta\b/i] },
-  { provider: 'Akamai', patterns: [/akamai/i] },
-  { provider: 'Fastly', patterns: [/fastly/i] },
-  {
-    provider: 'Taiwan Academic (TANet)',
-    patterns: [/taiwan academic network/i, /\btanet\b/i],
-  },
-  { provider: 'Microsoft', patterns: [/microsoft/i] },
-  { provider: 'Oracle', patterns: [/oracle/i] },
-  { provider: 'New Century', patterns: [/new century/i] },
-  { provider: 'Yahoo', patterns: [/yahoo/i] },
-  { provider: 'Automattic', patterns: [/automattic/i] },
-  { provider: 'Incapsula', patterns: [/incapsula/i, /\bimperva\b/i] },
-  { provider: 'Zenlayer', patterns: [/zenlayer/i] },
-  { provider: 'Sony', patterns: [/sony/i] },
-  { provider: 'Baidu', patterns: [/baidu/i] },
-  {
-    provider: 'internet content provider (yahoo jp)',
-    patterns: [/internet content provider/i],
-  },
-  { provider: 'Byteplus', patterns: [/byteplus/i] },
-  { provider: 'Magnite', patterns: [/magnite/i] },
-  { provider: 'AboveNet', patterns: [/abovenet/i] },
-  { provider: 'Datacamp', patterns: [/datacamp/i] },
-  { provider: 'SHOPEE', patterns: [/shopee/i] },
-  { provider: 'Yuan-Jhen Info', patterns: [/yuan-jhen/i] },
-  { provider: 'Gamania', patterns: [/gamania/i] },
-  { provider: 'Tencent', patterns: [/tencent/i] },
-  { provider: 'Zhejiang Taobao', patterns: [/zhejiang taobao/i] },
-  { provider: 'Taiwan Fixed Network', patterns: [/taiwan fixed network/i] },
-];
-
-function extractOrgName(org) {
-  if (!org || typeof org !== 'string') return '';
-  const match = org.match(/^(AS\d+)\s+(.*)$/i);
-  if (match) return match[2].trim();
-  return org.trim();
-}
-
-function normalizeProviderName(orgName) {
-  if (!orgName) return 'Unknown';
-  for (const rule of PROVIDER_RULES) {
-    if (rule.patterns.some((pattern) => pattern.test(orgName))) {
-      return rule.provider;
-    }
-  }
-  return orgName;
-}
 
 function countResourceDistribution(jsonDataset) {
   const counts = new Map();
@@ -501,8 +456,7 @@ function countResourceDistribution(jsonDataset) {
     for (const detail of data.domainDetails) {
       const org = detail?.ipinfo?.org;
       if (!org || typeof org !== 'string') continue;
-      const orgName = extractOrgName(org);
-      const provider = normalizeProviderName(orgName);
+      const provider = providerNameFromOrg(org);
       counts.set(provider, (counts.get(provider) || 0) + 1);
       totalRequests += 1;
     }
@@ -893,6 +847,8 @@ async function writeResourceDistributionCharts(
 }
 
 async function main() {
+  await fs.promises.mkdir(OUTPUT_DIR, { recursive: true });
+  await fs.promises.mkdir(REPORT_IMG_DIR, { recursive: true });
   const args = process.argv.slice(2);
   const hasDateArg = hasArgFlag('--date', args);
   const hasDataArg = hasArgFlag('--data', args);
@@ -936,6 +892,8 @@ async function main() {
   const dataMap = new Map();
   const jsonDataMap = new Map();
   const jsonDataset = [];
+  const excludedHttpErrors = [];
+  const headerCorrections = [];
 
   for (const file of jsonFiles) {
     const fullPath = path.join(DIR, file);
@@ -944,6 +902,17 @@ async function main() {
     try {
       const content = await fs.promises.readFile(fullPath, 'utf8');
       data = JSON.parse(content);
+      if (isHttpErrorStatus(data.httpStatus)) {
+        excludedHttpErrors.push([file, data.url || '', data.httpStatus]);
+        continue;
+      }
+      const corrected = correctSavedHeaderLocations(data);
+      for (const change of corrected.changes) {
+        headerCorrections.push([file, data.url || '', change.hostname, change.pop,
+          change.previousCategory, change.category, change.previousMethod,
+          websiteCategory(data), websiteCategory(corrected.data), change.headerSource]);
+      }
+      data = corrected.data;
       jsonDataset.push(data);
     } catch (err) {
       console.error(`Failed to read or parse JSON: ${file}`, err.message);
@@ -1057,6 +1026,17 @@ async function main() {
   }
 
   await fs.promises.writeFile(OUTPUT, lines.join('\n'), 'utf8');
+  await fs.promises.writeFile(
+    path.join(OUTPUT_DIR, 'excluded-http-errors.tsv'),
+    [['file', 'url', 'http_status'], ...excludedHttpErrors]
+      .map((row) => row.join('\t')).join('\n') + '\n',
+    'utf8',
+  );
+  console.log(`Excluded ${excludedHttpErrors.length} homepage HTTP 4xx/5xx result(s); raw JSON files were retained.`);
+  await fs.promises.writeFile(path.join(OUTPUT_DIR, 'header-location-corrections.tsv'),
+    [['file', 'url', 'hostname', 'pop', 'previous_category', 'corrected_category',
+      'previous_method', 'previous_website_class', 'corrected_website_class', 'header_source'], ...headerCorrections]
+      .map((row) => row.join('\t')).join('\n') + '\n', 'utf8');
   console.log(`Wrote TSV: ${OUTPUT}`);
   console.log(`Processed ${allData.length} row(s)`);
 
@@ -1129,4 +1109,5 @@ module.exports = {
   renderResourceDistributionSvg,
   CHART_LOCALES,
   CHART_LOCALE_IDS,
+  countResourceDistribution,
 };

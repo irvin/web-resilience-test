@@ -11,7 +11,7 @@ MozTW, Mozilla Taiwan Community ([moztw.org](https://moztw.org))
 ### Dates
 
 Published: 2026-05-22  
-Last Updated: 2026-08-07
+Last Updated: 2026-11-28
 
 ### Acknowledgments
 
@@ -28,7 +28,7 @@ This study examines how everyday network services may remain available when Taiw
 
 The work focuses on two core questions: (1) how much websites commonly used in Taiwan depend on foreign-hosted resources, and (2) how much they depend on local (in-Taiwan) nodes of multinational public-cloud providers. We develop a measurement framework that turns the abstract risk of “what happens when cables go dark” into concrete dependency-structure analysis.
 
-We collected connection data from 2,179 websites commonly used in Taiwan. The results show that 39.3% are “foreign-dependent,” with foreign resource exposure and relatively high direct failure risk under cable-outage scenarios. Another 49.6% are “cloud-dependent”: no foreign resource requests were observed, but they rely on local nodes of multinational public clouds or CDNs, so their actual availability when international connectivity fails is highly uncertain.
+We examined homepage connection data from 2,162 websites commonly used in Taiwan. Of these, 49.8% were classified as “foreign-dependent”: they showed exposure to foreign resources and may face a higher risk of direct failure if Taiwan loses international submarine cable connectivity. Another 39.1% were “cloud-dependent”: no foreign resource requests were observed, but they relied on Taiwan nodes operated by multinational public-cloud or CDN providers, making their availability during an international connectivity outage highly uncertain. The remaining 11.1% were “locally-contained.”
 
 This study provides a scalable, reproducible measurement method for quantifying observable foreign dependencies and comparing dependency structures across websites. The results can inform policy and industry resilience planning and support continued tracking of resilience improvements.
 
@@ -75,7 +75,7 @@ This study provides a scalable, reproducible measurement method for quantifying 
 
 ### Taiwan as a highly connected society
 
-Taiwan is a highly digitalized society; the Internet and the information systems built on it are a critical foundation for how society operates. Digital dependence keeps growing: as of 2024, fixed broadband household penetration reached 74.5%[^ncc-usage]; mobile broadband penetration 87.12%; overall Internet usage rose from 67.2% in 2006 to 88.75%[^twnic-usage].
+Taiwan is a highly digitalized society; the Internet and the information systems built on it are a critical foundation for how society operates. Digital dependence keeps growing: fixed broadband household penetration reached 74.5% in 2024[^ncc-usage]. In 2025, mobile broadband penetration reached 87.12%, and overall Internet usage reached 88.75%, up from 67.2% in 2006[^twnic-usage].
 
 From waking to sleep, people constantly use networked screens to access and exchange information. The network is embedded in daily life and social activity. Communications, commerce, media, logistics, and public and government services all rely on digital systems online.
 
@@ -238,7 +238,7 @@ Together, the two lists contain 2,507 unique websites. The lists and scripts are
 Tests used typical Taiwanese residential connectivity:
 
 - Chunghwa Telecom fiber 500M/500M
-- Locations: Zhonghe District, New Taipei; Zhongzheng District, Taipei
+- Test location: Zhonghe District, New Taipei City
 - DNS: 168.95.1.1
 - Environment details recorded in logs for comparison and reproduction
 
@@ -305,7 +305,7 @@ Finally, the tool aggregates all test results into statistical tables. The detai
      - Listen to `request` for all request metadata including headers
 
   3. Retries and errors
-     - 4xx responses are treated as test failure and logged
+     - Treat a homepage HTTP 4xx or 5xx response as a measurement failure and log the details
      - Other errors: retry in this order: 
        - Headless / non-headless browser
        - URL with/without `www.` prefix
@@ -322,19 +322,19 @@ Finally, the tool aggregates all test results into statistical tables. The detai
        - Deduplicate requests by hostname; each unique website-hostname pair is one observation
 
   5. Domain location
-     - For each observation's hostname, call the [IPinfo API](https://ipinfo.io/developers) to obtain its geographic location and ASN information
-     - If the result shows `country=TW`, record it as a domestic connection
+     - For each observation's hostname, call the [IPinfo API](https://ipinfo.io/developers) to obtain its geographic location and ASN. If the lookup fails, stop classifying that observation
+     - Check the response headers for a parseable location code: the suffix of Cloudflare's `cf-ray`, the prefix of CloudFront's `x-amz-cf-pop`, or the final edge entry in Fastly's `x-served-by`. If a code is available, use it to determine location: `TPE` is domestic and other explicit locations are foreign. No LACeS or RTT check is performed in that case
+     - If the headers do not provide a parseable location and IPinfo returns `country=TW`, record the connection as domestic
      - Compare the ASN against `cloud_providers_tw.json` registry version 0.1.0, dated 2026-01-05, to determine whether it belongs to the multinational cloud/CDN category. The registry contains 30 international public-cloud, CDN, and hosting providers and excludes Taiwan-only providers
-     - If the result shows a `country` other than `TW` and its ASN belongs to one of the following six providers with local Taiwan nodes, apply the advanced classification steps:
+     - If the headers do not determine the location, IPinfo returns a `country` other than `TW`, and the ASN belongs to one of the following six providers with Taiwan nodes, apply the additional checks below. The resource may have been served from a local anycast node:
        - Google (AS15169, AS396982, AS19527), Cloudflare (AS13335, AS209242), Amazon (AS16509, AS14618), Fastly (AS54113), Akamai (AS16625, AS20940, AS32787), or Microsoft (AS8075)
-     - Headers: inspect response headers such as `cf-ray`, `x-amz-cf-pop`, `x-served-by`, `x-azure-ref`, and `x-msedge-ref` for known cloud location markers. A value containing `TPE` indicates a Taiwan node
-     - Anycast: if headers are inconclusive, query the [LACeS Anycast Census API](https://manycast.net/api/docs)[^laces] to determine whether the endpoint is a local anycast resource; if `locations` includes Taiwan and `confidence` is `confident`, classify it as domestic
+     - Anycast: query the [LACeS Anycast Census API](https://manycast.net/api/docs)[^laces] to determine whether the endpoint is a local anycast resource; if `locations` includes Taiwan and `confidence` is `confident`, classify it as domestic
      - RTT: if the preceding methods are inconclusive, ping the resource 5× and take the minimum RTT. Classify it as domestic when `RTT < 15 ms`; otherwise, retain the foreign classification
 
      Note: we built the [cloud_providers_tw.json](https://github.com/irvin/top-traffic-website-list-taiwan/blob/16dbb8bbdeb5e27397961556c7aa9ae54767742d/cloud_providers_tw.json) ASN registry using complete request data from earlier tests. It is open source for use by other research and projects.
 
   6. Classification and resilience metrics
-     - Based on the preceding information, classify each unique website-hostname observation as one of: `domestic/cloud`, `domestic/direct`, `foreign/cloud`, `foreign/direct`
+     - Based on the information above, each unique, classifiable website–hostname observation is assigned to one of four categories: `domestic/cloud`, `domestic/direct`, `foreign/cloud`, or `foreign/direct`.
        - “cloud” means the ASN in IPinfo `org` is listed in `cloud_providers_tw.json` under `providers_intl` or `providers_intl_without_known_taiwan_region/pop`
      - Count the total observations in each category for every website and save the results to `test-results/<site>.json`
 
@@ -342,7 +342,7 @@ Finally, the tool aggregates all test results into statistical tables. The detai
      - Failures are logged to `test-results/_error/<site>.error.json`
      - Common errors include: 
        - `Cloudflare challenge`: target site uses Cloudflare's challenge protection mechanism to prevent abuse.
-       - `HTTP 4xx`
+       - `HTTP 4xx/5xx Error`
        - `Timeout`
 
 ### RTT classification coverage and threshold sensitivity
@@ -351,46 +351,46 @@ Finally, the tool aggregates all test results into statistical tables. The detai
 
 RTT is the final stage of location classification: a target cloud or CDN endpoint enters RTT only when IPinfo, provider-specific response headers, and LACeS cannot determine its location. The test tool pings the endpoint five times and uses the minimum RTT. It is reclassified as an international public-cloud node in Taiwan only when the minimum RTT is below 15 ms; otherwise, it remains classified as foreign.
 
-Across 2,179 successfully tested websites, the browser recorded 262,926 raw HTTP requests. The filtering described above and within-site hostname deduplication produced 19,046 unique website-hostname observations for classification. Of these, 3,640 observations from 976 distinct hostnames across 1,243 websites entered the RTT fallback stage; details are in the table below.
+Across the 2,162 included websites, the browser recorded 262,861 raw HTTP requests. The filtering described above and within-site hostname deduplication produced 19,027 unique website–hostname observations for classification. Of these, 3,293 observations from 839 distinct hostnames across 1,174 websites entered the RTT fallback stage; details are in the table below.
 
 | Metric                 |  Count | Share                          |
 |:-----------------------|-------:|--------------------------------|
-| Sites tested           |  2,179 |                                |
-| Sites with RTT fallback |  1,243 | 57.0% of sites tested           |
-| Observations to classify | 19,046 |                                 |
-| Entered RTT stage       |  3,640 | 19.1% of observations           |
-| RTT measured            |  3,064 | 84.2% of RTT-stage observations |
-| Min RTT < 15 ms        |  2,394 | 78.1% of measured RTTs         |
-| Min RTT ≥ 15 ms        |    670 | 21.9% of measured RTTs         |
+| Included sites         |  2,162 |                                |
+| Sites with RTT fallback |  1,174 | 54.3% of included sites         |
+| Observations to classify | 19,027 |                                 |
+| Entered RTT stage       |  3,293 | 17.3% of observations           |
+| RTT measured            |  2,719 | 82.6% of RTT fallback observations |
+| Min RTT < 15 ms        |  2,389 | 87.9% of measured RTTs         |
+| Min RTT ≥ 15 ms        |    330 | 12.1% of measured RTTs         |
 
-The distribution of the 3,064 measured RTTs is shown below. Each point is one successful measurement; the horizontal axis is an observation index, and the vertical axis is logarithmic. Values are bimodal; the 10–30 ms transition range holds 130 observations (4.2%).
+The distribution of the 2,719 measured RTTs is shown below. Each point is one successful measurement; the horizontal axis is an observation index, and the vertical axis is logarithmic. The 10–30 ms transition range holds 130 observations (4.8%).
 
 Based on this distribution, we use a relatively conservative `< 15 ms` threshold within the sparse interval to classify a resource as domestic, reducing the risk of misclassifying a foreign resource as domestic.
 
 | RTT range   | Count | Share |
 |-------------|------:|------:|
-| 0–<5 ms     |   206 |  6.7% |
-| 5–<10 ms    | 2,090 | 68.2% |
-| 10–<15 ms   |    98 |  3.2% |
+| 0–<5 ms     |   206 |  7.6% |
+| 5–<10 ms    | 2,085 | 76.7% |
+| 10–<15 ms   |    98 |  3.6% |
 | 15–<20 ms   |    12 |  0.4% |
 | 20–<30 ms   |    20 |  0.7% |
-| 30–<50 ms   |   270 |  8.8% |
-| 50–<100 ms  |   247 |  8.1% |
-| 100–<200 ms |   100 |  3.3% |
-| ≥200 ms     |    21 |  0.7% |
+| 30–<50 ms   |   109 |  4.0% |
+| 50–<100 ms  |   104 |  3.8% |
+| 100–<200 ms |    66 |  2.4% |
+| ≥200 ms     |    19 |  0.7% |
 
 ![RTT distribution](./img/rtt-scatter-plot.en.svg)
 
-Without RTT correction (equivalent to a 0 ms threshold), every resource entering RTT fallback retains its foreign classification, producing 1,370 foreign-dependent websites and 566 cloud-dependent websites. Applying the 15 ms threshold reclassifies 514 websites (23.6%) from foreign-dependent to cloud-dependent, resulting in 856 and 1,080 websites in the two categories, respectively.
+Without RTT correction (equivalent to a 0 ms threshold), resources entering the RTT fallback stage retain their foreign classification, yielding 1,502 foreign-dependent and 421 cloud-dependent websites. Applying the 15 ms threshold reclassifies 425 websites (19.7% of the 2,162 included websites) from foreign-dependent to cloud-dependent.
 
-The table further tests sensitivity to the selected RTT threshold. Relative to the 15 ms baseline used in this study, a 10 ms threshold moves only 27 websites (1.2%) from cloud-dependent to foreign-dependent, while a 20 ms threshold moves only five websites (0.2%) from foreign-dependent to cloud-dependent. The locally-contained count is unchanged. The aggregate classification therefore differs only slightly across the 10, 15, and 20 ms thresholds.
+The table further tests sensitivity to the selected RTT threshold. Relative to the 15 ms baseline, a 10 ms threshold moves only 22 websites (1.0%) from cloud-dependent to foreign-dependent, while a 20 ms threshold moves only five websites (0.2%) from foreign-dependent to cloud-dependent. The locally-contained count is unchanged. The overall classification varies little across the 10, 15, and 20 ms thresholds.
 
 | RTT threshold | Foreign-dependent | Cloud-dependent | Sites reclassified vs. 15 ms |
-|---------------|-------------------|-----------------|------------------------------|
-| No RTT (0 ms) | 1,370 (62.9%)     | 566 (26.0%)     | —                            |
-| 10 ms         | 883 (40.5%)       | 1,053 (48.3%)   | 27 (1.2%)                    |
-| 15 ms         | 856 (39.3%)       | 1,080 (49.6%)   | —                            |
-| 20 ms         | 851 (39.1%)       | 1,085 (49.8%)   | 5 (0.2%)                     |
+|---------------|------------------:|----------------:|-----------------------------:|
+| No RTT (0 ms) |     1,502 (69.5%) |     421 (19.5%) | —                            |
+| 10 ms         |     1,099 (50.8%) |     824 (38.1%) |                    22 (1.0%) |
+| 15 ms         |     1,077 (49.8%) |     846 (39.1%) | —                            |
+| 20 ms         |     1,072 (49.6%) |     851 (39.4%) | 5 (0.2%)                     |
 
 ### Batch test flow
 
@@ -404,18 +404,18 @@ At ~2,000 sites, when running with default parallelism (4 parallel tests, 8 para
 
 ## Results
 
-Of 2,507 unique sites tested, 2,179 completed successfully.
+We tested 2,507 unique websites and obtained connection data for the 2,162 websites included in the analysis.
 
-- Data as of: 2026-07-21
+- Measurement date: July 21, 2026
 - Testing site lists:
   - [merged_lists_tw.json@1c3a020](https://github.com/irvin/top-traffic-website-list-taiwan/blob/1c3a020c82ae64f66810e67115660c10dd3603bc/merged_lists_tw.json)
   - [manual_curated_list_tw.json@42505f5](https://github.com/irvin/web-resilience-test/blob/42505f5526a4ac00a2a459bad005ec2aa61cdbe5/manual_curated_list_tw.json)
-- Summary of testing results: [statistic.tsv@eb30e97](https://github.com/irvin/web-resilience-test-result/blob/eb30e97278a5f5a2e9faf58e4ee248f90aedbbd2/statistic.tsv)
-- Public cloud statistics: [asn_taiwan_ratio.tsv@eb30e97](https://github.com/irvin/web-resilience-test-result/blob/eb30e97278a5f5a2e9faf58e4ee248f90aedbbd2/asn_taiwan_ratio.tsv)
+- Summary of testing results: [statistic.tsv@24b44a1](https://github.com/irvin/web-resilience-test-result/blob/24b44a15d582f90ea9c0a6f8dc928eb61c78dc6c/statistic.tsv)
+- Public cloud statistics: [asn_taiwan_ratio.tsv@24b44a1](https://github.com/irvin/web-resilience-test-result/blob/24b44a15d582f90ea9c0a6f8dc928eb61c78dc6c/asn_taiwan_ratio.tsv)
 
 ### Overall results
 
-Within the measured results, 39.3% are “foreign-dependent,” with foreign resource exposure and **high direct failure risk** under cable outages; 49.6% are “cloud-dependent”—no foreign resource exposure was observed, but they rely on in-Taiwan nodes of multinational public clouds or CDNs, so availability is **highly uncertain**. Only 11.2% are “locally-contained,” with no observed exposure and a higher chance of normal operation. Overall, 88.8% of sites warrant further attention as high-risk or high-uncertainty.
+Under our classification framework, 49.8% of websites were foreign-dependent. Their exposure to foreign resources indicates a **higher risk of direct failure** if international submarine cable connectivity is lost. Another 39.1% were cloud-dependent: no foreign resource exposure was observed, but they relied on Taiwan nodes of multinational public-cloud or CDN providers, so their availability remains **highly uncertain**. The remaining 11.1% were locally-contained, with no observed dependency exposure of either kind and a better prospect of remaining operational. Overall, 88.9% of the analyzed websites fall into the two categories that warrant further attention because of higher risk or uncertainty.
 
 ![](./img/overall-result.en.svg)
 
@@ -425,18 +425,18 @@ Within the measured results, 39.3% are “foreign-dependent,” with foreign res
 Source: web-resilience-test/test-results/overall-result.tsv
 -->
 
-Foreign-dependent: sites hosted abroad or whose homepages request foreign resources. They are exposed to international connectivity degradation or interruption and face high failure risk.
+Foreign-dependent: sites hosted abroad or whose homepages request foreign resources. They are exposed to international connectivity degradation or interruption and face a higher risk of failure.
 
 Cloud-dependent: no direct foreign resource exposure, but loading pulls resources from Taiwan nodes of multinational public-cloud or CDN providers. Topologically domestic, yet control planes, origins, authentication, or cache persistence may still depend on foreign systems—“localized in appearance, uncertain in availability”.
 
-Locally-contained: no dependency exposure was observed among front-end resources. The site itself appears to be domestic and not hosted on a multinational public cloud, and it does not request foreign resources or resources from domestic nodes of multinational clouds. It therefore has a higher chance of continued operation, although this category does not account for complete backend dependencies and cannot establish that the service will continue operating.
+Locally-contained: homepage resources show no dependency exposure. This suggests that the site is hosted domestically outside multinational public clouds and does not request resources from abroad or from Taiwan nodes of multinational public-cloud providers, so it may be more likely to remain operational. This category does not account for complete backend dependencies and cannot establish that the service will continue operating.
 
 | Category                                                        | Sites |  Share |
 |-----------------------------------------------------------------|------:|-------:|
-| Foreign-dependent (foreign resource exposure)                   |   856 |  39.3% |
-| Cloud-dependent (no foreign exposure; in-Taiwan nodes exposure) | 1,080 |  49.6% |
-| Locally-contained (no observed exposure)                        |   243 |  11.2% |
-| Total                                                           | 2,179 | 100.0% |
+| Foreign-dependent (foreign resource exposure)                   | 1,077 |  49.8% |
+| Cloud-dependent (in-Taiwan cloud or CDN nodes; no observed foreign resources) |   846 |  39.1% |
+| Locally-contained (no observed foreign or in-Taiwan multinational cloud or CDN resources) |   239 |  11.1% |
+| Total                                                           | 2,162 | 100.0% |
 
 ### Multinational public cloud dependency
 
@@ -447,16 +447,16 @@ See the “Resilience=1 public cloud summary” and “Per-provider usage” sec
 
 Among Category 2 (cloud-dependent) sites, requests to different international public-cloud nodes in Taiwan break down as follows:
 
-- Google Cloud Platform (Taiwan nodes): 965 sites
-- Cloudflare (Taiwan nodes): 480 sites
-- Amazon Web Services (Taiwan nodes): 138 sites
-- Akamai (Taiwan nodes): 104 sites
-- Microsoft Azure (Taiwan nodes): 38 sites
-- Fastly (Taiwan nodes): 4 sites
+- Google (Taiwan nodes): 785 sites
+- Cloudflare (Taiwan nodes): 251 sites
+- Amazon (Taiwan nodes): 113 sites
+- Akamai (Taiwan nodes): 79 sites
+- Microsoft (Taiwan nodes): 32 sites
+- Fastly (Taiwan nodes): 2 sites
 
 Provider site counts are non-exclusive: one site may use more than one provider, so the rows must not be added to obtain a site total.
 
-Of 1,323 sites with no foreign dependency, 965 use resources from GCP Taiwan nodes (72.9%).
+Of the 1,085 sites without observed foreign resources, more than 70% (785 sites, or 72.4%) used resources from domestic Google nodes.
 
 If public-cloud services such as GCP cannot keep local nodes running during external network outages, the impact would be very high. Their resilience is a key factor in whether sites can continue operating during submarine-cable disruptions.
 
@@ -469,18 +469,18 @@ See the “Company totals” section generated by generate_statistic.js.
 
 For resources requested from domestic and international nodes of multinational public clouds, we found the following distribution:
 
-| Provider   | Sites (domestic nodes) | Sites (international nodes) | Requests (domestic nodes) | Requests (international nodes) |
+| Provider   | Sites (domestic nodes) | Sites (international nodes) | Observations (domestic nodes) | Observations (international nodes) |
 |:-----------|-----------------------:|----------------------------:|--------------------------:|-------------------------------:|
-| Google     |                  1,685 |                          56 |                     7,393 |                             63 |
-| Cloudflare |                  1,016 |                          17 |                     3,051 |                             21 |
-| Amazon     |                    512 |                         309 |                     1,382 |                            522 |
-| Akamai     |                    338 |                          11 |                       446 |                             13 |
+| Google     |                  1,684 |                          87 |                     7,401 |                            122 |
+| Cloudflare |                    791 |                         543 |                     1,882 |                          1,217 |
+| Amazon     |                    511 |                         335 |                     1,381 |                            596 |
+| Akamai     |                    340 |                          48 |                       451 |                             67 |
 | Fastly     |                      6 |                         257 |                         6 |                            369 |
-| Microsoft  |                    140 |                          77 |                       196 |                            143 |
+| Microsoft  |                    140 |                          78 |                       196 |                            150 |
 
 A site may request both domestic and international nodes from the same provider, so the two columns overlap and must not be added to obtain a provider total.
 
-For Google cloud resources, measured by request count, 7,393 of 7,456 Google requests were classified as domestic-node requests, or about 99.2%; 63 were international-node requests, or about 0.8%. This shows the practical value of CDN-based data localization, and makes the persistence of mirrored resources on Taiwan nodes a key factor in whether ordinary sites remain available when external links are congested or cut.
+Of 7,523 Google resource observations, 7,401 (98.4%) were classified as served by domestic nodes and 122 (1.6%) by foreign nodes. This illustrates the practical value of technologies such as CDNs for data localization. During international congestion or outages, how long mirrored resources remain available at these Taiwan nodes can be a key factor in whether websites continue to operate.
 
 Public-cloud services with lower domestic resource shares should be further evaluated for full in-country mirroring, cache persistence, and contingency operations.
 
@@ -501,17 +501,17 @@ foreign/total:   total_foreign > 0
 foreign only:    total_foreign > 0 && total_domestic = 0
 -->
 
-For this comparison, **global cloud** includes the multinational public-cloud and CDN providers compiled for this study, while **other/local** covers all other providers. A website is counted in a cell when at least one of its observations belongs to that group:
+For this comparison, **global cloud** includes the multinational public-cloud and CDN providers compiled for this study, while **other/local providers** covers all remaining providers. A website is counted in a cell when at least one of its observations belongs to that group:
 
 | Unit: sites & adoption rate | Domestic      | Foreign     | Any           |
 |-----------------------------|---------------|-------------|---------------|
-| Global cloud                | 1,881 (86.3%) | 754 (34.6%) | 1,910 (87.7%) |
-| Other/local                 | 1,623 (74.5%) | 245 (11.2%) | 1,709 (78.4%) |
-| Total                       | 2,140 (98.2%) | 856 (39.3%) | 2,179 (100.0%) |
+| Global cloud                | 1,836 (84.9%) | 1,006 (46.5%) | 1,898 (87.8%) |
+| Other/local providers       | 1,619 (74.9%) | 244 (11.3%) | 1,704 (78.8%) |
+| Any resource                | 2,097 (97.0%) | 1,077 (49.8%) | 2,162 (100.0%) |
 
-87.7% of sites depend on global-cloud resources: 86.3% depend on resources from domestic global-cloud endpoints, and 34.6% depend on resources from foreign global-cloud endpoints.
+Across all websites, 87.8% used global-cloud resources, 84.9% used at least one domestic global-cloud endpoint, and 46.5% used at least one foreign global-cloud endpoint.
 
-Among the 856 sites with foreign resource exposure, most also use domestic resources; only 39 use foreign resources exclusively, accounting for just 1.8% of all 2,179 sites. This shows the practical value of CDN contributions to data localization and benefits for service resilience.
+Among the 1,077 sites with foreign resource exposure, most (1,012) also used resources classified as domestic. Only 65 sites used foreign resources exclusively among the classified observations, accounting for 3.0% of the 2,162 included sites. Local delivery technologies such as CDNs can improve data localization, reduce dependence on international connectivity, and thereby improve network resilience.
 
 ### Resource source distribution
 
@@ -519,18 +519,18 @@ Among the 856 sites with foreign resource exposure, most also use domestic resou
 Source: web-resilience-test/test-results/resource-distribution.tsv
 -->
 
-Among the 18,969 unique website-hostname observations with provider information from IPinfo, dependencies are highly concentrated among large providers. Provider labels are normalized from IPinfo ASN organization data. Providers above 5% include Google, Cloudflare, Amazon, Chunghwa Telecom (CHT), and Facebook. Google has the highest observation share at 39.7%, followed by Cloudflare at 16.4% and Amazon at 10.4%.
+Among the 18,950 unique website-hostname observations with provider information from IPinfo, dependencies are highly concentrated among large providers. Provider labels are normalized from IPinfo ASN organization data. Providers above 5% include Google, Cloudflare, Amazon, Chunghwa Telecom (CHT), and Facebook. Google has the highest observation share at 39.7%, followed by Cloudflare at 16.4% and Amazon at 10.4%.
 
 Per-site inspection shows that Google resources mainly include services such as GTM, while Cloudflare provides infrastructure and services such as [cdnjs](https://www.cloudflare.com/zh-tw/cdnjs/) JavaScript CDN and WAF. These common infrastructure services form key parts of contemporary internet-service resilience.
 
 ![](./img/resource-distribution.en.svg)
 
-| Unit                                 |   Count |   Share |
+| Provider                             | Observations |   Share |
 |--------------------------------------|--------:|--------:|
-| Google                               |   7,525 |  39.7%  |
-| Cloudflare                           |   3,109 |  16.4%  |
-| Amazon                               |   1,979 |  10.4%  |
-| Data Communication (CHT)             |   1,645 |   8.7%  |
+| Google                               |   7,523 |  39.7%  |
+| Cloudflare                           |   3,099 |  16.4%  |
+| Amazon                               |   1,977 |  10.4%  |
+| Data Communication (CHT)             |   1,644 |   8.7%  |
 | Facebook                             |   1,460 |   7.7%  |
 | Akamai                               |     518 |   2.7%  |
 | Fastly                               |     375 |   2.0%  |
@@ -544,7 +544,7 @@ Per-site inspection shows that Google resources mainly include services such as 
 | Automattic                           |      66 |   0.3%  |
 | Zenlayer                             |      60 |   0.3%  |
 | Incapsula                            |      54 |   0.3%  |
-| Yuan-Jhen Info                       |      44 |   0.2%  |
+| Yuan-Jhen Info                       |      42 |   0.2%  |
 | Magnite                              |      40 |   0.2%  |
 | Datacamp                             |      37 |   0.2%  |
 | Sony                                 |      36 |   0.2%  |
@@ -558,14 +558,14 @@ Source: web-resilience-test/test-results/asn_taiwan_ratio.tsv
 
 To assess the resilience of government and education sites, we first looked only at foreign resource connectivity:
 
-- Among the test results, 235 were government sites (`gov.tw` and `*.gov.tw`); 16 had foreign connectivity, or 6.8%.
-- 255 were education sites (`*.edu.tw`); 34 had foreign connectivity, or 13.3%.
+- Of 235 government sites (`gov.tw` and `*.gov.tw`), 27 had foreign resource exposure (11.5%).
+- Of 255 education sites (`*.edu.tw`), 51 had foreign resource exposure (20.0%).
 
-| Type       | Sites tested | Foreign dependencies | Share |
+| Type       | Included sites | Foreign dependencies | Share |
 |------------|-------------:|---------------------:|------:|
-| Government |          235 |                   16 |  6.8% |
-| Education  |          255 |                   34 | 13.3% |
-| All        |        2,179 |                  856 | 39.3% |
+| Government |          235 |                   27 | 11.5% |
+| Education  |          255 |                   51 | 20.0% |
+| All        |        2,162 |                1,077 | 49.8% |
 
 Government and education sites depend less on foreign resources than the overall population. This suggests that public-sector and academic-network environments have a stronger baseline for local availability, although full service resilience still requires checking backend dependencies and real usage workflows.
 
@@ -603,7 +603,7 @@ Main limitations:
 
 2. The 15 ms RTT cutoff is a fallback heuristic, not physical proof of endpoint location. Routing changes, congestion, or nearby foreign nodes can affect individual measurements, although the threshold sensitivity analysis shows limited aggregate impact.
 
-3. “Foreign dependency” and “cloud dependency” here refer to front-end observable exposure, not full backend architecture. Even locally-contained sites by front-end metrics may still rely on foreign databases, APIs, or backend services. The 11.2% locally-contained group cannot be assumed to remain available during external outages.
+3. “Foreign dependency” and “cloud dependency” here refer to front-end observable exposure, not full backend architecture. Even locally-contained sites by front-end metrics may still rely on foreign databases, APIs, or backend services. The 11.1% locally-contained group cannot be assumed to remain available during external outages.
 
 4. Resources and webpages hosted on Taiwan nodes of multinational public-cloud services do not guarantee that the service can operate independently during submarine-cable or international connectivity outages. Observing a Taiwan endpoint shows only that some front-end resources can be obtained domestically. Actual availability may still depend on:
    - Whether control-plane services, including authoritative DNS, configuration, and logging, rely on foreign systems
