@@ -16,6 +16,13 @@ This builds `../IEEE_format/manuscript_public.tex` in a temporary output directo
 and updates `report/paper/web-resilience-public-paper.pdf` after a successful build.
 `npm run paper:build` is an alias for this command.
 
+With the `paper` branch checked out in a separate worktree, run
+`npm run paper:build:site` from the source checkout to prepare the paper
+landing page, PDF, and poster for publication. Edit the poster in
+`report/poster/`; the build replaces the generated `poster/` directory
+on the `paper` branch so it matches that source. The build does not commit
+or push. The public poster is served at `/web/paper/poster/`.
+
 ## Reproduce the paper statistics
 
 The paper uses the July 21, 2026 measurement snapshot. The published tables are
