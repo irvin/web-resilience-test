@@ -4,6 +4,18 @@ For Traditional Chinese documentation, see [`README.zh-TW.md`](README.zh-TW.md).
 
 This directory contains standalone report build tooling that compiles `report/index.md` and `report/en.md` into publishable HTML, syncs `report/img`, and builds/syncs Marp decks under `report/slide/` into the `report` branch worktree.
 
+## Standalone paper
+
+The public PDF is maintained at `report/paper/web-resilience-public-paper.pdf`.
+To refresh the `paper` branch from a checkout with that branch available:
+
+```bash
+git worktree add report/paper-publish paper
+npm run paper:build:site
+```
+
+The build copies the landing page and PDF into the `paper` worktree without committing or pushing. After publishing that branch, update the `paper` submodule on Profile's `gh-pages` branch. Profile's `main` branch does not need a PDF copy.
+
 ## Daily workflow
 
 Recommended commands from the repo root:
