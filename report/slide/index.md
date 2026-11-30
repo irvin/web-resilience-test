@@ -218,16 +218,16 @@ This brings us to the question: when international connectivity is severely redu
 
 | Category          | Sites  | Share |
 |-------------------|-------:|------:|
-| Foreign-dependent |    856 | 39% |
-| Cloud-dependent   |  1,080 | 50% |
-| Locally-contained |    243 | 11% |
+| Foreign-dependent |  1,077 | 50% |
+| Cloud-dependent   |    846 | 39% |
+| Locally-contained |    239 | 11% |
 
 <!--
-We tested websites commonly used in Taiwan. The headline result is this: 88.8 percent of tested sites need attention.
+We tested websites commonly used in Taiwan. The headline result is this: 88.9 percent of the analyzed sites need attention.
 
-39.3 percent are foreign-dependent. They load at least one resource from outside Taiwan.
+49.8 percent are foreign-dependent. They load at least one resource from outside Taiwan.
 
-49.6 percent are cloud-dependent. They look local in the beginning, but they rely on Taiwan nodes of multi-national cloud providers.
+39.1 percent are cloud-dependent. Their homepages showed no foreign resources, but used Taiwan nodes of multinational cloud or CDN providers.
 
 This does not mean they will all fail. It means we should verify them before a real outage.
 
@@ -246,13 +246,13 @@ Websites commonly used in Taiwan
 Latest dataset:
 
 - **2,507** unique sites
-- **2,179** successfully measured (**86.9%**)
+- **2,162** included in the analysis (**86.2%**)
 - Measurements collected **2026-07-21**
 
 <!--
 We test websites commonly used in Taiwan, not only Taiwanese websites. This includes global platforms, e-commerce, news, public services, and community sites that people in Taiwan often use.
 
-Our dataset contains 2,507 unique websites; 2,179, or 86.9 percent, were measured successfully.
+We targeted 2,507 unique websites and analyzed 2,162, or 86.2 percent.
 
 The ranking snapshots are from July 20, and measurements were collected on July 21, 2026.
 
@@ -281,20 +281,20 @@ Cloud and CDN endpoints are harder because their IP registration may not match w
 
 ---
 
-## RTT Fallback Is Robust
+## RTT Threshold Sensitivity
 
 <!-- _class: invert rtt-slide -->
 
-- **RTT fallback:** **3,640 of 19,046** observations (19.1%); **3,064** returned measurements (84.2%)
-- **Website impact:** **2,394** RTTs below 15 ms shift **514 sites (23.6%) foreign → cloud**
-- **Stable across cutoffs:** vs. 15 ms, 10 ms shifts **27 sites (1.2%) cloud → foreign**; 20 ms shifts **5 (0.2%) foreign → cloud**
+- **RTT fallback:** **3,293 of 19,027** observations (17.3%); **2,719** returned measurements (82.6%)
+- **Website impact:** **2,389** RTTs below 15 ms shift **425 sites (19.7%) foreign → cloud**, compared with not using RTT
+- **Stable across cutoffs:** vs. 15 ms, 10 ms shifts **22 sites (1.0%) cloud → foreign**; 20 ms shifts **5 (0.2%) foreign → cloud**
 
 ![RTT fallback minimum latency distribution](../img/rtt-scatter-plot.en.svg)
 
 <!--
-Of 19,046 observations, 3,640 entered RTT fallback, and 3,064 returned measurements.
+Of 19,027 observations, 3,293 entered RTT fallback, and 2,719 returned measurements.
 
-Using our 15-millisecond cutoff, we identified 514 websites whose observed homepage resources were served from Taiwan cloud endpoints rather than abroad, reclassifying them from foreign-dependent to cloud-dependent.
+Using our 15-millisecond cutoff as a location heuristic, we reclassified 425 websites from foreign-dependent to cloud-dependent, compared with not using RTT.
 
 The overall result remains stable across the 10-, 15-, and 20-millisecond cutoffs.
 
@@ -303,7 +303,7 @@ Finally, we aggregate the resource-level results and classify each website as fo
 
 ---
 
-## 11.2% !== Safe
+## 11.1% !== Safe
 
 This is a **risk map**, not a live outage simulation.
 
@@ -316,7 +316,7 @@ Even if the homepage looks local -
 - Actual routing paths
 
 <!--
-To recap the overall picture, 39 percent are foreign-dependent, 50 percent are cloud-dependent, and only 11 percent are locally-contained.
+To recap the overall picture, about 50 percent are foreign-dependent, 39 percent are cloud-dependent, and 11 percent are locally-contained.
 
 But locally-contained only means that all observed homepage resources appear local. It does not prove that the whole service is local.
 
@@ -328,23 +328,23 @@ So this is a risk map. It is not a live outage simulation, and it is not a final
 
 ## Local Cloud/CDN Concentration
 
-Among **1,323** sites without observed foreign resources:
+Among **1,085** sites without observed foreign resources:
 
 | Provider Taiwan nodes | Sites | Share |
 |-----------------------|------:|------:|
-| Google                |   965 | 72.9% |
-| Cloudflare            |   480 | 36.3% |
-| Amazon                |   138 | 10.4% |
-| Akamai                |   104 |  7.9% |
-| Microsoft             |    38 |  2.9% |
-| Fastly                |     4 |  0.3% |
+| Google                |   785 | 72.4% |
+| Cloudflare            |   251 | 23.1% |
+| Amazon                |   113 | 10.4% |
+| Akamai                |    79 |  7.3% |
+| Microsoft             |    32 |  2.9% |
+| Fastly                |     2 |  0.2% |
 
 Can local edges keep serving when Taiwan is isolated?
 
 <!--
-Now, let us look more closely at cloud-dependent sites. We observed no foreign requests from these sites, but they still rely on Taiwan nodes operated by multinational cloud and CDN providers.
+Now, let us look more closely at the 1,085 sites without observed foreign resources. This group includes both cloud-dependent and locally-contained sites.
 
-This reliance is highly concentrated. Google appears on 965 sites, or 72.9 percent, and Cloudflare on 480, followed by Amazon, Akamai, Microsoft, and Fastly. Because one site may use several providers, these counts overlap.
+This reliance is highly concentrated. Google appears on 785 sites, or 72.4 percent, and Cloudflare on 251, followed by Amazon, Akamai, Microsoft, and Fastly. Because one site may use several providers, these counts overlap.
 
 Local nodes are valuable: they reduce latency and keep resources close to users.
 
@@ -359,32 +359,31 @@ So the key question is: can these apparently localized services keep running if 
 
 <!-- _class: invert tables-slide -->
 
-| Sites                      | Domestic | Foreign |  Total |
+| Sites                      | Domestic | Foreign |    Any |
 | -------------------------- | -------: | ------: | -----: |
-| Multinational public cloud |    1,881 |     754 |  1,910 |
-| Non-cloud                  |    1,623 |     245 |  1,709 |
-| Total                      |    2,140 |     856 |        |
+| Global cloud               |    1,836 |   1,006 |  1,898 |
+| Other/local providers      |    1,619 |     244 |  1,704 |
+| Any resource               |    2,097 |   1,077 |  2,162 |
 
 | Provider   | Sites (domestic nodes) | Sites (foreign nodes) |
 | ---------- | ---------------------: | --------------------: |
-| Google     |                  1,685 |                    56 |
-| Cloudflare |                  1,016 |                    17 |
-| Amazon     |                    512 |                   309 |
-| Akamai     |                    338 |                    11 |
+| Google     |                  1,684 |                    87 |
+| Cloudflare |                    791 |                   543 |
+| Amazon     |                    511 |                   335 |
+| Akamai     |                    340 |                    48 |
 | Fastly     |                      6 |                   257 |
-| Microsoft  |                    140 |                    77 |
+| Microsoft  |                    140 |                    78 |
 
-- **87.7%** use multinational public-cloud resources
-  - 86.3% use domestic cloud endpoints
-  - 34.6% use foreign cloud endpoints
-- Only **39 sites (1.8%)** use foreign resources exclusively
+- **87.8%** use global cloud or CDN resources
+  - 84.9% use domestic nodes and 46.5% use foreign nodes (overlapping)
+- Only **65 sites (3.0%)** use foreign resources exclusively
 
 <!--
 To see the broader picture beyond local cloud nodes, we examined cloud usage across all measured websites, including both domestic and foreign endpoints. These tables show two important points.
 
-First, global-cloud use is widespread: 87.7 percent use at least one resource from a multinational cloud or CDN. The domestic and foreign figures overlap because a site can use both.
+First, global-cloud use is widespread: 87.8 percent use at least one resource from a multinational cloud or CDN. The domestic and foreign figures overlap because a site can use both.
 
-Localization already helps. Only 39 sites, or 1.8 percent, use foreign resources exclusively. Many websites, including foreign services, already serve resources from local.
+Localization already helps. Only 65 sites, or 3.0 percent, use foreign resources exclusively among the classified observations. Many websites, including foreign services, already serve resources locally.
 
 Second, provider behavior is very different. Some providers serve most observed resources from Taiwan nodes. Others have a much more mixed pattern.
 
@@ -395,7 +394,7 @@ So the answer is not simply "avoid cloud" or "host everything locally." CDNs and
 
 ## Resource Distribution
 
-Among **18,969** observations with provider data, dependency is **highly concentrated**.
+Among **18,950** observations with provider data, dependency is **highly concentrated**.
 
 ![h:450 Resource source distribution](img/resource-distribution.en.svg)
 
@@ -415,18 +414,18 @@ That can help if those providers localize resources well. But it also means resi
 
 Foreign dependency is lower in government and education sites.
 
-| Type | Sites tested | Foreign dependencies | Share |
+| Type | Included sites | Foreign dependencies | Share |
 | --- | ---: | ---: | ---: |
-| Government | 235 | 16 | 6.8% |
-| Education | 255 | 34 | 13.3% |
-| All sites | 2,179 | 856 | 39.3% |
+| Government | 235 | 27 | 11.5% |
+| Education | 255 | 51 | 20.0% |
+| All sites | 2,162 | 1,077 | 49.8% |
 
 <!--
 There is one positive finding.
 
 Government and education sites have lower foreign dependency than the overall dataset.
 
-Only 6.8 percent of government sites had observed foreign dependency, compared with 39.3 percent overall. Education sites were also below the average.
+We observed foreign dependency on 11.5 percent of government sites and 20.0 percent of education sites, compared with 49.8 percent overall.
 
 This does not prove they are fully safe. But it suggests a better starting point in public-sector and academic-network environments.
 -->

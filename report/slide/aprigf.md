@@ -191,14 +191,14 @@ This repository's report/en.md, historical incidents section. It distinguishes s
 
 ## What Still Works?
 
-![bg right:48% contain Website dependency categories: 39.3 percent foreign dependent, 49.6 percent cloud dependent, and 11.2 percent locally contained](img/overall-result.en.svg)
+![bg right:48% contain Website dependency categories: 49.8 percent foreign dependent, 39.1 percent cloud dependent, and 11.1 percent locally contained](img/overall-result.en.svg)
 
 If international links failed, what could users still reach?
 
-- **2,179 homepages** tested (21 July 2026)
-- **39.3%** requested resources from abroad
-- **49.6%** used local nodes of global clouds or CDNs
-- **88.8%** warrant further testing, not a failure prediction
+- **2,162 homepages** analyzed (21 July 2026)
+- **49.8%** requested resources from abroad
+- **39.1%** used Taiwan nodes of global clouds or CDNs, with no observed foreign resources
+- **88.9%** warrant further testing, not a failure prediction
 
 <p class="source">Research: <a href="https://resilience.ocf.tw/web/report/en">resilience.ocf.tw/web/report/en</a><br>Supported by the <a href="https://apnic.foundation/home/isifasia/">APNIC Foundation's ISIF Asia program</a>.</p>
 
@@ -207,21 +207,21 @@ Time: 3:00 (180 seconds).
 
 The map helped us see which cables were damaged. But I had another question: if we lost major international links, which websites would still be usable? As a website engineer, I know a page that looks local can still load scripts, fonts, or other resources from abroad.
 
-With support from the APNIC Foundation through ISIF Asia, we tested the homepages of 2,179 websites commonly used in Taiwan. We opened each homepage in a browser and recorded the resources it requested. Then we classified the observable dependencies.
+With support from the APNIC Foundation through ISIF Asia, we analyzed the homepages of 2,162 websites commonly used in Taiwan. We opened each homepage in a browser and recorded the resources it requested. Then we classified the observable dependencies.
 
-About 39 percent were foreign-dependent: we observed at least one request to a resource outside Taiwan. If international connectivity were lost, that resource would face direct risk.
+About 50 percent were foreign-dependent: we observed at least one request to a resource outside Taiwan. If international connectivity were lost, that resource would face direct risk.
 
-Another 50 percent were cloud-dependent. We did not observe a foreign request from their homepages, but they used local nodes of multinational cloud providers or content delivery networks. Those local nodes might keep working, or might depend on control systems and services abroad. We cannot tell from a homepage test alone.
+Another 39 percent were cloud-dependent. We did not observe a foreign request from their homepages, but they used local nodes of multinational cloud providers or content delivery networks. Those local nodes might keep working, or might depend on control systems and services abroad. We cannot tell from a homepage test alone.
 
 The remaining 11 percent were locally contained by this front-end measure. That is the smallest group on the chart, but even those sites might depend on foreign back-end services that our test could not see.
 
-In total, 88.8 percent of the tested sites warrant more investigation. Please don't read that as a prediction that 88.8 percent will go offline. It is a map of visible dependencies and uncertainty, not a live outage simulation.
+In total, 88.9 percent of the analyzed sites warrant more investigation. Please don't read that as a prediction that 88.9 percent will go offline. It is a map of visible dependencies and uncertainty, not a live outage simulation.
 
 The practical next step is to test the functions people actually need, not just the homepage: logging in, making payments, getting information, and reaching emergency services. The full methods and results are at resilience dot O-C-F dot T-W slash web slash report.
 
 Sources (reference only, not spoken):
 This repository's report/index.md and report/en.md, "When Submarine Cables Go Dark: Understanding and Preparing for the Risks of Taiwan's International Internet Disconnection," results and limitations sections.
-Chart: overall-result.en.svg, using the 21 July 2026 data snapshot. The combined share is calculated from site counts before rounding individual category percentages.
+Chart: overall-result.en.svg, based on measurements collected on 21 July 2026. The combined share is calculated from site counts before rounding individual category percentages.
 Research report: https://resilience.ocf.tw/web/report/
 Funding: https://apnic.foundation/home/isifasia/
 -->
