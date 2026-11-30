@@ -409,14 +409,6 @@ function main() {
   }
 
   syncSlideAssets(worktreeDir);
-
-  const outPaperDir = path.join(worktreeDir, "paper");
-  fs.mkdirSync(outPaperDir, { recursive: true });
-  fs.copyFileSync(
-    path.join(reportDir, "paper", "index.html"),
-    path.join(outPaperDir, "index.html")
-  );
-  fs.rmSync(path.join(outPaperDir, "web-resilience-public-paper.pdf"), { force: true });
 }
 
 main();
