@@ -409,12 +409,6 @@ function main() {
   }
 
   syncSlideAssets(worktreeDir);
-
-  const paperPath = path.join("paper", "web-resilience-public-paper.pdf");
-  const outPaperPath = path.join(worktreeDir, paperPath);
-  fs.mkdirSync(path.dirname(outPaperPath), { recursive: true });
-  fs.copyFileSync(path.join(reportDir, paperPath), outPaperPath);
-  console.log(`Copied ${outPaperPath} from report/${paperPath}`);
 }
 
 main();
