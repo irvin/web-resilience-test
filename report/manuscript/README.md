@@ -9,19 +9,11 @@ Shared bibliography data lives in `references.bib`, and shared paper figures liv
 Build the public web edition from the repository root:
 
 ```bash
-npm run paper:build:public
+npm run paper:build
 ```
 
 This builds `../IEEE_format/manuscript_public.tex` in a temporary output directory
 and updates `report/paper/web-resilience-public-paper.pdf` after a successful build.
-`npm run paper:build` is an alias for this command.
-
-With the `paper` branch checked out in a separate worktree, run
-`npm run paper:build:site` from the source checkout to prepare the paper
-landing page, PDF, and poster for publication. Edit the poster in
-`report/poster/`; the build replaces the generated `poster/` directory
-on the `paper` branch so it matches that source. The build does not commit
-or push. The public poster is served at `/web/paper/poster/`.
 
 To publish after the source changes have merged, run from the updated source
 checkout:
@@ -33,10 +25,14 @@ npm run paper:deploy
 Use a clean `paper` worktree. The command uses that branch's upstream remote,
 or the only configured remote. If neither selects a remote, specify it with
 `PAPER_REMOTE=irvin npm run paper:deploy`.
-It fetches and fast-forwards `paper` when needed, runs `paper:build:site`,
-and commits and pushes only changed paper-site files. It stops if the worktree
-is dirty or has unpublished or divergent commits. It uses the existing public
-PDF rather than recompiling LaTeX. After publishing, update the Profile
+It fetches and fast-forwards `paper` when needed, syncs the landing page,
+existing public PDF, and poster, and commits and pushes only changed files.
+Edit the poster in `report/poster/`; deployment replaces the generated
+`poster/` directory to match that source. The public poster is served at
+`/web/paper/poster/`.
+
+Deployment does not recompile LaTeX. It stops if the worktree is dirty or
+has unpublished or divergent commits. After publishing, update the Profile
 `paper` submodule and then the portal `web` submodule to make it live.
 
 ## Reproduce the paper statistics
