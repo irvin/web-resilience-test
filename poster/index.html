@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Measuring Web Dependency Exposure | AINTEC 2026 A1 Poster</title>
+  <style>
+    @page { size: 594mm 841mm; margin: 0; }
+    :root {
+      color-scheme:light;
+      --ink:#15141a; --body:#302d38; --muted:#514b5d;
+      --violet:#503779; --line:#d9d1e3;
+    }
+    *, *::before, *::after { box-sizing:border-box; }
+    html, body { margin:0; padding:0; }
+    body { background:#e9edf3; color:var(--ink); font-family:Arial, Helvetica, sans-serif; }
+    .poster {
+      --byline-font-size:9.504mm;
+      --qr-label-top-extra:1mm;
+      position:relative; isolation:isolate;
+      width:594mm; height:841mm; margin:0 auto;
+      padding:22mm 124mm 20mm 24mm; background:#fff;
+      display:flex; flex-direction:column; justify-content:space-between; gap:9mm;
+    }
+    h1,h2,h3,p,figure,ol,ul,dl,dt,dd { margin:0; }
+    p,li { color:var(--body); font-size:9.9mm; line-height:1.33; }
+    a { color:var(--violet); text-decoration:none; }
+    img { display:block; max-width:100%; }
+    .map {
+      position:absolute; z-index:-1; inset:0 0 0 auto; width:108mm;
+      overflow:hidden; background:#e8dbfa; border-left:.4mm solid #ded0ef;
+    }
+    .map img { width:100%; height:100%; object-fit:cover; object-position:24% center; mix-blend-mode:multiply; opacity:.56; }
+    .map figcaption {
+      position:absolute; inset:auto 6mm 20mm; color:#3f2c58;
+      padding:3mm; background:#f4edf9; font-size:4.84mm; line-height:1.3;
+    }
+    .hero h1,.subtitle { font-size:8.64mm; }
+    .byline,.hero::after { font-size:var(--byline-font-size); line-height:1.28; }
+    .hero::after { content:""; display:block; height:1lh; margin-top:1.6mm; }
+    .hero h1 { line-height:1.18; font-weight:500; margin:2.5mm 0 1mm; }
+    .subtitle,.byline { color:var(--muted); line-height:1.28; }
+    .byline { position:absolute; bottom:calc(100% + 2mm + 1em); left:0; }
+    .result { --main-result-lift:16mm; margin-top:calc(-1 * var(--main-result-lift)); }
+    .result h2 { line-height:1.14; letter-spacing:-.01em; font-size:16mm; }
+    .result-copy { display:block; text-wrap:balance; }
+    .no-break { white-space:nowrap; }
+    .main-category,.secondary h3 { font-size:12mm; line-height:1.04; margin-bottom:2mm; }
+    .secondary h3 { margin-bottom:calc(2mm + .25em); }
+    .main-category { display:block; margin-top:3mm; letter-spacing:normal; padding-top:.25em; }
+    .main-stat { display:block; font-size:105mm; line-height:.9; letter-spacing:-.045em; margin-bottom:4mm; }
+    .sample { position:relative; top:calc(-.5lh - .2em); padding:calc(4.5mm + .15em) 0; border-block:.45mm solid var(--line); margin-bottom:.55mm; font-size:11.5368mm; font-weight:600; letter-spacing:.04em; }
+    .secondary,.content { display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,1fr); gap:12mm; }
+    .secondary { margin-top:calc(7mm + var(--main-result-lift)); }
+    .secondary strong { display:block; font-size:29mm; letter-spacing:-.03em; margin-bottom:calc(2mm + .2em); }
+    .cloud strong { color:#a95600; }
+    .local strong { color:#184ca8; }
+    .scope { margin-top:4.5mm; font-style:italic; color:var(--muted); }
+    .content,.footer { font-size:9.9mm; }
+    /* The extra footer padding also consumes a third of the flex gap above it. */
+    .content { position:relative; top:calc(-.5em + var(--byline-font-size) * .5 - var(--qr-label-top-extra) / 3); margin-block:-6mm 6mm; }
+    .content :is(p,li) { line-height:1.463; }
+    .column { display:grid; gap:7mm; align-content:start; }
+    .secondary > .local,.column + .column { border-left:.45mm solid var(--line); padding-left:12mm; }
+    .section-title { font-size:12mm; line-height:1.21; letter-spacing:-.022em; margin-bottom:5mm; }
+    .textblock,.method { border-top:.45mm solid var(--line); padding-top:4.5mm; }
+    .content .column > section:first-child { padding-top:calc(4.5mm + .5em); }
+    .column > .textblock + .textblock { border-top-color:transparent; }
+    .method ol,.actions { padding-left:7mm; }
+    .method li+li { margin-top:calc(3.5mm + .4em); }
+    .actions li+li { margin-top:2mm; }
+    .sector { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6mm; margin:3mm 0; }
+    .stat { display:flex; align-items:baseline; gap:4mm; padding:2mm 0; }
+    .stat dt { font-size:9.108mm; font-weight:400; }
+    .stat--domain dt { font-size:9.9mm; }
+    .stat dd { order:-1; font-size:13.2mm; font-weight:400; }
+    .footer { position:relative; border-top:.65mm solid var(--line); padding-top:calc(6.98mm + var(--qr-label-top-extra)); display:grid; grid-template-columns:minmax(0,1fr) 60%; gap:8mm; }
+    .qr-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6mm; }
+    .qr { text-align:center; font-size:9.075mm; }
+    .qr img { width:45mm; height:45mm; margin:0 auto; object-fit:contain; padding:1.5mm; background:#fff; }
+    /* Compensate for the dataset PNG's wider built-in quiet zone. */
+    .qr--dataset img { width:54mm; height:54mm; padding:.39mm; }
+    .qr--paper img { width:54mm; height:54mm; padding:1.65mm; }
+    .qr b { display:grid; place-items:center; min-height:2.2em; color:var(--ink); font-weight:400; line-height:1.1; }
+    .ack { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:8mm; align-content:start; }
+    .ack p { font-size:8mm; line-height:1.3; margin-bottom:0.2em; }
+    .ack-funding { grid-column:1 / -1; text-align:right; }
+    .ack-logo { width:100%; max-width:var(--logo-width,78mm); height:45mm; object-fit:contain; object-position:center; place-self:center; margin-bottom:5mm; margin-top: ;}
+    .ack-logo--apnic { --logo-width:62.4mm; height:auto; }
+    .ack-logo--ocf { --logo-width:69.498mm; }
+    .ack-logo--g0v { --logo-width:64.52343mm; }
+    .toolbar { position:sticky; z-index:2; top:0; display:flex; align-items:center; justify-content:center; gap:1rem; background:#202943; color:white; padding:.55rem 1rem; font-size:14px; }
+    .toolbar button { border:0; border-radius:4px; background:#fff; color:#202943; font:inherit; padding:.38rem .65rem; cursor:pointer; }
+    .toolbar { flex-wrap:wrap; }
+    .preview { width:max-content; margin:18px auto; }
+    @media screen {
+      .poster { zoom:var(--poster-zoom,.48); box-shadow:0 12px 44px #15254426; }
+    }
+    @media print {
+      html,body { background:#fff; width:594mm; }
+      .toolbar { display:none; }
+      .preview { margin:0; }
+      .poster { margin:0; box-shadow:none; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar"><span>A1 portrait · 594 × 841 mm</span><button type="button" id="fit-mode">Fit width</button><button type="button" onclick="window.print()">Print / Save PDF</button></div>
+  <div class="preview">
+    <main class="poster">
+      <figure class="map">
+        <img src="taiwan-submarine-cables.png" alt="Taiwan and surrounding submarine cables">
+        <figcaption>Submarine cables around Taiwan<br>© OpenStreetMap · CARTO</figcaption>
+      </figure>
+      <header class="hero">
+        <div>
+          <h1>Measuring Web Dependency Exposure under International Connectivity Disruption Scenarios</h1>
+          <p class="subtitle">A Study of Websites Commonly Used in Taiwan</p>
+        </div>
+      </header>
+      <section class="result" aria-labelledby="findings">
+        <p class="sample">21 July 2026 · 2,162 websites</p>
+        <h2 id="findings"><span class="main-stat">49.8%</span> <span class="result-copy">of websites depended on at least one resource from <span class="no-break">outside Taiwan</span> when loading their homepages.</span> <span class="main-category">Foreign-dependent</span></h2>
+        <div class="secondary">
+          <div class="cloud">
+            <h3><strong>39.1%</strong> Cloud-dependent</h3>
+            <p>Observed no foreign resources, but used resources from local endpoints of multinational cloud providers.</p>
+          </div>
+          <div class="local">
+            <h3><strong>11.1%</strong> Locally-contained</h3>
+            <p>Neither kind of dependency was observed during the homepage load.</p>
+          </div>
+        </div>
+      </section>
+      <div class="content">
+        <div class="column">
+          <section class="textblock" aria-labelledby="question">
+            <h2 class="section-title" id="question">Research question</h2>
+            <p>Taiwan relies primarily on submarine cables for international Internet connectivity. (We don't have Starlink.) But it's hard to know how much Taiwan depends on those connections to the global Internet. We want to know how resilient the websites people use daily are.</p>
+          </section>
+          <section class="textblock" aria-labelledby="groups">
+            <h2 class="section-title" id="groups">Exposure by group</h2>
+            <dl class="sector">
+              <div class="stat stat--domain"><dt>.gov.tw</dt><dd>12%</dd></div>
+              <div class="stat stat--domain"><dt>.edu.tw</dt><dd>20%</dd></div>
+              <div class="stat"><dt>All sites</dt><dd>50%</dd></div>
+            </dl>
+          </section>
+          <section class="textblock" aria-labelledby="next">
+            <h2 class="section-title" id="next">Next steps</h2>
+            <ul class="actions">
+              <li>Compare dependency patterns across website service sectors.</li>
+              <li>Measure multiple pages and core workflows, including sign-in and checkout.</li>
+              <li>Repeat the measurement in other Asian countries and compare patterns across countries.</li>
+            </ul>
+          </section>
+        </div>
+        <div class="column">
+          <section class="method" aria-labelledby="method">
+            <h2 class="section-title" id="method">How we measured</h2>
+            <ol>
+              <li><div><strong>Load homepages.</strong> On July 21, 2026, we used Chromium on one residential Chunghwa Telecom fiber connection in New Taipei City. We analyzed 2,162 of 2,507 unique target sites.</div></li>
+              <li><div><strong>Capture and classify requests.</strong> We applied ad-blocking lists and deduplicated by hostname within each site. IPinfo provided location and network information; explicit CDN response-header locations took precedence.</div></li>
+              <li><div><strong>Check eligible cloud or CDN endpoints.</strong> If IPinfo placed an endpoint outside Taiwan and no header resolved its location, we checked LACeS for the listed providers' anycast edge nodes in Taiwan, then used a minimum RTT below 15 ms as evidence of local delivery.</div></li>
+            </ol>
+          </section>
+        </div>
+      </div>
+      <footer class="footer">
+        <div class="byline"><span><strong>Irvin Chen</strong></span> · <span>Open Culture Foundation</span> · <span><a href="mailto:irvin@ocf.tw">irvin@ocf.tw</a></span></div>
+        <section aria-label="Code, data, and results">
+          <div class="qr-list">
+            <a class="qr qr--dataset" href="https://resilience.ocf.tw/web/"><b><span>Results &amp;<br>Dataset</span></b><img src="qrcode-resilience.ocf.tw.png" alt="Scan for the project website"></a>
+            <a class="qr qr--paper" href="https://resilience.ocf.tw/web/report/paper/web-resilience-public-paper.pdf"><b><span>Full paper</span></b><img src="qrcode-full-paper.png" alt="Scan for the full paper PDF"></a>
+          </div>
+        </section>
+        <section class="ack" aria-label="Acknowledgements">
+          <img class="ack-logo ack-logo--apnic" src="apnic-foundation-isif-asia.png" alt="APNIC Foundation and ISIF Asia">
+          <img class="ack-logo ack-logo--ocf" src="ocf-logo-purple.png" alt="Open Culture Foundation">
+          <img class="ack-logo ack-logo--g0v" src="g0v-only.png" alt="g0v">
+          <p class="ack-funding">This work was supported by a grant from the APNIC Foundation,<br>via the ISIF Asia Fund.</p>
+        </section>
+      </footer>
+    </main>
+  </div>
+  <script>
+    const toolbar = document.querySelector('.toolbar');
+    const preview = document.querySelector('.preview');
+    const fitMode = document.querySelector('#fit-mode');
+    const pxPerMm = 96 / 25.4;
+    let fitWidth = false;
+    const fit = () => {
+      const layout = getComputedStyle(preview);
+      const viewWidth = document.documentElement.clientWidth;
+      const margins = parseFloat(layout.marginTop) + parseFloat(layout.marginBottom);
+      const availableHeight = (window.visualViewport?.height ?? innerHeight) - toolbar.offsetHeight - margins;
+      const widthZoom = Math.max(1, viewWidth - 22) / (594 * pxPerMm);
+      const heightZoom = Math.max(1, availableHeight) / (841 * pxPerMm);
+      document.documentElement.style.setProperty('--poster-zoom', Math.min(1, widthZoom, fitWidth ? 1 : heightZoom));
+    };
+    fitMode.addEventListener('click', () => {
+      fitWidth = !fitWidth;
+      fitMode.textContent = fitWidth ? 'Fit page' : 'Fit width';
+      fit();
+      if (!fitWidth) scrollTo(0, 0);
+    });
+    fit();
+    addEventListener('resize', fit);
+    window.visualViewport?.addEventListener('resize', fit);
+  </script>
+</body>
+</html>
