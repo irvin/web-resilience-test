@@ -16,6 +16,8 @@
     html, body { margin:0; padding:0; }
     body { background:#e9edf3; color:var(--ink); font-family:Arial, Helvetica, sans-serif; }
     .poster {
+      --byline-font-size:9.504mm;
+      --qr-label-top-extra:1mm;
       position:relative; isolation:isolate;
       width:594mm; height:841mm; margin:0 auto;
       padding:22mm 124mm 20mm 24mm; background:#fff;
@@ -35,29 +37,29 @@
       padding:3mm; background:#f4edf9; font-size:4.84mm; line-height:1.3;
     }
     .hero h1,.subtitle { font-size:8.64mm; }
-    .byline,.hero::after { font-size:9.504mm; line-height:1.28; }
+    .byline,.hero::after { font-size:var(--byline-font-size); line-height:1.28; }
     .hero::after { content:""; display:block; height:1lh; margin-top:1.6mm; }
     .hero h1 { line-height:1.18; font-weight:500; margin:2.5mm 0 1mm; }
     .subtitle,.byline { color:var(--muted); line-height:1.28; }
-    .byline { position:absolute; bottom:calc(100% + 2mm + .5em); left:0; }
+    .byline { position:absolute; bottom:calc(100% + 2mm + 1em); left:0; }
     .result { --main-result-lift:16mm; margin-top:calc(-1 * var(--main-result-lift)); }
     .result h2 { line-height:1.14; letter-spacing:-.01em; font-size:16mm; }
     .result-copy { display:block; text-wrap:balance; }
     .no-break { white-space:nowrap; }
     .main-category,.secondary h3 { font-size:12mm; line-height:1.04; margin-bottom:2mm; }
     .secondary h3 { margin-bottom:calc(2mm + .25em); }
-    .main-category { display:block; margin-top:3mm; letter-spacing:normal; }
-    .main-category,.cloud-category { display:block; padding-top:.25em; }
+    .main-category { display:block; margin-top:3mm; letter-spacing:normal; padding-top:.25em; }
     .main-stat { display:block; font-size:105mm; line-height:.9; letter-spacing:-.045em; margin-bottom:4mm; }
     .sample { position:relative; top:calc(-.5lh - .2em); padding:calc(4.5mm + .15em) 0; border-block:.45mm solid var(--line); margin-bottom:.55mm; font-size:11.5368mm; font-weight:600; letter-spacing:.04em; }
     .secondary,.content { display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,1fr); gap:12mm; }
     .secondary { margin-top:calc(7mm + var(--main-result-lift)); }
-    .secondary strong { display:block; font-size:29mm; letter-spacing:-.03em; margin-bottom:2mm; }
+    .secondary strong { display:block; font-size:29mm; letter-spacing:-.03em; margin-bottom:calc(2mm + .2em); }
     .cloud strong { color:#a95600; }
     .local strong { color:#184ca8; }
     .scope { margin-top:4.5mm; font-style:italic; color:var(--muted); }
     .content,.footer { font-size:9.9mm; }
-    .content { position:relative; top:-.5em; margin-block:-6mm 6mm; }
+    /* The extra footer padding also consumes a third of the flex gap above it. */
+    .content { position:relative; top:calc(-.5em + var(--byline-font-size) * .5 - var(--qr-label-top-extra) / 3); margin-block:-6mm 6mm; }
     .content :is(p,li) { line-height:1.463; }
     .column { display:grid; gap:7mm; align-content:start; }
     .secondary > .local,.column + .column { border-left:.45mm solid var(--line); padding-left:12mm; }
@@ -66,24 +68,25 @@
     .content .column > section:first-child { padding-top:calc(4.5mm + .5em); }
     .column > .textblock + .textblock { border-top-color:transparent; }
     .method ol,.actions { padding-left:7mm; }
-    .method li+li { margin-top:calc(3.5mm + .2em); }
+    .method li+li { margin-top:calc(3.5mm + .4em); }
     .actions li+li { margin-top:2mm; }
     .sector { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6mm; margin:3mm 0; }
     .stat { display:flex; align-items:baseline; gap:4mm; padding:2mm 0; }
     .stat dt { font-size:9.108mm; font-weight:400; }
     .stat--domain dt { font-size:9.9mm; }
-    .stat dd { font-size:13.2mm; font-weight:400; }
-    .footer { position:relative; border-top:.65mm solid var(--line); padding-top:calc(5mm + .2em); display:grid; grid-template-columns:minmax(0,1fr) fit-content(66%); gap:8mm; }
+    .stat dd { order:-1; font-size:13.2mm; font-weight:400; }
+    .footer { position:relative; border-top:.65mm solid var(--line); padding-top:calc(6.98mm + var(--qr-label-top-extra)); display:grid; grid-template-columns:minmax(0,1fr) 60%; gap:8mm; }
     .qr-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6mm; }
     .qr { text-align:center; font-size:9.075mm; }
-    .qr img { width:45mm; height:45mm; margin:3mm auto 0; object-fit:contain; padding:1.5mm; background:#fff; }
-    .qr--dataset img { width:49.5mm; height:49.5mm; padding:1.65mm; }
-    .qr b { display:block; min-height:2.2em; color:var(--ink); font-weight:400; line-height:1.1; }
-    .qr span { display:block; line-height:1.2; color:var(--muted); }
-    .ack { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:8mm; align-content:start; justify-self:end; width:max-content; max-width:100%; }
-    .ack p { font-size:9.9mm; line-height:1.3; }
-    .ack-funding { grid-column:1 / -1; }
-    .ack-logo { width:100%; max-width:var(--logo-width,78mm); height:45mm; object-fit:contain; object-position:center; place-self:center; margin-bottom:3mm; }
+    .qr img { width:45mm; height:45mm; margin:0 auto; object-fit:contain; padding:1.5mm; background:#fff; }
+    /* Compensate for the dataset PNG's wider built-in quiet zone. */
+    .qr--dataset img { width:54mm; height:54mm; padding:.39mm; }
+    .qr--paper img { width:54mm; height:54mm; padding:1.65mm; }
+    .qr b { display:grid; place-items:center; min-height:2.2em; color:var(--ink); font-weight:400; line-height:1.1; }
+    .ack { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:8mm; align-content:start; }
+    .ack p { font-size:8mm; line-height:1.3; margin-bottom:0.2em; }
+    .ack-funding { grid-column:1 / -1; text-align:right; }
+    .ack-logo { width:100%; max-width:var(--logo-width,78mm); height:45mm; object-fit:contain; object-position:center; place-self:center; margin-bottom:5mm; margin-top: ;}
     .ack-logo--apnic { --logo-width:62.4mm; height:auto; }
     .ack-logo--ocf { --logo-width:69.498mm; }
     .ack-logo--g0v { --logo-width:64.52343mm; }
@@ -121,7 +124,7 @@
         <h2 id="findings"><span class="main-stat">49.8%</span> <span class="result-copy">of websites depended on at least one resource from <span class="no-break">outside Taiwan</span> when loading their homepages.</span> <span class="main-category">Foreign-dependent</span></h2>
         <div class="secondary">
           <div class="cloud">
-            <h3><strong>39.1%</strong> <span class="cloud-category">Cloud-dependent</span></h3>
+            <h3><strong>39.1%</strong> Cloud-dependent</h3>
             <p>Observed no foreign resources, but used resources from local endpoints of multinational cloud providers.</p>
           </div>
           <div class="local">
@@ -168,8 +171,8 @@
         <div class="byline"><span><strong>Irvin Chen</strong></span> · <span>Open Culture Foundation</span> · <span><a href="mailto:irvin@ocf.tw">irvin@ocf.tw</a></span></div>
         <section aria-label="Code, data, and results">
           <div class="qr-list">
-            <a class="qr qr--dataset" href="https://resilience.ocf.tw/web/"><b>Results &amp;<br>Dataset</b><img src="qrcode-resilience.ocf.tw.png" alt="Scan for the project website"></a>
-            <a class="qr" href="https://resilience.ocf.tw/web/report/paper/web-resilience-public-paper.pdf"><b>Full paper</b><img src="qrcode-full-paper.png" alt="Scan for the full paper PDF"></a>
+            <a class="qr qr--dataset" href="https://resilience.ocf.tw/web/"><b><span>Results &amp;<br>Dataset</span></b><img src="qrcode-resilience.ocf.tw.png" alt="Scan for the project website"></a>
+            <a class="qr qr--paper" href="https://resilience.ocf.tw/web/report/paper/web-resilience-public-paper.pdf"><b><span>Full paper</span></b><img src="qrcode-full-paper.png" alt="Scan for the full paper PDF"></a>
           </div>
         </section>
         <section class="ack" aria-label="Acknowledgements">
