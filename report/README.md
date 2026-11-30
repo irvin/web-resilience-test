@@ -10,11 +10,11 @@ The public PDF is maintained at `report/paper/web-resilience-public-paper.pdf`.
 To refresh the `paper` branch from a checkout with that branch available:
 
 ```bash
-git worktree add report/paper-publish paper
-npm run paper:build:site
+git worktree add report/paper-publish paper  # First-time setup
+npm run paper:deploy
 ```
 
-The build copies the landing page and PDF into the `paper` worktree without committing or pushing. After publishing that branch, update the `paper` submodule on Profile's `gh-pages` branch. Profile's `main` branch does not need a PDF copy.
+The deploy command copies the landing page, PDF, and poster into the `paper` worktree, then commits and pushes changed files. Use `npm run paper:build` only when the PDF needs recompiling. See the [paper workflow](manuscript/README.md) for remote selection and the remaining submodule updates.
 
 ## Daily workflow
 
