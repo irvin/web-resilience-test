@@ -45,17 +45,17 @@ Open Culture Foundation<br />
 <tbody>
 <tr>
 <td>Foreign-dependent</td>
-<td style="text-align:right">856</td>
-<td style="text-align:right">39%</td>
-</tr>
-<tr>
-<td>Cloud-dependent</td>
-<td style="text-align:right">1,080</td>
+<td style="text-align:right">1,077</td>
 <td style="text-align:right">50%</td>
 </tr>
 <tr>
+<td>Cloud-dependent</td>
+<td style="text-align:right">846</td>
+<td style="text-align:right">39%</td>
+</tr>
+<tr>
 <td>Locally-contained</td>
-<td style="text-align:right">243</td>
+<td style="text-align:right">239</td>
 <td style="text-align:right">11%</td>
 </tr>
 </tbody>
@@ -71,7 +71,7 @@ Open Culture Foundation<br />
 <p>Latest dataset:</p>
 <ul>
 <li><strong>2,507</strong> unique sites</li>
-<li><strong>2,179</strong> successfully measured (<strong>86.9%</strong>)</li>
+<li><strong>2,162</strong> included in the analysis (<strong>86.2%</strong>)</li>
 <li>Measurements collected <strong>2026-07-21</strong></li>
 </ul>
 </section>
@@ -87,17 +87,17 @@ Open Culture Foundation<br />
 </ol>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-class="invert rtt-slide" data-paginate="true" data-lang="en" data-theme="default" lang="en" class="invert rtt-slide" data-marpit-pagination="8" style="--class:invert rtt-slide;--paginate:true;--lang:en;--theme:default;" data-marpit-pagination-total="17" data-size="16:9">
-<h2 id="rtt-fallback-is-robust">RTT Fallback Is Robust</h2>
+<h2 id="rtt-threshold-sensitivity">RTT Threshold Sensitivity</h2>
 
 <ul>
-<li><strong>RTT fallback:</strong> <strong>3,640 of 19,046</strong> observations (19.1%); <strong>3,064</strong> returned measurements (84.2%)</li>
-<li><strong>Website impact:</strong> <strong>2,394</strong> RTTs below 15 ms shift <strong>514 sites (23.6%) foreign → cloud</strong></li>
-<li><strong>Stable across cutoffs:</strong> vs. 15 ms, 10 ms shifts <strong>27 sites (1.2%) cloud → foreign</strong>; 20 ms shifts <strong>5 (0.2%) foreign → cloud</strong></li>
+<li><strong>RTT fallback:</strong> <strong>3,293 of 19,027</strong> observations (17.3%); <strong>2,719</strong> returned measurements (82.6%)</li>
+<li><strong>Website impact:</strong> <strong>2,389</strong> RTTs below 15 ms shift <strong>425 sites (19.7%) foreign → cloud</strong>, compared with not using RTT</li>
+<li><strong>Stable across cutoffs:</strong> vs. 15 ms, 10 ms shifts <strong>22 sites (1.0%) cloud → foreign</strong>; 20 ms shifts <strong>5 (0.2%) foreign → cloud</strong></li>
 </ul>
 <p><img src="../img/rtt-scatter-plot.en.svg" alt="RTT fallback minimum latency distribution" /></p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-class="invert" data-paginate="true" data-lang="en" data-theme="default" lang="en" class="invert" data-marpit-pagination="9" style="--class:invert;--paginate:true;--lang:en;--theme:default;" data-marpit-pagination-total="17" data-size="16:9">
-<h2 id="112--safe">11.2% !== Safe</h2>
+<h2 id="111--safe">11.1% !== Safe</h2>
 <p>This is a <strong>risk map</strong>, not a live outage simulation.</p>
 <p>Even if the homepage looks local -</p>
 <ul>
@@ -110,7 +110,7 @@ Open Culture Foundation<br />
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-class="invert" data-paginate="true" data-lang="en" data-theme="default" lang="en" class="invert" data-marpit-pagination="10" style="--class:invert;--paginate:true;--lang:en;--theme:default;" data-marpit-pagination-total="17" data-size="16:9">
 <h2 id="local-cloudcdn-concentration">Local Cloud/CDN Concentration</h2>
-<p>Among <strong>1,323</strong> sites without observed foreign resources:</p>
+<p>Among <strong>1,085</strong> sites without observed foreign resources:</p>
 <table>
 <thead>
 <tr>
@@ -122,33 +122,33 @@ Open Culture Foundation<br />
 <tbody>
 <tr>
 <td>Google</td>
-<td style="text-align:right">965</td>
-<td style="text-align:right">72.9%</td>
+<td style="text-align:right">785</td>
+<td style="text-align:right">72.4%</td>
 </tr>
 <tr>
 <td>Cloudflare</td>
-<td style="text-align:right">480</td>
-<td style="text-align:right">36.3%</td>
+<td style="text-align:right">251</td>
+<td style="text-align:right">23.1%</td>
 </tr>
 <tr>
 <td>Amazon</td>
-<td style="text-align:right">138</td>
+<td style="text-align:right">113</td>
 <td style="text-align:right">10.4%</td>
 </tr>
 <tr>
 <td>Akamai</td>
-<td style="text-align:right">104</td>
-<td style="text-align:right">7.9%</td>
+<td style="text-align:right">79</td>
+<td style="text-align:right">7.3%</td>
 </tr>
 <tr>
 <td>Microsoft</td>
-<td style="text-align:right">38</td>
+<td style="text-align:right">32</td>
 <td style="text-align:right">2.9%</td>
 </tr>
 <tr>
 <td>Fastly</td>
-<td style="text-align:right">4</td>
-<td style="text-align:right">0.3%</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0.2%</td>
 </tr>
 </tbody>
 </table>
@@ -163,27 +163,27 @@ Open Culture Foundation<br />
 <th>Sites</th>
 <th style="text-align:right">Domestic</th>
 <th style="text-align:right">Foreign</th>
-<th style="text-align:right">Total</th>
+<th style="text-align:right">Any</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Multinational public cloud</td>
-<td style="text-align:right">1,881</td>
-<td style="text-align:right">754</td>
-<td style="text-align:right">1,910</td>
+<td>Global cloud</td>
+<td style="text-align:right">1,836</td>
+<td style="text-align:right">1,006</td>
+<td style="text-align:right">1,898</td>
 </tr>
 <tr>
-<td>Non-cloud</td>
-<td style="text-align:right">1,623</td>
-<td style="text-align:right">245</td>
-<td style="text-align:right">1,709</td>
+<td>Other/local providers</td>
+<td style="text-align:right">1,619</td>
+<td style="text-align:right">244</td>
+<td style="text-align:right">1,704</td>
 </tr>
 <tr>
-<td>Total</td>
-<td style="text-align:right">2,140</td>
-<td style="text-align:right">856</td>
-<td style="text-align:right"></td>
+<td>Any resource</td>
+<td style="text-align:right">2,097</td>
+<td style="text-align:right">1,077</td>
+<td style="text-align:right">2,162</td>
 </tr>
 </tbody>
 </table>
@@ -198,23 +198,23 @@ Open Culture Foundation<br />
 <tbody>
 <tr>
 <td>Google</td>
-<td style="text-align:right">1,685</td>
-<td style="text-align:right">56</td>
+<td style="text-align:right">1,684</td>
+<td style="text-align:right">87</td>
 </tr>
 <tr>
 <td>Cloudflare</td>
-<td style="text-align:right">1,016</td>
-<td style="text-align:right">17</td>
+<td style="text-align:right">791</td>
+<td style="text-align:right">543</td>
 </tr>
 <tr>
 <td>Amazon</td>
-<td style="text-align:right">512</td>
-<td style="text-align:right">309</td>
+<td style="text-align:right">511</td>
+<td style="text-align:right">335</td>
 </tr>
 <tr>
 <td>Akamai</td>
-<td style="text-align:right">338</td>
-<td style="text-align:right">11</td>
+<td style="text-align:right">340</td>
+<td style="text-align:right">48</td>
 </tr>
 <tr>
 <td>Fastly</td>
@@ -224,23 +224,22 @@ Open Culture Foundation<br />
 <tr>
 <td>Microsoft</td>
 <td style="text-align:right">140</td>
-<td style="text-align:right">77</td>
+<td style="text-align:right">78</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><strong>87.7%</strong> use multinational public-cloud resources
+<li><strong>87.8%</strong> use global cloud or CDN resources
 <ul>
-<li>86.3% use domestic cloud endpoints</li>
-<li>34.6% use foreign cloud endpoints</li>
+<li>84.9% use domestic nodes and 46.5% use foreign nodes (overlapping)</li>
 </ul>
 </li>
-<li>Only <strong>39 sites (1.8%)</strong> use foreign resources exclusively</li>
+<li>Only <strong>65 sites (3.0%)</strong> use foreign resources exclusively</li>
 </ul>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-class="invert" data-paginate="true" data-lang="en" data-theme="default" lang="en" class="invert" data-marpit-pagination="12" style="--class:invert;--paginate:true;--lang:en;--theme:default;" data-marpit-pagination-total="17" data-size="16:9">
 <h2 id="resource-distribution">Resource Distribution</h2>
-<p>Among <strong>18,969</strong> observations with provider data, dependency is <strong>highly concentrated</strong>.</p>
+<p>Among <strong>18,950</strong> observations with provider data, dependency is <strong>highly concentrated</strong>.</p>
 <p><img src="img/resource-distribution.en.svg" alt="Resource source distribution" style="height:450px;" /></p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-class="invert" data-paginate="true" data-lang="en" data-theme="default" lang="en" class="invert" data-marpit-pagination="13" style="--class:invert;--paginate:true;--lang:en;--theme:default;" data-marpit-pagination-total="17" data-size="16:9">
@@ -250,7 +249,7 @@ Open Culture Foundation<br />
 <thead>
 <tr>
 <th>Type</th>
-<th style="text-align:right">Sites tested</th>
+<th style="text-align:right">Included sites</th>
 <th style="text-align:right">Foreign dependencies</th>
 <th style="text-align:right">Share</th>
 </tr>
@@ -259,20 +258,20 @@ Open Culture Foundation<br />
 <tr>
 <td>Government</td>
 <td style="text-align:right">235</td>
-<td style="text-align:right">16</td>
-<td style="text-align:right">6.8%</td>
+<td style="text-align:right">27</td>
+<td style="text-align:right">11.5%</td>
 </tr>
 <tr>
 <td>Education</td>
 <td style="text-align:right">255</td>
-<td style="text-align:right">34</td>
-<td style="text-align:right">13.3%</td>
+<td style="text-align:right">51</td>
+<td style="text-align:right">20.0%</td>
 </tr>
 <tr>
 <td>All sites</td>
-<td style="text-align:right">2,179</td>
-<td style="text-align:right">856</td>
-<td style="text-align:right">39.3%</td>
+<td style="text-align:right">2,162</td>
+<td style="text-align:right">1,077</td>
+<td style="text-align:right">49.8%</td>
 </tr>
 </tbody>
 </table>
@@ -350,17 +349,17 @@ Cable failures are not rare. Taiwan is often in a state where at least one cable
 
 Most of the time, users do not notice because traffic can be rerouted. But if several cables fail at the same time and redundancy is exhausted, critical services such as emergency information, payments, and communications may be disrupted.
 
-This brings us to the question: when international connectivity is severely reduced, which services can people still use?</p></div><div class="bespoke-marp-note" data-index="4" tabindex="0"><p>We tested websites commonly used in Taiwan. The headline result is this: 88.8 percent of tested sites need attention.
+This brings us to the question: when international connectivity is severely reduced, which services can people still use?</p></div><div class="bespoke-marp-note" data-index="4" tabindex="0"><p>We tested websites commonly used in Taiwan. The headline result is this: 88.9 percent of the analyzed sites need attention.
 
-39.3 percent are foreign-dependent. They load at least one resource from outside Taiwan.
+49.8 percent are foreign-dependent. They load at least one resource from outside Taiwan.
 
-49.6 percent are cloud-dependent. They look local in the beginning, but they rely on Taiwan nodes of multi-national cloud providers.
+39.1 percent are cloud-dependent. Their homepages showed no foreign resources, but used Taiwan nodes of multinational cloud or CDN providers.
 
 This does not mean they will all fail. It means we should verify them before a real outage.
 
 Next, I will explain what we tested and how we measured these dependencies.</p></div><div class="bespoke-marp-note" data-index="5" tabindex="0"><p>We test websites commonly used in Taiwan, not only Taiwanese websites. This includes global platforms, e-commerce, news, public services, and community sites that people in Taiwan often use.
 
-Our dataset contains 2,507 unique websites; 2,179, or 86.9 percent, were measured successfully.
+We targeted 2,507 unique websites and analyzed 2,162, or 86.2 percent.
 
 The ranking snapshots are from July 20, and measurements were collected on July 21, 2026.
 
@@ -368,21 +367,21 @@ For now, we test only each website's homepage. This is not a full service test, 
 
 We remove requests that are not relevant to core functionality and deduplicate them by hostname. IPinfo then gives us a first estimate of each resource's location and network provider.
 
-Cloud and CDN endpoints are harder because their IP registration may not match where the resource is actually served. For six providers with Taiwan edge nodes, we verify location using response headers, then LACeS, and use RTT only as the final fallback.</p></div><div class="bespoke-marp-note" data-index="7" tabindex="0"><p>Of 19,046 observations, 3,640 entered RTT fallback, and 3,064 returned measurements.
+Cloud and CDN endpoints are harder because their IP registration may not match where the resource is actually served. For six providers with Taiwan edge nodes, we verify location using response headers, then LACeS, and use RTT only as the final fallback.</p></div><div class="bespoke-marp-note" data-index="7" tabindex="0"><p>Of 19,027 observations, 3,293 entered RTT fallback, and 2,719 returned measurements.
 
-Using our 15-millisecond cutoff, we identified 514 websites whose observed homepage resources were served from Taiwan cloud endpoints rather than abroad, reclassifying them from foreign-dependent to cloud-dependent.
+Using our 15-millisecond cutoff as a location heuristic, we reclassified 425 websites from foreign-dependent to cloud-dependent, compared with not using RTT.
 
 The overall result remains stable across the 10-, 15-, and 20-millisecond cutoffs.
 
-Finally, we aggregate the resource-level results and classify each website as foreign-dependent, cloud-dependent, or locally-contained.</p></div><div class="bespoke-marp-note" data-index="8" tabindex="0"><p>To recap the overall picture, 39 percent are foreign-dependent, 50 percent are cloud-dependent, and only 11 percent are locally-contained.
+Finally, we aggregate the resource-level results and classify each website as foreign-dependent, cloud-dependent, or locally-contained.</p></div><div class="bespoke-marp-note" data-index="8" tabindex="0"><p>To recap the overall picture, about 50 percent are foreign-dependent, 39 percent are cloud-dependent, and 11 percent are locally-contained.
 
 But locally-contained only means that all observed homepage resources appear local. It does not prove that the whole service is local.
 
 The database may be outside Taiwan. The API may be outside Taiwan. Login, payment, search, forms, and mobile apps may use different paths.
 
-So this is a risk map. It is not a live outage simulation, and it is not a final pass.</p></div><div class="bespoke-marp-note" data-index="9" tabindex="0"><p>Now, let us look more closely at cloud-dependent sites. We observed no foreign requests from these sites, but they still rely on Taiwan nodes operated by multinational cloud and CDN providers.
+So this is a risk map. It is not a live outage simulation, and it is not a final pass.</p></div><div class="bespoke-marp-note" data-index="9" tabindex="0"><p>Now, let us look more closely at the 1,085 sites without observed foreign resources. This group includes both cloud-dependent and locally-contained sites.
 
-This reliance is highly concentrated. Google appears on 965 sites, or 72.9 percent, and Cloudflare on 480, followed by Amazon, Akamai, Microsoft, and Fastly. Because one site may use several providers, these counts overlap.
+This reliance is highly concentrated. Google appears on 785 sites, or 72.4 percent, and Cloudflare on 251, followed by Amazon, Akamai, Microsoft, and Fastly. Because one site may use several providers, these counts overlap.
 
 Local nodes are valuable: they reduce latency and keep resources close to users.
 
@@ -390,9 +389,9 @@ But a local node does not mean a service can operate independently. During an in
 
 So the key question is: can these apparently localized services keep running if Taiwan is isolated?</p></div><div class="bespoke-marp-note" data-index="10" tabindex="0"><p>To see the broader picture beyond local cloud nodes, we examined cloud usage across all measured websites, including both domestic and foreign endpoints. These tables show two important points.
 
-First, global-cloud use is widespread: 87.7 percent use at least one resource from a multinational cloud or CDN. The domestic and foreign figures overlap because a site can use both.
+First, global-cloud use is widespread: 87.8 percent use at least one resource from a multinational cloud or CDN. The domestic and foreign figures overlap because a site can use both.
 
-Localization already helps. Only 39 sites, or 1.8 percent, use foreign resources exclusively. Many websites, including foreign services, already serve resources from local.
+Localization already helps. Only 65 sites, or 3.0 percent, use foreign resources exclusively among the classified observations. Many websites, including foreign services, already serve resources locally.
 
 Second, provider behavior is very different. Some providers serve most observed resources from Taiwan nodes. Others have a much more mixed pattern.
 
@@ -406,7 +405,7 @@ That can help if those providers localize resources well. But it also means resi
 
 Government and education sites have lower foreign dependency than the overall dataset.
 
-Only 6.8 percent of government sites had observed foreign dependency, compared with 39.3 percent overall. Education sites were also below the average.
+We observed foreign dependency on 11.5 percent of government sites and 20.0 percent of education sites, compared with 49.8 percent overall.
 
 This does not prove they are fully safe. But it suggests a better starting point in public-sector and academic-network environments.</p></div><div class="bespoke-marp-note" data-index="13" tabindex="0"><p>For policy, I want to highlight three directions.
 
