@@ -10,6 +10,7 @@
     "paper:build": "node scripts/build-paper.js public",
     "paper:build:public": "node scripts/build-paper.js public",
     "paper:build:site": "node report/tools/build-paper-root.js",
+    "paper:deploy": "node report/tools/deploy-paper.js",
     "report:init": "npm --prefix report run init-worktree",
     "report:build": "npm --prefix report run build",
     "report:publish": "npm --prefix report run publish"

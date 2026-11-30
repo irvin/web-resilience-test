@@ -23,6 +23,22 @@ landing page, PDF, and poster for publication. Edit the poster in
 on the `paper` branch so it matches that source. The build does not commit
 or push. The public poster is served at `/web/paper/poster/`.
 
+To publish after the source changes have merged, run from the updated source
+checkout:
+
+```bash
+npm run paper:deploy
+```
+
+Use a clean `paper` worktree. The command uses that branch's upstream remote,
+or the only configured remote. If neither selects a remote, specify it with
+`PAPER_REMOTE=irvin npm run paper:deploy`.
+It fetches and fast-forwards `paper` when needed, runs `paper:build:site`,
+and commits and pushes only changed paper-site files. It stops if the worktree
+is dirty or has unpublished or divergent commits. It uses the existing public
+PDF rather than recompiling LaTeX. After publishing, update the Profile
+`paper` submodule and then the portal `web` submodule to make it live.
+
 ## Reproduce the paper statistics
 
 The paper uses the July 21, 2026 measurement snapshot. The published tables are
