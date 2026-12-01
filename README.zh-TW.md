@@ -26,7 +26,7 @@ For English documentation, see [`README.md`](README.md).
 
 ## 研究成果
 
-- 網頁版研究報告：[繁體中文](https://resilience.ocf.tw/web/report/) · [英文](https://resilience.ocf.tw/web/report/en)
+- 研究報告：[中文](https://resilience.ocf.tw/web/report/) · [英文](https://resilience.ocf.tw/web/report/en)
 - [研究論文（PDF）](https://resilience.ocf.tw/web/paper/)
 - [AINTEC 2026 研究海報](https://resilience.ocf.tw/web/paper/poster/)
 - 簡報：
