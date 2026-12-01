@@ -26,7 +26,7 @@
 
 - [研究論文（PDF）](https://resilience.ocf.tw/web/paper/)
 - [AINTEC 2026 研究海報](https://resilience.ocf.tw/web/paper/poster/)
-- 簡報：[技術版](https://resilience.ocf.tw/web/report/slide/)、[APRIGF 2026](https://resilience.ocf.tw/web/report/slide/aprigf)、[AINTEC 2026 poster lightning talk](https://resilience.ocf.tw/web/report/slide/aintec)
+- 簡報：技術版 - [APAN62 APRP](https://resilience.ocf.tw/web/report/slide/)、[APRIGF 2026](https://resilience.ocf.tw/web/report/slide/aprigf)、[AINTEC 2026 poster lightning talk](https://resilience.ocf.tw/web/report/slide/aintec)
 
 ---
 
