@@ -73,3 +73,8 @@
 - [Playwright Response.serverAddr()](https://playwright.dev/docs/api/class-response#response-server-addr)：取得伺服器 IP 與 port，可能回傳 null。
 - 這項改善處理「觀測位址是否對應實際連線」，不代表實際 IP 已能直接證明端點物理位置、完整後端可用性或斷線時的服務連續性。
 - 業者統計 ASN 清單不同步是另一項問題，與本 TODO 分開處理。
+
+## 分開維護 APAN62 APRP 場次簡報與最新版技術簡報
+
+- [ ] 從 APAN62 APRP 場次當時的版本拆出獨立簡報，保留當時使用的數據、圖表與講稿。
+- [ ] 另行維護一份最新版技術簡報，後續研究更新不覆蓋場次版本；中英文 README 分別連到兩份簡報。
