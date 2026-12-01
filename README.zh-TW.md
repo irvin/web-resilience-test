@@ -36,13 +36,10 @@ For English documentation, see [`README.md`](README.md).
 
 ---
 
-## 手動檢測流程
+## 手動檢測流程與自動化工具
 
-使用瀏覽器與 HAR 檔進行檢測的步驟，請見[手動檢測流程](manual-testing-workflow.md#繁體中文)。
-
-## 自動化檢測工具
-
-安裝、單站與批次檢測，以及產出結果的操作說明，請見[自動化檢測流程](automated-testing-workflow.md#繁體中文)。
+- [手動檢測流程](manual-testing-workflow.md#繁體中文)：使用瀏覽器開發工具與 HAR 檔進行檢測。
+- [自動化檢測流程](automated-testing-workflow.md#繁體中文)：安裝工具、執行單站或批次檢測，以及產出結果。
 
 ## 📜 授權
 

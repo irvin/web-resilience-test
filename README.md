@@ -36,13 +36,10 @@ This project measures how much websites commonly used in Taiwan depend on resour
 
 ---
 
-## Manual testing workflow
+## Manual testing workflow and automated tools
 
-See the [manual testing workflow](manual-testing-workflow.md#english) for the browser and HAR-based procedure.
-
-## Automated testing tool
-
-See the [automated testing workflow](automated-testing-workflow.md#english) for installation, single-site and batch testing, and output generation.
+- [Manual testing workflow](manual-testing-workflow.md#english): test with browser developer tools and HAR files.
+- [Automated testing workflow](automated-testing-workflow.md#english): install the tool, run single-site or batch tests, and generate results.
 
 ## 📜 License
 
