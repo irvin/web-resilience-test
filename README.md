@@ -24,9 +24,13 @@ Important online services that should keep operating as normally as possible whe
 
 ## Research outputs
 
+- Online research report: [English](https://resilience.ocf.tw/web/report/en) · [Traditional Chinese](https://resilience.ocf.tw/web/report/)
 - [Research paper (PDF)](https://resilience.ocf.tw/web/paper/)
 - [AINTEC 2026 research poster](https://resilience.ocf.tw/web/paper/poster/)
-- Slides: Technical presentation - [APAN62 APRP](https://resilience.ocf.tw/web/report/slide/), [APRIGF 2026](https://resilience.ocf.tw/web/report/slide/aprigf), [AINTEC 2026 poster lightning talk](https://resilience.ocf.tw/web/report/slide/aintec)
+- Slides:
+  - Technical presentation - [APAN62 APRP](https://resilience.ocf.tw/web/report/slide/)
+  - [APRIGF 2026](https://resilience.ocf.tw/web/report/slide/aprigf)
+  - [AINTEC 2026 poster lightning talk](https://resilience.ocf.tw/web/report/slide/aintec)
 
 ---
 
