@@ -34,7 +34,7 @@ Important online services that should keep operating as normally as possible whe
 
 See the [manual testing workflow](manual-testing-workflow.md#english) for the browser and HAR-based procedure.
 
-## d) Automated testing tool
+## Automated testing tool
 
 See the [automated testing workflow](automated-testing-workflow.md#english) for installation, single-site and batch testing, and output generation.
 

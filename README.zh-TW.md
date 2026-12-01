@@ -34,7 +34,7 @@
 
 使用瀏覽器與 HAR 檔進行檢測的步驟，請見[手動檢測流程](manual-testing-workflow.md#繁體中文)。
 
-## d) 自動化檢測工具
+## 自動化檢測工具
 
 安裝、單站與批次檢測，以及產出結果的操作說明，請見[自動化檢測流程](automated-testing-workflow.md#繁體中文)。
 
