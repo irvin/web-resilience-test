@@ -6,6 +6,8 @@ This project measures how much websites commonly used in Taiwan depend on resour
 
 ---
 
+## Project background
+
 **Scenario:** In early 2023, outbound submarine cables to the Matsu islands were accidentally cut by Chinese trawlers/dredgers, leaving the islands offline for months. Suppose the same scenario happened in Taiwan: Taiwan’s outbound backbone submarine cables are cut by 80–90% (or completely). Which services are necessary to maintain a *basic quality of life* and should keep operating normally when only in-island connectivity remains?
 
 **Scope:** “Online services” and “mobile apps” that citizens use on the front line.
