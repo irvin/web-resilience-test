@@ -28,6 +28,16 @@
 - [AINTEC 2026 研究海報](https://resilience.ocf.tw/web/paper/poster/)
 - 簡報：[技術版](https://resilience.ocf.tw/web/report/slide/)、[APRIGF 2026](https://resilience.ocf.tw/web/report/slide/aprigf)、[AINTEC 2026 poster lightning talk](https://resilience.ocf.tw/web/report/slide/aintec)
 
+---
+
+## 手動檢測流程
+
+使用瀏覽器與 HAR 檔進行檢測的步驟，請見[手動檢測流程](manual-testing-workflow.md#繁體中文)。
+
+## d) 自動化檢測工具
+
+安裝、單站與批次檢測，以及產出結果的操作說明，請見[自動化檢測流程](automated-testing-workflow.md#繁體中文)。
+
 ## 📜 授權
 
 本專案在 ISIF 研究專案期間（2026 年 12 月 31 日前）採用 [CC BY-NC-ND 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/)（姓名標示─非商業性─禁止改作 4.0 國際）。
@@ -39,13 +49,3 @@
 ## 🙏 致謝
 
 This work was supported by a grant from the [APNIC Foundation](https://apnic.foundation/) ([ROR: 01y4y6h16](https://ror.org/01y4y6h16)), via the Information Society Innovation Fund (ISIF Asia).
-
----
-
-## 手動檢測流程
-
-使用瀏覽器與 HAR 檔進行檢測的步驟，請見[手動檢測流程](manual-testing-workflow.md#繁體中文)。
-
-## d) 自動化檢測工具
-
-安裝、單站與批次檢測，以及產出結果的操作說明，請見[自動化檢測流程](automated-testing-workflow.md#繁體中文)。

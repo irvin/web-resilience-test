@@ -28,6 +28,16 @@ Important online services that should keep operating as normally as possible whe
 - [AINTEC 2026 research poster](https://resilience.ocf.tw/web/paper/poster/)
 - Slides: [Technical presentation](https://resilience.ocf.tw/web/report/slide/), [APRIGF 2026](https://resilience.ocf.tw/web/report/slide/aprigf), [AINTEC 2026 poster lightning talk](https://resilience.ocf.tw/web/report/slide/aintec)
 
+---
+
+## Manual testing workflow
+
+See the [manual testing workflow](manual-testing-workflow.md#english) for the browser and HAR-based procedure.
+
+## d) Automated testing tool
+
+See the [automated testing workflow](automated-testing-workflow.md#english) for installation, single-site and batch testing, and output generation.
+
 ## 📜 License
 
 During the ISIF research project (through 31 December 2026), this project is licensed under [CC BY-NC-ND 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/) (Attribution—NonCommercial—NoDerivatives 4.0).
@@ -39,13 +49,3 @@ Full terms and suggested attribution are in [LICENSE](LICENSE). See also [`CITAT
 ## 🙏 Acknowledgments
 
 This work was supported by a grant from the [APNIC Foundation](https://apnic.foundation/) ([ROR: 01y4y6h16](https://ror.org/01y4y6h16)), via the Information Society Innovation Fund (ISIF Asia).
-
----
-
-## Manual testing workflow
-
-See the [manual testing workflow](manual-testing-workflow.md#english) for the browser and HAR-based procedure.
-
-## d) Automated testing tool
-
-See the [automated testing workflow](automated-testing-workflow.md#english) for installation, single-site and batch testing, and output generation.
