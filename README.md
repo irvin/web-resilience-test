@@ -2,7 +2,7 @@
 
 For Traditional Chinese documentation, see [`README.zh-TW.md`](README.zh-TW.md).
 
-Important online services that should keep operating as normally as possible when Taiwan loses external connectivity due to natural disasters or human-caused incidents.
+This project measures how much websites commonly used in Taiwan depend on resources outside Taiwan.
 
 ---
 
