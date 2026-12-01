@@ -1,6 +1,6 @@
 # 民生數位服務韌性檢測
 
-英文文件請見 [`README.md`](README.md)。
+For English documentation, see [`README.md`](README.md).
 
 本專案測量台灣人常用網站對境外資源的依賴程度。
 
