@@ -20,7 +20,7 @@ For English documentation, see [`README.md`](README.md).
 
 ---
 
-## 韌性檢測結果
+## 檢測結果
 
 -> 請查閱： [海纜斷掉時，網站會動嗎？](https://resilience.ocf.tw/web/)
 
