@@ -2,17 +2,7 @@
 
 英文文件請見 [`README.md`](README.md)。
 
-###### tags: digital-resilience, 數位韌性松, DigiResiTh0n
-
-> 授權：[CC BY-NC-ND 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/)（詳見 [LICENSE](LICENSE)）
-> 
-> [![Colloborate on HackMD](badge.svg)](https://g0v.hackmd.io/@irvin/digital-services-resilience)
-> 
-> [github archive](https://github.com/irvin/digital-service-resilience)
-
-```
 在天災人禍導致「台灣對外斷網」時，希望能盡量維持正常運作的重要網路服務。
-```
 
 ---
 

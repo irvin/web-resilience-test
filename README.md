@@ -2,17 +2,7 @@
 
 For Traditional Chinese documentation, see [`README.zh-TW.md`](README.zh-TW.md).
 
-###### tags: digital-resilience, 數位韌性松, DigiResiTh0n
-
-> License: [CC BY-NC-ND 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/) (see [LICENSE](LICENSE))
-> 
-> [![Colloborate on HackMD](badge.svg)](https://g0v.hackmd.io/@irvin/digital-services-resilience)
-> 
-> [github archive](https://github.com/irvin/digital-service-resilience)
-
-```
 Important online services that should keep operating as normally as possible when Taiwan loses external connectivity due to natural disasters or human-caused incidents.
-```
 
 ---
 
