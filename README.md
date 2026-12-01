@@ -32,88 +32,29 @@ Important online services that should keep operating as normally as possible whe
 
 -> See: [Will the site still work when submarine cables are cut?](https://resilience.ocf.tw/web/)
 
+## Research outputs
+
+- [Research paper (PDF)](https://resilience.ocf.tw/web/paper/)
+- [AINTEC 2026 research poster](https://resilience.ocf.tw/web/paper/poster/)
+- Slides: [Technical presentation](https://resilience.ocf.tw/web/report/slide/), [APrIGF](https://resilience.ocf.tw/web/report/slide/aprigf), [AINTEC 2026 lightning talk](https://resilience.ocf.tw/web/report/slide/aintec)
+
+## 📜 License
+
+During the ISIF research project (through 31 December 2026), this project is licensed under [CC BY-NC-ND 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/) (Attribution—NonCommercial—NoDerivatives 4.0).
+
+After 31 December 2026, project data and scripts will be released to the public domain. For uses beyond CC BY-NC-ND 4.0 during the research period, contact Irvin Chen (Open Culture Foundation; ORCID: [https://orcid.org/0009-0002-1059-7130](https://orcid.org/0009-0002-1059-7130)): irvin@ocf.tw (cc hi@ocf.tw).
+
+Full terms and suggested attribution are in [LICENSE](LICENSE). See also [`CITATION.cff`](CITATION.cff) for machine-readable citation metadata.
+
+## 🙏 Acknowledgments
+
+This work was supported by a grant from the [APNIC Foundation](https://apnic.foundation/) ([ROR: 01y4y6h16](https://ror.org/01y4y6h16)), via the Information Society Innovation Fund (ISIF Asia).
+
 ---
 
-## a) Critical digital services
+## Manual testing workflow
 
-The community collectively lists digitally important civilian services and related infrastructure.
-
--> [Critical digital civilian services (and alternatives)](critical-digital-services.md) (Chinese source: [`critical-digital-services.zh-TW.md`](critical-digital-services.zh-TW.md); also on [HackMD](http://g0v.hackmd.io/lmNxS58KQOm5Rf-H4SbvSw))
-
-
-## b) Key factors for service resilience
-
-- Website hosting
-    - Location & API location
-        - Location: domestic / abroad
-        - Whether it uses anycast with domestic nodes
-- Whether pages & APIs go through a CDN
-    - Whether the CDN is a known provider with local presence
-        - e.g. Cloudflare (TPE), Akamai
-- Libraries used by the site (jQuery, Angular, Vue, etc.)
-    - Whether public CDNs are used
-        - Whether local presence is known
-        - cdnjs (over Cloudflare)
-        - jsdelivr?
-    - Whether assets are served together with the site
-
-
-## c) Resilience testing steps
-
-Using a PChome product page `https://24h.pchome.com.tw/prod/DCAYAD-A900BIAMV` as an example ([test process notes](http://g0v.hackmd.io/5siiuEN1RAuFAI2H7l-phQ))
-
-1. Enable Adblock / AdGuard first to block unnecessary elements upfront
-2. Open browser devtools, disable cache, load the page
-3. Switch to Network, save a [full request log as a HAR file](https://gist.github.com/irvin/8d7527636528fcb64ce2dc6b63679da3)
-4. Data cleanup
-    > - In VS Code, search the HAR for `"url": "(.*)"` to extract all requests
-    > - Sort by hostname; keep only one entry per subdomain
-    - Requests you can drop directly
-
-        > Refer to your ad-blocker results (e.g. if uBlock blocked it, you can discard it)
-        
-        - analytics:
-            - `analytics.google.com`
-            - `play.google.com/log`
-            - `www.google-analytics.com`
-        - fb: 
-            - `connect.facebook.net`
-            - `www.facebook.com`
-        - fonts:
-            - `fonts.gstatic.com`
-        - ad:
-            - `*.doubleclick.net`
-            - `www.google.com.tw/ads`
-            - `*.scupio.com`
-            - `jscdn.appier.net`
-        - other:
-            - `www.youtube.com/embed/*`
-5. Review each request under HAR entries for domestic availability
-    > Using the [first entry](https://gist.github.com/irvin/8d7527636528fcb64ce2dc6b63679da3#file-24h-pchome-com-tw_archive-24-02-24-15-39-25-har-L29) `https://24h.pchome.com.tw/prod/DCAYAD-A900BIAMV` as an example
-
-    a. Confirm resource information
-        
-        ➜  ~ ipinfo 24h.pchome.com.tw
-        Core
-        - IP           34.149.253.14
-        - Anycast      true
-        - Hostname     14.253.149.34.bc.googleusercontent.com
-        - City         Kansas City
-        - Region       Missouri
-        - Country      United States (US)
-        - Currency     USD ($)
-        - Location     39.0997,-94.5786
-        - Organization AS396982 Google LLC
-        - Postal       64106
-        - Timezone     America/Chicago
-            
-    b. Review anycast / geographic status
-
-    b-1. If there is no anycast, use the IP’s geography and record it in the table. If the location is domestic, mark **O** under “reachable”; if abroad, mark **X**.
-    
-    b-2. If there is anycast and the geo is not domestic, check whether the service is a **known provider with Taiwan nodes**. In the example above the hostname is on GCP; compare with [Cloud platforms — IaaS](https://g0v.hackmd.io/lmNxS58KQOm5Rf-H4SbvSw#雲端平台--IaaS) and if Taiwan nodes exist, record **-** under “reachable”.
-        
-    c. Finally, score tolerance from counts of **X** and **-**. For the [PChome product page](https://g0v.hackmd.io/5siiuEN1RAuFAI2H7l-phQ) example: 7 **O** (domestic), 10 **-** (cloud, may tolerate outage), 0 **X** (non-cloud foreign nodes).
+See the [manual testing workflow](manual-testing-workflow.md#english) for the browser and HAR-based procedure.
 
 ## d) Automated testing tool
 
@@ -442,16 +383,3 @@ example.com: O (TW (HiNet))
 cdn.example.com: - (US (GOOGLE))
 api.example.com: X (US (Amazon))
 ```
-
-
-## 📜 License
-
-During the ISIF research project (through 31 December 2026), this project is licensed under [CC BY-NC-ND 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/) (Attribution—NonCommercial—NoDerivatives 4.0).
-
-After 31 December 2026, project data and scripts will be released to the public domain. For uses beyond CC BY-NC-ND 4.0 during the research period, contact Irvin Chen (Open Culture Foundation; ORCID: [https://orcid.org/0009-0002-1059-7130](https://orcid.org/0009-0002-1059-7130)): irvin@ocf.tw (cc hi@ocf.tw).
-
-Full terms and suggested attribution are in [LICENSE](LICENSE). See also [`CITATION.cff`](CITATION.cff) for machine-readable citation metadata.
-
-## 🙏 Acknowledgments
-
-This work was supported by a grant from the [APNIC Foundation](https://apnic.foundation/) ([ROR: 01y4y6h16](https://ror.org/01y4y6h16)), via the Information Society Innovation Fund (ISIF Asia).

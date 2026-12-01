@@ -32,88 +32,29 @@
 
 -> 請查閱： [海纜斷掉時，網站會動嗎？](https://resilience.ocf.tw/web/)
 
+## 研究成果
+
+- [研究論文（PDF）](https://resilience.ocf.tw/web/paper/)
+- [AINTEC 2026 研究海報](https://resilience.ocf.tw/web/paper/poster/)
+- 簡報：[技術版](https://resilience.ocf.tw/web/report/slide/)、[APrIGF](https://resilience.ocf.tw/web/report/slide/aprigf)、[AINTEC 2026 短講](https://resilience.ocf.tw/web/report/slide/aintec)
+
+## 📜 授權
+
+本專案在 ISIF 研究專案期間（2026 年 12 月 31 日前）採用 [CC BY-NC-ND 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/)（姓名標示─非商業性─禁止改作 4.0 國際）。
+
+2026 年 12 月 31 日後，本專案之資料與腳本將釋出至公有領域（Public Domain）。研究期間若需超出 CC BY-NC-ND 4.0 限制之使用，請聯絡 Irvin Chen（Open Culture Foundation；ORCID：[https://orcid.org/0009-0002-1059-7130](https://orcid.org/0009-0002-1059-7130)）：irvin@ocf.tw（請 cc hi@ocf.tw）。
+
+完整條款與建議署名格式請見 [LICENSE](LICENSE)。機器可讀引用資訊見 [`CITATION.cff`](CITATION.cff)。
+
+## 🙏 致謝
+
+This work was supported by a grant from the [APNIC Foundation](https://apnic.foundation/) ([ROR: 01y4y6h16](https://ror.org/01y4y6h16)), via the Information Society Innovation Fund (ISIF Asia).
+
 ---
 
-## a) 重要數位服務
+## 手動檢測流程
 
-社群共同列舉民生上重要的數位服務，及基礎架構相關服務。
-
--> [重要民生網站與數位服務（與其替代品）](http://g0v.hackmd.io/lmNxS58KQOm5Rf-H4SbvSw)
-
-
-## b) 服務韌性關鍵因素
-
-- 網站 hosting 主機 
-    - 所在地 & API 所在地
-        - 位置：國內 / 國外
-        - 是否是 anycast，且提供國內節點
-- 網站頁面 & API 是否通過 CDN
-    - CDN 是否是已知有落地的單位
-        - 例如：cloudflare (TPE)、Akamai
-- 網站使用的 library (jquery, anguler, vue... etc)
-    - 是否使用公共的 CDN
-        - 是否已知有落地
-        - cdnjs (over cloudflare)
-        - jsdelivr?
-    - 是否與網站一起 serve
-
-
-## c) 韌性檢測步驟
-
-以 Pchome 產品頁 `https://24h.pchome.com.tw/prod/DCAYAD-A900BIAMV` 為例（[檢測過程紀錄](http://g0v.hackmd.io/5siiuEN1RAuFAI2H7l-phQ)）
-
-1. 先打開 adblock / adguard，把不必要的元素都預先擋掉
-2. 打開瀏覽器開發工具，停用快取，載入頁面
-3. 切到 network，用 HAR 檔存下[完整的 request 紀錄](https://gist.github.com/irvin/8d7527636528fcb64ce2dc6b63679da3)
-4. 資料清理
-    > - vscode 搜索 HAR `"url": "(.*)"` 抓出所有的 requests
-    > - 按照 hostname 排序，同一個 sub-domain 只留一條 
-    - 可直接丟掉的 requests 們
-
-        > 可參考擋廣告軟體的效果（例：假設被 ublock 阻擋）就可以直接丟棄
-        
-        - analytics:
-            - `analytics.google.com`
-            - `play.google.com/log`
-            - `www.google-analytics.com`
-        - fb: 
-            - `connect.facebook.net`
-            - `www.facebook.com`
-        - 字體:
-            - `fonts.gstatic.com`
-        - ad:
-            - `*.doubleclick.net`
-            - `www.google.com.tw/ads`
-            - `*.scupio.com`
-            - `jscdn.appier.net`
-        - 其他:
-            - `www.youtube.com/embed/*`
-5. 檢視 HAR entries 下的每一個 request 項目是否有境內可用性
-    > 以[第一項](https://gist.github.com/irvin/8d7527636528fcb64ce2dc6b63679da3#file-24h-pchome-com-tw_archive-24-02-24-15-39-25-har-L29) `https://24h.pchome.com.tw/prod/DCAYAD-A900BIAMV` 為例
-
-    a. 確認該資源資訊
-        
-        ➜  ~ ipinfo 24h.pchome.com.tw
-        Core
-        - IP           34.149.253.14
-        - Anycast      true
-        - Hostname     14.253.149.34.bc.googleusercontent.com
-        - City         Kansas City
-        - Region       Missouri
-        - Country      United States (US)
-        - Currency     USD ($)
-        - Location     39.0997,-94.5786
-        - Organization AS396982 Google LLC
-        - Postal       64106
-        - Timezone     America/Chicago
-            
-    b. 檢視 Anycast / 地理位置狀態
-
-    b-1. 假設無 Anycast，則參考該 ip 的地理位置，紀錄到表格上。如位置在島內，則在「是否可及」內打 O，在島外則打 X。
-    
-    b-2. 假設有 Anycast，如果該地理位置不在島內，可檢查「該服務是否是已知有台灣節點者」，如上述範例 hostname 為GCP，對照 [雲端平台--IaaS](https://g0v.hackmd.io/lmNxS58KQOm5Rf-H4SbvSw#雲端平台--IaaS)，確認其有台灣節點，則在「是否可及」內紀錄 `-`
-        
-    c. 最終以 `X` 與 `-` 的數字評估該網頁的耐受度。以 [pchome 產品頁](https://g0v.hackmd.io/5siiuEN1RAuFAI2H7l-phQ) 為例，共 7 個 `O` 位於境內、10 個 `-` 使用雲端服務可能有耐受性，沒有任何 `X` 非雲端的境外節點。
+使用瀏覽器與 HAR 檔進行檢測的步驟，請見[手動檢測流程](manual-testing-workflow.md#繁體中文)。
 
 ## d) 自動化檢測工具
 
@@ -446,16 +387,3 @@ example.com: O (TW (HiNet))
 cdn.example.com: - (US (GOOGLE))
 api.example.com: X (US (Amazon))
 ```
-
-
-## 📜 授權
-
-本專案在 ISIF 研究專案期間（2026 年 12 月 31 日前）採用 [CC BY-NC-ND 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/)（姓名標示─非商業性─禁止改作 4.0 國際）。
-
-2026 年 12 月 31 日後，本專案之資料與腳本將釋出至公有領域（Public Domain）。研究期間若需超出 CC BY-NC-ND 4.0 限制之使用，請聯絡 Irvin Chen（Open Culture Foundation；ORCID：[https://orcid.org/0009-0002-1059-7130](https://orcid.org/0009-0002-1059-7130)）：irvin@ocf.tw（請 cc hi@ocf.tw）。
-
-完整條款與建議署名格式請見 [LICENSE](LICENSE)。機器可讀引用資訊見 [`CITATION.cff`](CITATION.cff)。
-
-## 🙏 致謝
-
-This work was supported by a grant from the [APNIC Foundation](https://apnic.foundation/) ([ROR: 01y4y6h16](https://ror.org/01y4y6h16)), via the Information Society Innovation Fund (ISIF Asia).
