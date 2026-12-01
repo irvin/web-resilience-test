@@ -2,9 +2,11 @@
 
 For Traditional Chinese documentation, see [`README.zh-TW.md`](README.zh-TW.md).
 
-Important online services that should keep operating as normally as possible when Taiwan loses external connectivity due to natural disasters or human-caused incidents.
+This project measures how much websites commonly used in Taiwan depend on resources outside Taiwan.
 
 ---
+
+## Project background
 
 **Scenario:** In early 2023, outbound submarine cables to the Matsu islands were accidentally cut by Chinese trawlers/dredgers, leaving the islands offline for months. Suppose the same scenario happened in Taiwan: Taiwan’s outbound backbone submarine cables are cut by 80–90% (or completely). Which services are necessary to maintain a *basic quality of life* and should keep operating normally when only in-island connectivity remains?
 
@@ -24,19 +26,20 @@ Important online services that should keep operating as normally as possible whe
 
 ## Research outputs
 
+- Online research report: [English](https://resilience.ocf.tw/web/report/en) · [Traditional Chinese](https://resilience.ocf.tw/web/report/)
 - [Research paper (PDF)](https://resilience.ocf.tw/web/paper/)
 - [AINTEC 2026 research poster](https://resilience.ocf.tw/web/paper/poster/)
-- Slides: Technical presentation - [APAN62 APRP](https://resilience.ocf.tw/web/report/slide/), [APRIGF 2026](https://resilience.ocf.tw/web/report/slide/aprigf), [AINTEC 2026 poster lightning talk](https://resilience.ocf.tw/web/report/slide/aintec)
+- Slides:
+  - Technical presentation - [APAN62 APRP](https://resilience.ocf.tw/web/report/slide/)
+  - [APRIGF 2026](https://resilience.ocf.tw/web/report/slide/aprigf)
+  - [AINTEC 2026 poster lightning talk](https://resilience.ocf.tw/web/report/slide/aintec)
 
 ---
 
-## Manual testing workflow
+## Manual testing workflow and automated tools
 
-See the [manual testing workflow](manual-testing-workflow.md#english) for the browser and HAR-based procedure.
-
-## d) Automated testing tool
-
-See the [automated testing workflow](automated-testing-workflow.md#english) for installation, single-site and batch testing, and output generation.
+- [Manual testing workflow](manual-testing-workflow.md#english): test with browser developer tools and HAR files.
+- [Automated testing workflow](automated-testing-workflow.md#english): install the tool, run single-site or batch tests, and generate results.
 
 ## 📜 License
 

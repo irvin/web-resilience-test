@@ -1,10 +1,12 @@
 # 民生數位服務韌性檢測
 
-英文文件請見 [`README.md`](README.md)。
+For English documentation, see [`README.md`](README.md).
 
-在天災人禍導致「台灣對外斷網」時，希望能盡量維持正常運作的重要網路服務。
+量測台灣人常用網站對境外資源的依賴程度。
 
 ---
+
+## 專案背景
 
 **情境：** 2023年初，馬祖的對外海纜被中國的拖網漁船/挖沙船「意外」挖斷，因而斷網長達數個月。假設此一情境發生在台灣，台灣對外網路骨幹海纜斷了八九成（甚至完全中斷），有哪些服務，是維持*基本生活品質*必要的服務，應在「只有島內網路」的狀態下維持正常運作？
 
@@ -18,25 +20,26 @@
 
 ---
 
-## 韌性檢測結果
+## 檢測結果
 
 -> 請查閱： [海纜斷掉時，網站會動嗎？](https://resilience.ocf.tw/web/)
 
 ## 研究成果
 
+- 研究報告：[中文](https://resilience.ocf.tw/web/report/) · [英文](https://resilience.ocf.tw/web/report/en)
 - [研究論文（PDF）](https://resilience.ocf.tw/web/paper/)
 - [AINTEC 2026 研究海報](https://resilience.ocf.tw/web/paper/poster/)
-- 簡報：技術版 - [APAN62 APRP](https://resilience.ocf.tw/web/report/slide/)、[APRIGF 2026](https://resilience.ocf.tw/web/report/slide/aprigf)、[AINTEC 2026 poster lightning talk](https://resilience.ocf.tw/web/report/slide/aintec)
+- 簡報：
+  - 技術版 - [APAN62 APRP](https://resilience.ocf.tw/web/report/slide/)
+  - [APRIGF 2026](https://resilience.ocf.tw/web/report/slide/aprigf)
+  - [AINTEC 2026 poster lightning talk](https://resilience.ocf.tw/web/report/slide/aintec)
 
 ---
 
-## 手動檢測流程
+## 手動檢測流程與自動化工具
 
-使用瀏覽器與 HAR 檔進行檢測的步驟，請見[手動檢測流程](manual-testing-workflow.md#繁體中文)。
-
-## d) 自動化檢測工具
-
-安裝、單站與批次檢測，以及產出結果的操作說明，請見[自動化檢測流程](automated-testing-workflow.md#繁體中文)。
+- [手動檢測流程](manual-testing-workflow.md#繁體中文)：使用瀏覽器開發工具與 HAR 檔進行檢測。
+- [自動化檢測流程](automated-testing-workflow.md#繁體中文)：安裝工具、執行單站或批次檢測，以及產出結果。
 
 ## 📜 授權
 

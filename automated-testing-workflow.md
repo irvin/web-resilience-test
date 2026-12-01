@@ -4,7 +4,7 @@
 
 ## English
 
-### d) Automated testing tool
+### Automated testing tool
 
 https://github.com/irvin/digital-service-resilience
 
@@ -334,7 +334,7 @@ api.example.com: X (US (Amazon))
 
 ## 繁體中文
 
-### d) 自動化檢測工具
+### 自動化檢測工具
 
 https://github.com/irvin/digital-service-resilience
 
