@@ -333,7 +333,7 @@ section.twnic-budget > .source {
 
 - 檢視研究報告、論文及網站別結果查詢 →  
   [resilience.ocf.tw/web](https://resilience.ocf.tw/web)
-- 開源檢測工具與資料集 →  
+- 開源檢測工具與資料集  
   [github.com/irvin/web-resilience-test](https://github.com/irvin/web-resilience-test)
 
 <!--
